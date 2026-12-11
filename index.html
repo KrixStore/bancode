@@ -217,25 +217,42 @@ video{width:100%;border-radius:14px;background:#000;max-height:70vh}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>
-/* ====== CẤU HÌNH ĐÃ MÃ HÓA (COUPONS chỉ còn CTU50: 50) ====== */
-const _CFG_BLOB = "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";
-function _decodeCfg(blob){
-  const raw = atob(blob);
-  const bytes = new Uint8Array(raw.length);
-  for(let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i) ^ 0x5A;
-  const rev = new TextDecoder().decode(bytes).split('').reverse().join('');
-  const jsonStr = new TextDecoder().decode(Uint8Array.from(atob(rev), c => c.charCodeAt(0)));
-  return JSON.parse(jsonStr);
-}
-const _CFG = _decodeCfg(_CFG_BLOB);
-const BANK = _CFG.BANK;
-const COUPONS = _CFG.COUPONS;
-const PRODUCTS = _CFG.PRODUCTS;
-const TG_TOKEN = _CFG.TG_TOKEN;
-const TG_CHAT_ID = _CFG.TG_CHAT_ID;
-const DISC_TEXT = _CFG.DISC_TEXT;
-const DISC_LINE = _CFG.DISC_LINE;
-/* ============================================================ */
+/* ====== CẤU HÌNH — sửa tại đây ====== */
+const BANK = {bin:'VietcomBank', napas:'970436', account:'9945164162', holder:'LÊ NGỌC ANH THƯ'};
+const COUPONS = {CTU50:50, GIAM20:20};
+
+// Dán code giao hàng tương ứng từng sản phẩm vào mục `deliverCode` dưới đây:
+const PRODUCTS = [
+  {
+    id:'azota',
+    name:'Tool Đáp Án Azota',
+    price:120000,
+    desc:'Tool hỗ trợ xem đáp án bài làm trên Azota.',
+    deliverCode:'https://gist.githubusercontent.com/KrixStore/0bce82dc36193ce5750aa768babdbac1/raw/731d037b2aa4211052fed805ce700a3f0332061c/heocon.user.js'
+  },
+  {
+    id:'skipads',
+    name:'Skip Ads YouTube',
+    price:50000,
+    desc:'Tự động bỏ qua quảng cáo YouTube.',
+    deliverCode:'https://gist.githubusercontent.com/KrixStore/bb0d0070d3b0bd4059632ed02763c968/raw/cc599878bc742cfb2cf6dc68d141e296099d3d5d/skip.user.js'
+  },
+  {
+    id:'guide',
+    name:'Hướng dẫn sử dụng',
+    price:0,
+    desc:'Video hướng dẫn dùng code chi tiết, xem miễn phí.',
+    guide:true
+  }
+];
+
+/* Cấu hình Telegram Bot */
+const TG_TOKEN = '9033451075:AAEyfneOhbzPItBsfynyr63ZdPa_Io5bfHM';
+const TG_CHAT_ID = '8884567146';
+
+const DISC_TEXT = 'Tôi đã đọc và đồng ý: sản phẩm mua tại Trang Bán Code chỉ được dùng cho mục đích hợp pháp. Người bán không chịu trách nhiệm với mọi hậu quả khi tôi sử dụng sai mục đích, vi phạm pháp luật hoặc vi phạm quy định của nền tảng liên quan.';
+const DISC_LINE = 'Tôi sẽ tự chịu trách nhiệm.';
+/* ==================================== */
 
 const $ = s => document.querySelector(s);
 const money = n => n.toLocaleString('vi-VN') + 'đ';
@@ -386,7 +403,7 @@ $('#fullname').addEventListener('input',updateSig);
 $('#siginput').addEventListener('input',updateSig);
 $('#clear').onclick=()=>{ $('#siginput').value=''; updateSig(); $('#siginput').focus(); };
 
-/* Tạo 1 tấm ảnh biên bản hợp đồng / miễn trừ gọn đẹp */
+/* Tạo 1 tấm ảnh biên bản hợp đồng / miễn trừ gọn đẹp, không tràn chữ, không lệnh Telegram */
 function wrapText(c, text, x, y, maxW, lineH){
   const words = text.split(' ');
   let line = '';
@@ -411,12 +428,14 @@ async function makeReportBlob(o){
   c.width = w; c.height = h;
   const g = c.getContext('2d');
 
+  // Nền tối trang trọng
   const bg = g.createLinearGradient(0, 0, w, h);
   bg.addColorStop(0, '#070414');
   bg.addColorStop(1, '#190e3a');
   g.fillStyle = bg;
   g.fillRect(0, 0, w, h);
 
+  // Khung biên bản hai viền
   g.fillStyle = 'rgba(255,255,255,0.04)';
   g.strokeStyle = 'rgba(167,139,250,0.65)';
   g.lineWidth = 3;
@@ -431,6 +450,7 @@ async function makeReportBlob(o){
   g.roundRect(48, 48, w - 96, h - 96, 14);
   g.stroke();
 
+  // Quốc hiệu / Tiêu đề hợp đồng căn giữa, vừa khung tuyệt đối
   g.textAlign = 'center';
   g.fillStyle = '#b9acdf';
   g.font = '600 18px "Be Vietnam Pro", sans-serif';
@@ -445,6 +465,7 @@ async function makeReportBlob(o){
   g.lineWidth = 2;
   g.beginPath(); g.moveTo(76, 174); g.lineTo(w - 76, 174); g.stroke();
 
+  // Bảng thông tin đơn hàng
   const rows = [
     ['Mã đơn hàng:', o.id],
     ['Sản phẩm:', o.product],
@@ -466,9 +487,11 @@ async function makeReportBlob(o){
     y += 48;
   });
 
+  // Đường kẻ phân cách điều khoản
   g.beginPath(); g.moveTo(76, y - 10); g.lineTo(w - 76, y - 10); g.stroke();
   y += 28;
 
+  // Điều khoản miễn trừ trách nhiệm
   g.fillStyle = '#fb7185';
   g.font = '800 22px "Be Vietnam Pro", sans-serif';
   g.fillText('ĐIỀU KHOẢN CAM KẾT & MIỄN TRỪ TRÁCH NHIỆM:', 76, y);
@@ -483,6 +506,7 @@ async function makeReportBlob(o){
   g.fillText(DISC_LINE, 76, y + 10);
   y += 62;
 
+  // Khu vực chữ ký bên mua (căn phải như hợp đồng)
   const boxW = 340, boxH = 145;
   const boxX = w - 76 - boxW;
 
@@ -492,6 +516,7 @@ async function makeReportBlob(o){
   g.fillText('BÊN MUA KÝ XÁC NHẬN', boxX + boxW / 2, y);
   y += 16;
 
+  // Khung chữ ký chữ nhật nhỏ gọn
   g.fillStyle = '#ffffff';
   g.beginPath();
   g.roundRect(boxX, y, boxW, boxH, 12);
@@ -509,7 +534,7 @@ async function makeReportBlob(o){
   return await new Promise(res => c.toBlob(res, 'image/png'));
 }
 
-/* Gửi ảnh hợp đồng + mã đơn hàng */
+/* Gửi ảnh hợp đồng + duy nhất dòng mã đơn hàng để bấm sao chép */
 async function sendTelegramReport(o){
   try{
     const blob = await makeReportBlob(o);
