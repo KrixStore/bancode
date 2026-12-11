@@ -157,7 +157,7 @@ video{width:100%;border-radius:14px;background:#000;max-height:70vh}
         <div class="info">
           Ngân hàng: <b>Vietcombank (VCB)</b><br>
           Số tài khoản: <b>9945164162</b><br>
-          Chủ tài khoản:Lê Ngọc Anh Thư <b id="holder"></b><br>
+          Chủ tài khoản: <b id="holder"></b><br>
           Số tiền: <b id="q-amount"></b><br>
           Nội dung: <b id="q-note"></b>
         </div>
@@ -209,7 +209,7 @@ video{width:100%;border-radius:14px;background:#000;max-height:70vh}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>
 /* ====== CẤU HÌNH — sửa tại đây ====== */
-const BANK = {bin:'VCB', napas:'970436', account:'9945164162', holder:'TEN CHU TAI KHOAN'}; // đổi tên chủ tài khoản
+const BANK = {bin:'VietcomBank', napas:'970436', account:'9945164162', holder:'LÊ NGỌC ANH THƯ'}; // đổi tên chủ tài khoản
 const COUPONS = {GIAM10:10, GIAM20:20};                                   // mã: % giảm
 const PRODUCTS = [
   {id:'azota', name:'Tool Đáp Án Azota', price:120000, desc:'Tool hỗ trợ xem đáp án bài làm trên Azota.'},
@@ -405,7 +405,7 @@ $('#clearhist').onclick=()=>{
 $('#hlist').onclick=e=>{
   const b=e.target.closest('[data-detail]');if(!b)return;
   const x=getHist().find(o=>o.id===b.dataset.detail);if(!x)return;
-  $('#mcontent').innerHTML=`<h3>GIẤY MIỄN TRỪ TRÁCH NHIỆM</h3>
+  $('#mcontent').innerHTML=`<h3>CHI TIẾT ĐƠN HÀNG VÀ MIỄN TRỪ TRÁCH NHIỆM</h3>
     <div class="line"><span>Mã đơn</span><span>${x.id}</span></div>
     <div class="line"><span>Sản phẩm</span><span>${x.product}</span></div>
     <div class="line"><span>Thời gian mua</span><span>${x.time}</span></div>
