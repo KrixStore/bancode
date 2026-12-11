@@ -6,173 +6,410 @@
 <title>Trang Bán Code</title>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg1:#05010f; --bg2:#1a0b3b; --bg3:#3b1d78;
-    --text:#f1ecff; --muted:#b9acdf;
-    --accent:#a78bfa; --accent2:#38bdf8; --danger:#fb7185;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html,body{height:100%}
-  body{
-    font-family:'Be Vietnam Pro',system-ui,sans-serif;
-    color:var(--text);
-    background:
-      radial-gradient(ellipse at 20% 20%, rgba(124,58,237,.45), transparent 55%),
-      radial-gradient(ellipse at 80% 70%, rgba(14,165,233,.30), transparent 55%),
-      radial-gradient(ellipse at 50% 100%, rgba(219,39,119,.25), transparent 50%),
-      linear-gradient(160deg,var(--bg1),var(--bg2) 60%,var(--bg3));
-    background-attachment:fixed;
-    overflow-x:hidden;
-  }
-  #stars{position:fixed;inset:0;z-index:0;pointer-events:none}
-  .screen{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;transition:opacity .6s ease,visibility .6s}
-  .screen.hidden{opacity:0;visibility:hidden;pointer-events:none}
+:root{--bg1:#05010f;--bg2:#1a0b3b;--bg3:#3b1d78;--text:#f1ecff;--muted:#b9acdf;--accent:#a78bfa;--accent2:#38bdf8;--danger:#fb7185;--ok:#4ade80}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{font-family:'Be Vietnam Pro',system-ui,sans-serif;color:var(--text);
+ background:radial-gradient(ellipse at 20% 20%,rgba(124,58,237,.45),transparent 55%),radial-gradient(ellipse at 80% 70%,rgba(14,165,233,.30),transparent 55%),radial-gradient(ellipse at 50% 100%,rgba(219,39,119,.25),transparent 50%),linear-gradient(160deg,var(--bg1),var(--bg2) 60%,var(--bg3));background-attachment:fixed;overflow-x:hidden}
+#stars{position:fixed;inset:0;z-index:0;pointer-events:none}
+.screen{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;transition:opacity .6s,visibility .6s}
+.screen.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.planet{width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#c4b5fd,#7c3aed 55%,#2e1065);box-shadow:0 0 40px rgba(167,139,250,.7);position:relative;margin-bottom:34px;animation:float 3s ease-in-out infinite}
+.planet::after{content:"";position:absolute;left:-34px;right:-34px;top:50%;height:22px;margin-top:-11px;border:3px solid rgba(56,189,248,.7);border-radius:50%;transform:rotate(-18deg)}
+@keyframes float{50%{transform:translateY(-10px)}}
+.grad{background:linear-gradient(90deg,#c4b5fd,#38bdf8,#f0abfc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand{font-size:clamp(28px,6vw,48px);font-weight:800}
+.bar{width:min(320px,78vw);height:8px;border-radius:99px;background:rgba(255,255,255,.12);margin-top:26px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.pct{margin-top:12px;color:var(--muted);font-size:15px}
+.glass{background:rgba(20,10,50,.55);border:1px solid rgba(167,139,250,.35);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.card{width:min(420px,100%);padding:34px 28px}
+.card h2{font-size:22px;margin-bottom:6px}
+.card p{color:var(--muted);font-size:15px;margin-bottom:22px}
+.q{font-weight:600;font-size:17px;margin-bottom:14px}
+input[type=text]{width:100%;padding:13px 15px;border-radius:12px;border:1.5px solid rgba(167,139,250,.4);background:rgba(5,1,15,.6);color:var(--text);font:inherit;font-size:16px;outline:none}
+input:focus-visible{border-color:var(--accent2);box-shadow:0 0 0 3px rgba(56,189,248,.3)}
+button{padding:13px 18px;border:0;border-radius:12px;cursor:pointer;font:inherit;font-weight:700;font-size:15px;color:#0b0220;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:transform .15s,filter .15s}
+button:hover{filter:brightness(1.1)}button:active{transform:scale(.98)}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+button.ghost{background:transparent;color:var(--text);border:1px solid rgba(167,139,250,.5)}
+button.full{width:100%;margin-top:14px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.err{min-height:22px;margin-top:10px;color:var(--danger);font-size:14px}
+.shake{animation:shake .4s}@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 
-  /* Loading */
-  .planet{width:84px;height:84px;border-radius:50%;
-    background:radial-gradient(circle at 30% 30%,#c4b5fd,#7c3aed 55%,#2e1065);
-    box-shadow:0 0 40px rgba(167,139,250,.7);position:relative;margin-bottom:34px;animation:float 3s ease-in-out infinite}
-  .planet::after{content:"";position:absolute;left:-34px;right:-34px;top:50%;height:22px;margin-top:-11px;
-    border:3px solid rgba(56,189,248,.7);border-radius:50%;transform:rotate(-18deg)}
-  @keyframes float{50%{transform:translateY(-10px)}}
-  .brand{font-size:clamp(28px,6vw,48px);font-weight:800;letter-spacing:.5px;
-    background:linear-gradient(90deg,#c4b5fd,#38bdf8,#f0abfc);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .bar{width:min(320px,78vw);height:8px;border-radius:99px;background:rgba(255,255,255,.12);margin-top:26px;overflow:hidden}
-  .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent2));box-shadow:0 0 14px var(--accent2)}
-  .pct{margin-top:12px;color:var(--muted);font-size:15px}
-
-  /* Security */
-  .card{width:min(420px,100%);padding:34px 28px;border-radius:22px;
-    background:rgba(20,10,50,.55);border:1px solid rgba(167,139,250,.35);
-    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-    box-shadow:0 20px 60px rgba(0,0,0,.5),0 0 40px rgba(124,58,237,.25)}
-  .card h2{font-size:22px;margin-bottom:6px}
-  .card p{color:var(--muted);font-size:15px;margin-bottom:22px}
-  .q{font-weight:600;font-size:17px;margin-bottom:14px}
-  input{width:100%;padding:14px 16px;border-radius:12px;border:1.5px solid rgba(167,139,250,.4);
-    background:rgba(5,1,15,.6);color:var(--text);font:inherit;font-size:16px;outline:none;transition:border-color .2s,box-shadow .2s}
-  input:focus-visible{border-color:var(--accent2);box-shadow:0 0 0 3px rgba(56,189,248,.3)}
-  button{margin-top:16px;width:100%;padding:14px;border:0;border-radius:12px;cursor:pointer;
-    font:inherit;font-weight:700;font-size:16px;color:#0b0220;
-    background:linear-gradient(90deg,var(--accent),var(--accent2));transition:transform .15s,filter .15s}
-  button:hover{filter:brightness(1.1)}
-  button:active{transform:scale(.98)}
-  button:focus-visible{outline:3px solid #fff;outline-offset:2px}
-  .err{min-height:22px;margin-top:12px;color:var(--danger);font-size:14px}
-  .shake{animation:shake .4s}
-  @keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
-
-  /* Trang chính */
-  #main{position:relative;z-index:2;min-height:100%;padding:60px 20px;display:none}
-  #main.show{display:block;animation:in .8s ease}
-  @keyframes in{from{opacity:0}to{opacity:1}}
-  .wrap{max-width:960px;margin:0 auto;text-align:center}
-  .wrap h1{font-size:clamp(32px,7vw,56px);font-weight:800;margin-bottom:12px;
-    background:linear-gradient(90deg,#c4b5fd,#38bdf8,#f0abfc);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .wrap > p{color:var(--muted);margin-bottom:40px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;text-align:left}
-  .item{padding:22px;border-radius:18px;background:rgba(20,10,50,.5);border:1px solid rgba(167,139,250,.3);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-  .item h3{font-size:18px;margin-bottom:6px}
-  .item p{color:var(--muted);font-size:14px;margin-bottom:14px}
-  .price{font-weight:800;color:var(--accent2);font-size:18px}
-
-  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* app */
+#app{position:relative;z-index:2;display:none;min-height:100vh}
+#app.show{display:block;animation:in .8s}@keyframes in{from{opacity:0}to{opacity:1}}
+nav{display:flex;align-items:center;gap:10px;padding:16px 20px;max-width:1000px;margin:0 auto;flex-wrap:wrap}
+nav .logo{font-weight:800;font-size:20px;margin-right:auto}
+nav button{padding:9px 16px}
+nav button.active{box-shadow:0 0 0 2px #fff inset}
+.view{display:none;max-width:1000px;margin:0 auto;padding:30px 20px 70px}
+.view.on{display:block}
+h1{font-size:clamp(28px,6vw,46px);font-weight:800;margin-bottom:8px}
+.sub{color:var(--muted);margin-bottom:32px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.item{padding:22px;display:flex;flex-direction:column;gap:8px}
+.item h3{font-size:19px}.item p{color:var(--muted);font-size:14px;flex:1}
+.price{font-weight:800;color:var(--accent2);font-size:20px}
+.item .row{display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:10px}
+.tag{font-size:12px;padding:3px 10px;border-radius:99px;background:rgba(74,222,128,.15);color:var(--ok);align-self:flex-start}
+.tag.lock{background:rgba(251,113,133,.15);color:var(--danger)}
+.box{padding:24px;margin-bottom:18px}
+.box h3{margin-bottom:14px;font-size:18px}
+.line{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid rgba(167,139,250,.18);font-size:15px}
+.line:last-child{border:0}
+.line span:first-child{color:var(--muted)}
+.total{font-size:20px;font-weight:800;color:var(--accent2)}
+.coupon{display:flex;gap:10px;margin-top:6px}
+.msg{font-size:14px;margin-top:8px;min-height:20px}
+.ok{color:var(--ok)}.bad{color:var(--danger)}
+.qr{text-align:center}
+.qr img{width:min(280px,100%);border-radius:14px;background:#fff;padding:8px}
+.qr .info{margin-top:12px;font-size:14px;color:var(--muted);line-height:1.7}
+.qr .info b{color:var(--text)}
+canvas#sig{width:min(320px,100%);aspect-ratio:1/1;height:auto;border-radius:12px;background:#fff;touch-action:none;cursor:crosshair;display:block;margin:0 auto}
+#qrbox{display:inline-block;background:#fff;padding:12px;border-radius:14px}
+#qrbox img,#qrbox svg{width:min(260px,70vw);height:auto;display:block}
+.disc{font-size:14px;line-height:1.7;color:var(--muted);margin-bottom:14px}
+.disc b{color:var(--text)}
+.code{font-size:clamp(24px,6vw,34px);font-weight:800;letter-spacing:2px;color:var(--accent2);background:rgba(5,1,15,.6);border:1.5px dashed rgba(167,139,250,.5);border-radius:14px;padding:16px;margin:10px 0 16px;word-break:break-all}
+a.btn{display:inline-block;text-decoration:none;padding:13px 18px;border-radius:12px;font-weight:700;font-size:15px;border:1px solid rgba(167,139,250,.5);color:var(--text);margin-left:8px}
+.modal{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:16px;overflow:auto}
+.modal.on{display:flex}
+.mbox{width:min(560px,100%);padding:26px;max-height:92vh;overflow:auto}
+.mbox h3{text-align:center;margin-bottom:14px}
+.mbox img.sg{height:90px;background:#fff;border-radius:8px;padding:3px;display:block;margin:8px 0}
+.hist button{margin-top:10px;padding:9px 16px}
+.sigok{font-size:13px;margin-top:8px;text-align:center;min-height:18px}
+.hint{font-size:13px;color:var(--muted);margin:10px 0}
+.hrow{display:flex;gap:10px;margin-top:12px}
+.hrow button{flex:1}
+.hist{padding:18px 20px;margin-bottom:14px}
+.hist .top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.hist .name{font-weight:700}
+.hist .meta{font-size:13px;color:var(--muted);line-height:1.7}
+.hist img{height:56px;background:#fff;border-radius:8px;margin-top:8px;padding:2px}
+video{width:100%;border-radius:14px;background:#000;max-height:70vh}
+.empty{color:var(--muted);text-align:center;padding:40px 0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <canvas id="stars"></canvas>
 
-<!-- 1. Loading -->
 <section class="screen" id="loading">
   <div class="planet"></div>
-  <div class="brand">Trang Bán Code</div>
+  <div class="brand grad">Trang Bán Code</div>
   <div class="bar"><i id="fill"></i></div>
   <div class="pct" id="pct">Đang tải… 0%</div>
 </section>
 
-<!-- 2. Câu hỏi bảo mật -->
 <section class="screen hidden" id="gate">
-  <div class="card" id="card">
+  <div class="card glass" id="gcard">
     <h2>Xác minh bảo mật</h2>
     <p>Trả lời đúng để vào trang.</p>
     <div class="q">Tên TikTok chủ Tus là gì?</div>
     <input id="ans" type="text" placeholder="Nhập câu trả lời" autocomplete="off" aria-label="Câu trả lời bảo mật">
     <div class="err" id="err" role="alert"></div>
-    <button id="go">Xác nhận</button>
+    <button class="full" id="go">Xác nhận</button>
   </div>
 </section>
 
-<!-- 3. Trang chính -->
-<main id="main">
-  <div class="wrap">
-    <h1>Trang Bán Code</h1>
-    <p>Chào mừng bạn đến với kho code của chúng tôi.</p>
-    <div class="grid">
-      <div class="item"><h3>Code Web Bán Hàng</h3><p>Giao diện đẹp, responsive, dễ chỉnh sửa.</p><span class="price">50.000đ</span></div>
-      <div class="item"><h3>Code Bot Discord</h3><p>Bot quản lý server, đầy đủ lệnh cơ bản.</p><span class="price">80.000đ</span></div>
-      <div class="item"><h3>Code Tool Tiện Ích</h3><p>Bộ công cụ nhỏ gọn, chạy nhanh.</p><span class="price">30.000đ</span></div>
+<div id="app">
+  <nav>
+    <div class="logo grad">Trang Bán Code</div>
+    <button class="ghost active" data-nav="shop">Cửa hàng</button>
+    <button class="ghost" data-nav="history">Lịch sử giao dịch</button>
+  </nav>
+
+  <!-- Cửa hàng -->
+  <section class="view on" id="v-shop">
+    <h1 class="grad">Kho code</h1>
+    <p class="sub">Chọn sản phẩm bạn cần và bấm Mua.</p>
+    <div class="grid" id="products"></div>
+  </section>
+
+  <!-- Thanh toán -->
+  <section class="view" id="v-checkout">
+    <h1 class="grad">Thanh toán</h1>
+    <p class="sub">Kiểm tra đơn hàng trước khi thanh toán.</p>
+    <div class="glass box">
+      <h3>Chi tiết đơn hàng</h3>
+      <div class="line"><span>Mã đơn</span><span id="c-id"></span></div>
+      <div class="line"><span>Sản phẩm</span><span id="c-name"></span></div>
+      <div class="line"><span>Ngày giờ mua</span><span id="c-time"></span></div>
+      <div class="line"><span>Giá</span><span id="c-price"></span></div>
+      <div class="line"><span>Giảm giá</span><span id="c-disc">0đ</span></div>
+      <div class="line"><span>Tổng thanh toán</span><span class="total" id="c-total"></span></div>
     </div>
-  </div>
-</main>
+    <div class="glass box">
+      <h3>Mã giảm giá (nếu có)</h3>
+      <div class="coupon"><input id="coupon" type="text" placeholder="Nhập mã giảm giá" autocomplete="off" aria-label="Mã giảm giá"><button id="apply">Áp dụng</button></div>
+      <div class="msg" id="cmsg"></div>
+    </div>
+    <div class="hrow" id="payrow"><button class="ghost" id="back">Quay lại</button><button id="pay">Thanh toán</button></div>
 
+    <div id="after" style="display:none;margin-top:18px">
+      <div class="glass box qr">
+        <h3>Quét QR để chuyển khoản</h3>
+        <div id="qrbox" role="img" aria-label="Mã QR chuyển khoản Vietcombank"></div>
+        <div class="info">
+          Ngân hàng: <b>Vietcombank (VCB)</b><br>
+          Số tài khoản: <b>9945164162</b><br>
+          Chủ tài khoản: <b id="holder"></b><br>
+          Số tiền: <b id="q-amount"></b><br>
+          Nội dung: <b id="q-note"></b>
+        </div>
+      </div>
+      <div class="glass box">
+        <h3>Ký xác nhận mua</h3>
+        <input id="fullname" type="text" placeholder="Nhập họ và tên của bạn" autocomplete="name" aria-label="Họ và tên" style="margin-bottom:14px">
+        <canvas id="sig" aria-label="Ô ký tên"></canvas>
+        <div class="sigok" id="sigok"></div>
+        <div class="hint">Nhập họ tên và vẽ chữ ký đầy đủ vào ô vuông. Làm xong cả hai thì nút Xác nhận mua mới sáng lên.</div>
+        <div class="hrow"><button class="ghost" id="clear">Xóa chữ ký</button><button id="confirm" disabled>Xác nhận mua</button></div>
+        <div class="err" id="serr"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Thành công -->
+  <section class="view" id="v-done">
+    <h1 class="grad">Thanh toán thành công</h1>
+    <p class="sub">Sao chép mã đơn hàng và gửi qua Zalo 0947888365 để nhận code.</p>
+    <div class="glass box" style="text-align:center">
+      <div class="hint">Mã đơn hàng</div>
+      <div class="code" id="d-code"></div>
+      <button id="copy">Sao chép</button><a class="btn" href="https://zalo.me/0947888365" target="_blank" rel="noopener">Mở Zalo 0947888365</a>
+      <div class="msg" id="copymsg" role="status"></div>
+    </div>
+    <button class="ghost" data-nav="history">Xem lịch sử giao dịch</button>
+  </section>
+
+  <!-- Lịch sử -->
+  <section class="view" id="v-history">
+    <h1 class="grad">Lịch sử giao dịch</h1>
+    <p class="sub">Các đơn bạn đã ký xác nhận mua.</p>
+    <div style="margin-bottom:16px"><button class="ghost" id="clearhist">Xóa lịch sử đơn hàng</button> <span class="msg bad" id="chmsg"></span></div>
+    <div id="hlist"></div>
+  </section>
+
+  <!-- Hướng dẫn -->
+  <section class="view" id="v-guide">
+    <h1 class="grad">Hướng dẫn sử dụng</h1>
+    <p class="sub">Video dành cho khách đã mua code.</p>
+    <div class="glass box"><video controls preload="metadata" src="videos/huongdan.mp4"></video></div>
+    <button class="ghost" data-nav="shop">Về cửa hàng</button>
+  </section>
+</div>
+
+<div class="modal" id="modal"><div class="glass mbox"><div id="mcontent"></div><button class="full" id="mclose">Đóng</button></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>
-  /* Nền sao galaxy */
-  const cv = document.getElementById('stars'), ctx = cv.getContext('2d');
-  let stars = [];
-  function resize(){
-    cv.width = innerWidth; cv.height = innerHeight;
-    stars = Array.from({length: Math.min(260, Math.floor(innerWidth*innerHeight/6000))}, () => ({
-      x: Math.random()*cv.width, y: Math.random()*cv.height,
-      r: Math.random()*1.6+.2, p: Math.random()*Math.PI*2, s: Math.random()*.02+.005
-    }));
-  }
-  function draw(){
-    ctx.clearRect(0,0,cv.width,cv.height);
-    for(const s of stars){
-      s.p += s.s;
-      ctx.globalAlpha = .4 + .6*Math.abs(Math.sin(s.p));
-      ctx.fillStyle = '#fff';
-      ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,Math.PI*2); ctx.fill();
-    }
-    requestAnimationFrame(draw);
-  }
-  addEventListener('resize', resize); resize(); draw();
+/* ====== CẤU HÌNH — sửa tại đây ====== */
+const BANK = {bin:'VCB', napas:'970436', account:'9945164162', holder:'TEN CHU TAI KHOAN'}; // đổi tên chủ tài khoản
+const COUPONS = {Athu:100};                                   // mã: % giảm
+const PRODUCTS = [
+  {id:'azota', name:'Tool Đáp Án Azota', price:120000, desc:'Tool hỗ trợ xem đáp án bài làm trên Azota.'},
+  {id:'skipads', name:'Skip Ads YouTube', price:50000, desc:'Tự động bỏ qua quảng cáo YouTube.'},
+  {id:'guide', name:'Hướng dẫn sử dụng', price:0, desc:'Video hướng dẫn dùng code. Mở khóa sau khi bạn mua một sản phẩm.', guide:true}
+];
+const DISC_TEXT = 'Tôi đã đọc và đồng ý: sản phẩm mua tại Trang Bán Code chỉ được dùng cho mục đích hợp pháp. Người bán <b>không chịu trách nhiệm</b> với mọi hậu quả khi tôi sử dụng sai mục đích, vi phạm pháp luật hoặc vi phạm quy định của nền tảng liên quan.';
+const DISC_LINE = 'Tôi sẽ tự chịu trách nhiệm.';
+/* ==================================== */
 
-  /* Loading */
-  const fill = document.getElementById('fill'), pct = document.getElementById('pct');
-  const loading = document.getElementById('loading'), gate = document.getElementById('gate');
-  let v = 0;
-  const timer = setInterval(() => {
-    v = Math.min(100, v + Math.random()*7 + 2);
-    fill.style.width = v + '%';
-    pct.textContent = 'Đang tải… ' + Math.floor(v) + '%';
-    if(v >= 100){
-      clearInterval(timer);
-      setTimeout(() => {
-        loading.classList.add('hidden');
-        gate.classList.remove('hidden');
-        document.getElementById('ans').focus();
-      }, 400);
-    }
-  }, 120);
+const $ = s => document.querySelector(s);
+const money = n => n.toLocaleString('vi-VN') + 'đ';
 
-  /* Câu hỏi bảo mật */
-  const ans = document.getElementById('ans'), err = document.getElementById('err'), card = document.getElementById('card');
-  const norm = s => s.trim().replace(/\s+/g,' ').toLowerCase();
-  const CORRECT = norm('HeoCon Mê Code');
+/* Sao galaxy */
+const cv=$('#stars'),ctx=cv.getContext('2d');let stars=[];
+function resize(){cv.width=innerWidth;cv.height=innerHeight;
+  stars=Array.from({length:Math.min(260,Math.floor(innerWidth*innerHeight/6000))},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.6+.2,p:Math.random()*6.28,s:Math.random()*.02+.005}));}
+function draw(){ctx.clearRect(0,0,cv.width,cv.height);ctx.fillStyle='#fff';
+  for(const s of stars){s.p+=s.s;ctx.globalAlpha=.4+.6*Math.abs(Math.sin(s.p));ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,6.28);ctx.fill();}
+  requestAnimationFrame(draw);}
+addEventListener('resize',resize);resize();draw();
 
-  function check(){
-    if(norm(ans.value) === CORRECT){
-      gate.classList.add('hidden');
-      document.getElementById('main').classList.add('show');
-    } else {
-      err.textContent = 'Sai rồi. Hãy thử lại.';
-      card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
-      ans.select();
-    }
+/* Loading */
+let v=0;const timer=setInterval(()=>{
+  v=Math.min(100,v+Math.random()*7+2);$('#fill').style.width=v+'%';$('#pct').textContent='Đang tải… '+Math.floor(v)+'%';
+  if(v>=100){clearInterval(timer);setTimeout(()=>{$('#loading').classList.add('hidden');$('#gate').classList.remove('hidden');$('#ans').focus();},400);}
+},120);
+
+/* Bảo mật */
+const norm=s=>s.trim().replace(/\s+/g,' ').toLowerCase();
+function check(){
+  if(norm($('#ans').value)===norm('HeoCon Mê Code')){$('#gate').classList.add('hidden');$('#app').classList.add('show');}
+  else{$('#err').textContent='Sai rồi. Hãy thử lại.';const c=$('#gcard');c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');$('#ans').select();}
+}
+$('#go').onclick=check;$('#ans').onkeydown=e=>{if(e.key==='Enter')check();};
+
+/* Lưu lịch sử */
+function getHist(){try{return JSON.parse(localStorage.getItem('tbc_hist')||'[]');}catch(e){return [];}}
+function saveHist(h){try{localStorage.setItem('tbc_hist',JSON.stringify(h));}catch(e){}}
+const hasBought=()=>getHist().length>0;
+
+/* Điều hướng */
+function show(name){
+  document.querySelectorAll('.view').forEach(x=>x.classList.remove('on'));
+  $('#v-'+name).classList.add('on');
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.nav===name));
+  if(name==='history')renderHistory();
+  if(name==='shop')renderProducts();
+  scrollTo(0,0);
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-nav]');if(b)show(b.dataset.nav);});
+
+/* Sản phẩm */
+function renderProducts(){
+  const bought=hasBought();
+  $('#products').innerHTML=PRODUCTS.map(p=>{
+    if(p.guide)return `<div class="glass item"><span class="tag ${bought?'':'lock'}">${bought?'Đã mở khóa':'Đang khóa'}</span><h3>${p.name}</h3><p>${p.desc}</p>
+      <div class="row"><span class="price">Miễn phí</span><button data-guide ${bought?'':'disabled'}>Xem video</button></div></div>`;
+    return `<div class="glass item"><h3>${p.name}</h3><p>${p.desc}</p>
+      <div class="row"><span class="price">${money(p.price)}</span><button data-buy="${p.id}">Mua</button></div></div>`;
+  }).join('');
+}
+$('#products').onclick=e=>{
+  const b=e.target.closest('button');if(!b||b.disabled)return;
+  if(b.dataset.buy)startCheckout(b.dataset.buy);
+  if('guide' in b.dataset)show('guide');
+};
+
+/* QR VietQR (tự tạo, không cần ảnh ngoài) */
+const tlv=(id,val)=>id+String(val.length).padStart(2,'0')+val;
+function crc16(t){let c=0xFFFF;for(let i=0;i<t.length;i++){c^=t.charCodeAt(i)<<8;for(let j=0;j<8;j++)c=(c&0x8000)?((c<<1)^0x1021):(c<<1);c&=0xFFFF;}return c.toString(16).toUpperCase().padStart(4,'0');}
+function vietqr(amount,note){
+  const acc=tlv('00','A000000727')+tlv('01',tlv('00',BANK.napas)+tlv('01',BANK.account))+tlv('02','QRIBFTTA');
+  let p=tlv('00','01')+tlv('01','12')+tlv('38',acc)+tlv('53','704')+tlv('54',String(amount))+tlv('58','VN')+tlv('62',tlv('08',note));
+  p+='6304';return p+crc16(p);
+}
+function renderQR(amount,note){
+  const box=$('#qrbox');
+  try{
+    const q=qrcode(0,'M');q.addData(vietqr(amount,note));q.make();
+    box.innerHTML=q.createSvgTag({cellSize:6,margin:0,scalable:true});
+  }catch(e){
+    box.innerHTML=`<img alt="Mã QR" src="https://img.vietqr.io/image/${BANK.bin}-${BANK.account}-compact2.png?amount=${amount}&addInfo=${encodeURIComponent(note)}">`;
   }
-  document.getElementById('go').addEventListener('click', check);
-  ans.addEventListener('keydown', e => { if(e.key === 'Enter') check(); });
+}
+
+/* Thanh toán */
+let order=null,clockT=null;
+const fmtNow=()=>new Date().toLocaleString('vi-VN');
+function startCheckout(id){
+  const p=PRODUCTS.find(x=>x.id===id);
+  order={id:'TBC'+Date.now().toString().slice(-8),product:p.name,price:p.price,percent:0,time:fmtNow()};
+  $('#after').style.display='none';$('#payrow').style.display='flex';
+  $('#coupon').value='';$('#cmsg').textContent='';$('#serr').textContent='';
+  $('#c-id').textContent=order.id;$('#c-name').textContent=p.name;
+  updateTotals();show('checkout');
+  clearInterval(clockT);
+  clockT=setInterval(()=>{if(order&&!order.locked){order.time=fmtNow();$('#c-time').textContent=order.time;}},1000);
+  $('#c-time').textContent=order.time;
+}
+function calc(){const d=Math.round(order.price*order.percent/100);return {d,t:order.price-d};}
+function updateTotals(){const c=calc();
+  $('#c-price').textContent=money(order.price);$('#c-disc').textContent=(c.d?'-':'')+money(c.d);$('#c-total').textContent=money(c.t);}
+$('#apply').onclick=()=>{
+  const code=$('#coupon').value.trim().toUpperCase(),m=$('#cmsg');
+  if(!code){m.className='msg bad';m.textContent='Hãy nhập mã giảm giá.';return;}
+  if(COUPONS[code]){order.percent=COUPONS[code];m.className='msg ok';m.textContent='Đã áp dụng mã '+code+': giảm '+COUPONS[code]+'%.';}
+  else{order.percent=0;m.className='msg bad';m.textContent='Mã giảm giá không hợp lệ.';}
+  updateTotals();
+};
+$('#back').onclick=()=>{clearInterval(clockT);show('shop');};
+$('#pay').onclick=()=>{
+  order.locked=true;order.time=fmtNow();$('#c-time').textContent=order.time;
+  const c=calc();order.total=c.t;order.discount=c.d;
+  $('#apply').disabled=true;$('#coupon').disabled=true;
+  const note=order.id;
+  renderQR(c.t,note);
+  $('#holder').textContent=BANK.holder;$('#q-amount').textContent=money(c.t);$('#q-note').textContent=note;
+  $('#payrow').style.display='none';$('#after').style.display='block';
+  $('#fullname').value='';sizeSig();$('#after').scrollIntoView({behavior:'smooth'});
+};
+
+/* Chữ ký (phải ký đầy đủ mới được mua) */
+const sig=$('#sig'),sc=sig.getContext('2d');let drawing=false,len=0,lx=0,ly=0,bb=null;
+function sizeSig(){const r=sig.getBoundingClientRect();sig.width=r.width*2;sig.height=r.height*2;
+  sc.setTransform(2,0,0,2,0,0);sc.lineWidth=2.4;sc.lineCap='round';sc.lineJoin='round';sc.strokeStyle='#111';
+  len=0;bb=null;updateSig();}
+const pos=e=>{const r=sig.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top};};
+function sigValid(){const r=sig.getBoundingClientRect();
+  return !!bb&&len>=250&&(bb.x2-bb.x1)>=r.width*.3&&(bb.y2-bb.y1)>=r.height*.15;}
+const nameOk=()=>$('#fullname').value.trim().split(/\s+/).filter(Boolean).length>=2;
+function updateSig(){const sv=sigValid(),ok=sv&&nameOk();$('#confirm').disabled=!ok;
+  const m=$('#sigok');
+  if(ok){m.className='sigok ok';m.textContent='Đã đủ họ tên và chữ ký. Bạn có thể bấm Xác nhận mua.';}
+  else if(len>0&&!sv){m.className='sigok';m.textContent='Chữ ký chưa đầy đủ, hãy ký rõ và lớn hơn.';}
+  else if(sv&&!nameOk()){m.className='sigok';m.textContent='Hãy nhập đầy đủ họ và tên.';}
+  else{m.className='sigok';m.textContent='';}}
+$('#fullname').addEventListener('input',updateSig);
+sig.addEventListener('pointerdown',e=>{drawing=true;sig.setPointerCapture(e.pointerId);const p=pos(e);lx=p.x;ly=p.y;
+  if(!bb)bb={x1:p.x,y1:p.y,x2:p.x,y2:p.y};sc.beginPath();sc.moveTo(p.x,p.y);});
+sig.addEventListener('pointermove',e=>{if(!drawing)return;const p=pos(e);sc.lineTo(p.x,p.y);sc.stroke();
+  len+=Math.hypot(p.x-lx,p.y-ly);lx=p.x;ly=p.y;
+  bb.x1=Math.min(bb.x1,p.x);bb.y1=Math.min(bb.y1,p.y);bb.x2=Math.max(bb.x2,p.x);bb.y2=Math.max(bb.y2,p.y);});
+['pointerup','pointercancel'].forEach(t=>sig.addEventListener(t,()=>{drawing=false;updateSig();}));
+$('#clear').onclick=sizeSig;
+$('#confirm').onclick=()=>{
+  if(!nameOk()){$('#serr').textContent='Bạn cần nhập đầy đủ họ và tên.';return;}
+  if(!sigValid()){$('#serr').textContent='Bạn cần ký đầy đủ mới mua được.';return;}
+  const h=getHist();
+  h.unshift({id:order.id,product:order.product,price:order.price,discount:order.discount,total:order.total,time:fmtNow(),name:$('#fullname').value.trim().replace(/\s+/g,' '),sig:sig.toDataURL('image/png')});
+  saveHist(h);clearInterval(clockT);
+  $('#d-code').textContent=order.id;$('#copymsg').textContent='';order=null;
+  show('done');
+};
+
+/* Sao chép mã đơn */
+$('#copy').onclick=async()=>{
+  const t=$('#d-code').textContent,m=$('#copymsg');
+  try{await navigator.clipboard.writeText(t);}
+  catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');}catch(_){}a.remove();}
+  m.className='msg ok';m.textContent='Đã sao chép '+t+'. Hãy gửi mã này qua Zalo 0947888365.';
+};
+
+/* Lịch sử */
+function renderHistory(){
+  const h=getHist();
+  $('#hlist').innerHTML=h.length?h.map(x=>`<div class="glass hist"><div class="top"><span class="name">${x.product}</span><span class="price">${money(x.total)}</span></div>
+    <div class="meta">Mã đơn: ${x.id}<br>Thời gian: ${x.time}</div>
+    <button class="ghost" data-detail="${x.id}">Xem chi tiết</button></div>`).join(''):'<div class="empty">Chưa có giao dịch nào.</div>';
+}
+let chTimer=null;
+$('#clearhist').onclick=()=>{
+  const b=$('#clearhist'),m=$('#chmsg');
+  if(!getHist().length){m.textContent='Chưa có đơn nào để xóa.';return;}
+  if(b.dataset.arm){saveHist([]);delete b.dataset.arm;b.textContent='Xóa lịch sử đơn hàng';m.textContent='';renderHistory();clearTimeout(chTimer);return;}
+  b.dataset.arm='1';b.textContent='Bấm lần nữa để xóa tất cả';m.textContent='Hành động này không hoàn tác được.';
+  chTimer=setTimeout(()=>{delete b.dataset.arm;b.textContent='Xóa lịch sử đơn hàng';m.textContent='';},4000);
+};
+$('#hlist').onclick=e=>{
+  const b=e.target.closest('[data-detail]');if(!b)return;
+  const x=getHist().find(o=>o.id===b.dataset.detail);if(!x)return;
+  $('#mcontent').innerHTML=`<h3>GIẤY MIỄN TRỪ TRÁCH NHIỆM</h3>
+    <div class="line"><span>Mã đơn</span><span>${x.id}</span></div>
+    <div class="line"><span>Sản phẩm</span><span>${x.product}</span></div>
+    <div class="line"><span>Thời gian mua</span><span>${x.time}</span></div>
+    <div class="line"><span>Giá gốc</span><span>${money(x.price)}</span></div>
+    <div class="line"><span>Giảm giá</span><span>${money(x.discount)}</span></div>
+    <div class="line"><span>Đã thanh toán</span><span class="total">${money(x.total)}</span></div>
+    <div class="disc" style="margin-top:16px">${DISC_TEXT}</div>
+    <div><b>${DISC_LINE}</b></div>
+    <img class="sg" src="${x.sig}" alt="Chữ ký người mua">
+    <div class="hint">Người mua: <b>${x.name||'(chưa ghi họ tên)'}</b> · ký lúc ${x.time}</div>`;
+  $('#modal').classList.add('on');
+};
+const closeModal=()=>$('#modal').classList.remove('on');
+$('#mclose').onclick=closeModal;
+$('#modal').onclick=e=>{if(e.target.id==='modal')closeModal();};
+addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+renderProducts();
 </script>
 </body>
 </html>
