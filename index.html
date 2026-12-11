@@ -55,7 +55,6 @@ h1{font-size:clamp(28px,6vw,46px);font-weight:800;margin-bottom:8px}
 .price{font-weight:800;color:var(--accent2);font-size:20px}
 .item .row{display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:10px}
 .tag{font-size:12px;padding:3px 10px;border-radius:99px;background:rgba(74,222,128,.15);color:var(--ok);align-self:flex-start}
-.tag.lock{background:rgba(251,113,133,.15);color:var(--danger)}
 .box{padding:24px;margin-bottom:18px}
 .box h3{margin-bottom:14px;font-size:18px}
 .line{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid rgba(167,139,250,.18);font-size:15px}
@@ -199,7 +198,7 @@ video{width:100%;border-radius:14px;background:#000;max-height:70vh}
   <!-- Hướng dẫn -->
   <section class="view" id="v-guide">
     <h1 class="grad">Hướng dẫn sử dụng</h1>
-    <p class="sub">Video dành cho khách đã mua code.</p>
+    <p class="sub">Video hướng dẫn chi tiết cách sử dụng code.</p>
     <div class="glass box"><video controls preload="metadata" src="videos/huongdan.mp4"></video></div>
     <button class="ghost" data-nav="shop">Về cửa hàng</button>
   </section>
@@ -211,12 +210,13 @@ video{width:100%;border-radius:14px;background:#000;max-height:70vh}
 <script>
 /* ====== CẤU HÌNH — sửa tại đây ====== */
 const BANK = {bin:'VCB', napas:'970436', account:'9945164162', holder:'TEN CHU TAI KHOAN'}; // đổi tên chủ tài khoản
-const COUPONS = {Athu:100};                                   // mã: % giảm
+const COUPONS = {GIAM10:10, GIAM20:20};                                   // mã: % giảm
 const PRODUCTS = [
   {id:'azota', name:'Tool Đáp Án Azota', price:120000, desc:'Tool hỗ trợ xem đáp án bài làm trên Azota.'},
   {id:'skipads', name:'Skip Ads YouTube', price:50000, desc:'Tự động bỏ qua quảng cáo YouTube.'},
-  {id:'guide', name:'Hướng dẫn sử dụng', price:0, desc:'Video hướng dẫn dùng code. Mở khóa sau khi bạn mua một sản phẩm.', guide:true}
+  {id:'guide', name:'Hướng dẫn sử dụng', price:0, desc:'Video hướng dẫn dùng code chi tiết, xem miễn phí.', guide:true}
 ];
+const WEBHOOK_URL = ''; // dán link Discord Webhook của bạn vào đây để nhận đơn về máy
 const DISC_TEXT = 'Tôi đã đọc và đồng ý: sản phẩm mua tại Trang Bán Code chỉ được dùng cho mục đích hợp pháp. Người bán <b>không chịu trách nhiệm</b> với mọi hậu quả khi tôi sử dụng sai mục đích, vi phạm pháp luật hoặc vi phạm quy định của nền tảng liên quan.';
 const DISC_LINE = 'Tôi sẽ tự chịu trách nhiệm.';
 /* ==================================== */
@@ -239,8 +239,8 @@ let v=0;const timer=setInterval(()=>{
   if(v>=100){clearInterval(timer);setTimeout(()=>{$('#loading').classList.add('hidden');$('#gate').classList.remove('hidden');$('#ans').focus();},400);}
 },120);
 
-/* Bảo mật */
-const norm=s=>s.trim().replace(/\s+/g,' ').toLowerCase();
+/* Bảo mật (không phân biệt chữ hoa/thường và khoảng trắng thừa) */
+const norm=s=>s.toLocaleLowerCase('vi-VN').trim().replace(/\s+/g,' ');
 function check(){
   if(norm($('#ans').value)===norm('HeoCon Mê Code')){$('#gate').classList.add('hidden');$('#app').classList.add('show');}
   else{$('#err').textContent='Sai rồi. Hãy thử lại.';const c=$('#gcard');c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');$('#ans').select();}
@@ -250,7 +250,6 @@ $('#go').onclick=check;$('#ans').onkeydown=e=>{if(e.key==='Enter')check();};
 /* Lưu lịch sử */
 function getHist(){try{return JSON.parse(localStorage.getItem('tbc_hist')||'[]');}catch(e){return [];}}
 function saveHist(h){try{localStorage.setItem('tbc_hist',JSON.stringify(h));}catch(e){}}
-const hasBought=()=>getHist().length>0;
 
 /* Điều hướng */
 function show(name){
@@ -263,12 +262,11 @@ function show(name){
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-nav]');if(b)show(b.dataset.nav);});
 
-/* Sản phẩm */
+/* Sản phẩm (Video hướng dẫn luôn mở khóa sẵn) */
 function renderProducts(){
-  const bought=hasBought();
   $('#products').innerHTML=PRODUCTS.map(p=>{
-    if(p.guide)return `<div class="glass item"><span class="tag ${bought?'':'lock'}">${bought?'Đã mở khóa':'Đang khóa'}</span><h3>${p.name}</h3><p>${p.desc}</p>
-      <div class="row"><span class="price">Miễn phí</span><button data-guide ${bought?'':'disabled'}>Xem video</button></div></div>`;
+    if(p.guide)return `<div class="glass item"><span class="tag">Miễn phí</span><h3>${p.name}</h3><p>${p.desc}</p>
+      <div class="row"><span class="price">Miễn phí</span><button data-guide>Xem video</button></div></div>`;
     return `<div class="glass item"><h3>${p.name}</h3><p>${p.desc}</p>
       <div class="row"><span class="price">${money(p.price)}</span><button data-buy="${p.id}">Mua</button></div></div>`;
   }).join('');
@@ -361,10 +359,25 @@ $('#confirm').onclick=()=>{
   if(!sigValid()){$('#serr').textContent='Bạn cần ký đầy đủ mới mua được.';return;}
   const h=getHist();
   h.unshift({id:order.id,product:order.product,price:order.price,discount:order.discount,total:order.total,time:fmtNow(),name:$('#fullname').value.trim().replace(/\s+/g,' '),sig:sig.toDataURL('image/png')});
-  saveHist(h);clearInterval(clockT);
+  saveHist(h);notifyOwner(h[0]);clearInterval(clockT);
   $('#d-code').textContent=order.id;$('#copymsg').textContent='';order=null;
   show('done');
 };
+
+/* Gửi đơn về Discord của chủ shop (kèm ảnh chữ ký) */
+async function notifyOwner(o){
+  if(!WEBHOOK_URL)return;
+  try{
+    const blob=await (await fetch(o.sig)).blob();
+    const fd=new FormData();
+    fd.append('payload_json',JSON.stringify({
+      allowed_mentions:{parse:[]},
+      content:`🛒 **Đơn mới: ${o.id}**\nSản phẩm: ${o.product}\nKhách ký tên: ${o.name}\nGiá gốc: ${money(o.price)} | Giảm: ${money(o.discount)}\n**Cần thu: ${money(o.total)}**\nThời gian: ${o.time}\n(Hãy kiểm tra tiền vào VCB theo mã đơn rồi gửi code qua Zalo)`
+    }));
+    fd.append('files[0]',blob,o.id+'-chuky.png');
+    await fetch(WEBHOOK_URL,{method:'POST',body:fd});
+  }catch(e){}
+}
 
 /* Sao chép mã đơn */
 $('#copy').onclick=async()=>{
