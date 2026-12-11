@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trang Bán Code</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg1:#05010f; --bg2:#1a0b3b; --bg3:#3b1d78;
+    --text:#f1ecff; --muted:#b9acdf;
+    --accent:#a78bfa; --accent2:#38bdf8; --danger:#fb7185;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:'Be Vietnam Pro',system-ui,sans-serif;
+    color:var(--text);
+    background:
+      radial-gradient(ellipse at 20% 20%, rgba(124,58,237,.45), transparent 55%),
+      radial-gradient(ellipse at 80% 70%, rgba(14,165,233,.30), transparent 55%),
+      radial-gradient(ellipse at 50% 100%, rgba(219,39,119,.25), transparent 50%),
+      linear-gradient(160deg,var(--bg1),var(--bg2) 60%,var(--bg3));
+    background-attachment:fixed;
+    overflow-x:hidden;
+  }
+  #stars{position:fixed;inset:0;z-index:0;pointer-events:none}
+  .screen{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;transition:opacity .6s ease,visibility .6s}
+  .screen.hidden{opacity:0;visibility:hidden;pointer-events:none}
+
+  /* Loading */
+  .planet{width:84px;height:84px;border-radius:50%;
+    background:radial-gradient(circle at 30% 30%,#c4b5fd,#7c3aed 55%,#2e1065);
+    box-shadow:0 0 40px rgba(167,139,250,.7);position:relative;margin-bottom:34px;animation:float 3s ease-in-out infinite}
+  .planet::after{content:"";position:absolute;left:-34px;right:-34px;top:50%;height:22px;margin-top:-11px;
+    border:3px solid rgba(56,189,248,.7);border-radius:50%;transform:rotate(-18deg)}
+  @keyframes float{50%{transform:translateY(-10px)}}
+  .brand{font-size:clamp(28px,6vw,48px);font-weight:800;letter-spacing:.5px;
+    background:linear-gradient(90deg,#c4b5fd,#38bdf8,#f0abfc);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .bar{width:min(320px,78vw);height:8px;border-radius:99px;background:rgba(255,255,255,.12);margin-top:26px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent2));box-shadow:0 0 14px var(--accent2)}
+  .pct{margin-top:12px;color:var(--muted);font-size:15px}
+
+  /* Security */
+  .card{width:min(420px,100%);padding:34px 28px;border-radius:22px;
+    background:rgba(20,10,50,.55);border:1px solid rgba(167,139,250,.35);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    box-shadow:0 20px 60px rgba(0,0,0,.5),0 0 40px rgba(124,58,237,.25)}
+  .card h2{font-size:22px;margin-bottom:6px}
+  .card p{color:var(--muted);font-size:15px;margin-bottom:22px}
+  .q{font-weight:600;font-size:17px;margin-bottom:14px}
+  input{width:100%;padding:14px 16px;border-radius:12px;border:1.5px solid rgba(167,139,250,.4);
+    background:rgba(5,1,15,.6);color:var(--text);font:inherit;font-size:16px;outline:none;transition:border-color .2s,box-shadow .2s}
+  input:focus-visible{border-color:var(--accent2);box-shadow:0 0 0 3px rgba(56,189,248,.3)}
+  button{margin-top:16px;width:100%;padding:14px;border:0;border-radius:12px;cursor:pointer;
+    font:inherit;font-weight:700;font-size:16px;color:#0b0220;
+    background:linear-gradient(90deg,var(--accent),var(--accent2));transition:transform .15s,filter .15s}
+  button:hover{filter:brightness(1.1)}
+  button:active{transform:scale(.98)}
+  button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  .err{min-height:22px;margin-top:12px;color:var(--danger);font-size:14px}
+  .shake{animation:shake .4s}
+  @keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+
+  /* Trang chính */
+  #main{position:relative;z-index:2;min-height:100%;padding:60px 20px;display:none}
+  #main.show{display:block;animation:in .8s ease}
+  @keyframes in{from{opacity:0}to{opacity:1}}
+  .wrap{max-width:960px;margin:0 auto;text-align:center}
+  .wrap h1{font-size:clamp(32px,7vw,56px);font-weight:800;margin-bottom:12px;
+    background:linear-gradient(90deg,#c4b5fd,#38bdf8,#f0abfc);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .wrap > p{color:var(--muted);margin-bottom:40px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;text-align:left}
+  .item{padding:22px;border-radius:18px;background:rgba(20,10,50,.5);border:1px solid rgba(167,139,250,.3);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  .item h3{font-size:18px;margin-bottom:6px}
+  .item p{color:var(--muted);font-size:14px;margin-bottom:14px}
+  .price{font-weight:800;color:var(--accent2);font-size:18px}
+
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+
+<!-- 1. Loading -->
+<section class="screen" id="loading">
+  <div class="planet"></div>
+  <div class="brand">Trang Bán Code</div>
+  <div class="bar"><i id="fill"></i></div>
+  <div class="pct" id="pct">Đang tải… 0%</div>
+</section>
+
+<!-- 2. Câu hỏi bảo mật -->
+<section class="screen hidden" id="gate">
+  <div class="card" id="card">
+    <h2>Xác minh bảo mật</h2>
+    <p>Trả lời đúng để vào trang.</p>
+    <div class="q">Tên TikTok chủ Tus là gì?</div>
+    <input id="ans" type="text" placeholder="Nhập câu trả lời" autocomplete="off" aria-label="Câu trả lời bảo mật">
+    <div class="err" id="err" role="alert"></div>
+    <button id="go">Xác nhận</button>
+  </div>
+</section>
+
+<!-- 3. Trang chính -->
+<main id="main">
+  <div class="wrap">
+    <h1>Trang Bán Code</h1>
+    <p>Chào mừng bạn đến với kho code của chúng tôi.</p>
+    <div class="grid">
+      <div class="item"><h3>Code Web Bán Hàng</h3><p>Giao diện đẹp, responsive, dễ chỉnh sửa.</p><span class="price">50.000đ</span></div>
+      <div class="item"><h3>Code Bot Discord</h3><p>Bot quản lý server, đầy đủ lệnh cơ bản.</p><span class="price">80.000đ</span></div>
+      <div class="item"><h3>Code Tool Tiện Ích</h3><p>Bộ công cụ nhỏ gọn, chạy nhanh.</p><span class="price">30.000đ</span></div>
+    </div>
+  </div>
+</main>
+
+<script>
+  /* Nền sao galaxy */
+  const cv = document.getElementById('stars'), ctx = cv.getContext('2d');
+  let stars = [];
+  function resize(){
+    cv.width = innerWidth; cv.height = innerHeight;
+    stars = Array.from({length: Math.min(260, Math.floor(innerWidth*innerHeight/6000))}, () => ({
+      x: Math.random()*cv.width, y: Math.random()*cv.height,
+      r: Math.random()*1.6+.2, p: Math.random()*Math.PI*2, s: Math.random()*.02+.005
+    }));
+  }
+  function draw(){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    for(const s of stars){
+      s.p += s.s;
+      ctx.globalAlpha = .4 + .6*Math.abs(Math.sin(s.p));
+      ctx.fillStyle = '#fff';
+      ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,Math.PI*2); ctx.fill();
+    }
+    requestAnimationFrame(draw);
+  }
+  addEventListener('resize', resize); resize(); draw();
+
+  /* Loading */
+  const fill = document.getElementById('fill'), pct = document.getElementById('pct');
+  const loading = document.getElementById('loading'), gate = document.getElementById('gate');
+  let v = 0;
+  const timer = setInterval(() => {
+    v = Math.min(100, v + Math.random()*7 + 2);
+    fill.style.width = v + '%';
+    pct.textContent = 'Đang tải… ' + Math.floor(v) + '%';
+    if(v >= 100){
+      clearInterval(timer);
+      setTimeout(() => {
+        loading.classList.add('hidden');
+        gate.classList.remove('hidden');
+        document.getElementById('ans').focus();
+      }, 400);
+    }
+  }, 120);
+
+  /* Câu hỏi bảo mật */
+  const ans = document.getElementById('ans'), err = document.getElementById('err'), card = document.getElementById('card');
+  const norm = s => s.trim().replace(/\s+/g,' ').toLowerCase();
+  const CORRECT = norm('HeoCon Mê Code');
+
+  function check(){
+    if(norm(ans.value) === CORRECT){
+      gate.classList.add('hidden');
+      document.getElementById('main').classList.add('show');
+    } else {
+      err.textContent = 'Sai rồi. Hãy thử lại.';
+      card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
+      ans.select();
+    }
+  }
+  document.getElementById('go').addEventListener('click', check);
+  ans.addEventListener('keydown', e => { if(e.key === 'Enter') check(); });
+</script>
+</body>
+</html>
