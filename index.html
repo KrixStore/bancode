@@ -108,11 +108,12 @@ video{width:100%;border-radius:14px;background:#000;max-height:70vh}
 <section class="screen hidden" id="gate">
   <div class="card glass" id="gcard">
     <h2>Xác minh bảo mật</h2>
-    <p>Trả lời đúng để vào trang.</p>
-    <div class="q">Tên TikTok chủ Tus là gì?</div>
-    <input id="ans" type="text" placeholder="Nhập câu trả lời" autocomplete="off" aria-label="Câu trả lời bảo mật">
-    <div class="err" id="err" role="alert"></div>
-    <button class="full" id="go">Xác nhận</button>
+    <p>Chọn một lý do để vào trang.</p>
+    <div class="q">Bạn tìm đến code vì quá mệt mỏi hay tò mò</div>
+    <div class="hrow">
+      <button type="button" data-enter>Mệt mỏi</button>
+      <button type="button" class="ghost" data-enter>Tò mò</button>
+    </div>
   </div>
 </section>
 
@@ -236,16 +237,15 @@ addEventListener('resize',resize);resize();draw();
 /* Loading */
 let v=0;const timer=setInterval(()=>{
   v=Math.min(100,v+Math.random()*7+2);$('#fill').style.width=v+'%';$('#pct').textContent='Đang tải… '+Math.floor(v)+'%';
-  if(v>=100){clearInterval(timer);setTimeout(()=>{$('#loading').classList.add('hidden');$('#gate').classList.remove('hidden');$('#ans').focus();},400);}
+  if(v>=100){clearInterval(timer);setTimeout(()=>{$('#loading').classList.add('hidden');$('#gate').classList.remove('hidden');},400);}
 },120);
 
-/* Bảo mật (không phân biệt chữ hoa/thường và khoảng trắng thừa) */
-const norm=s=>s.toLocaleLowerCase('vi-VN').trim().replace(/\s+/g,' ');
-function check(){
-  if(norm($('#ans').value)===norm('HeoCon Mê Code')){$('#gate').classList.add('hidden');$('#app').classList.add('show');}
-  else{$('#err').textContent='Sai rồi. Hãy thử lại.';const c=$('#gcard');c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');$('#ans').select();}
+/* Bảo mật (chọn nút nào cũng vào được) */
+function enterSite(){
+  $('#gate').classList.add('hidden');
+  $('#app').classList.add('show');
 }
-$('#go').onclick=check;$('#ans').onkeydown=e=>{if(e.key==='Enter')check();};
+document.querySelectorAll('[data-enter]').forEach(btn=>btn.onclick=enterSite);
 
 /* Lưu lịch sử */
 function getHist(){try{return JSON.parse(localStorage.getItem('tbc_hist')||'[]');}catch(e){return [];}}
