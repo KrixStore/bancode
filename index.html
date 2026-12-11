@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trang Bán Code</title>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{--bg1:#05010f;--bg2:#1a0b3b;--bg3:#3b1d78;--text:#f1ecff;--muted:#b9acdf;--accent:#a78bfa;--accent2:#38bdf8;--danger:#fb7185;--ok:#4ade80;--warn:#fbbf24}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -29,6 +29,7 @@ body{font-family:'Be Vietnam Pro',system-ui,sans-serif;color:var(--text);
 .q{font-weight:600;font-size:17px;margin-bottom:14px}
 input[type=text]{width:100%;padding:13px 15px;border-radius:12px;border:1.5px solid rgba(167,139,250,.4);background:rgba(5,1,15,.6);color:var(--text);font:inherit;font-size:16px;outline:none}
 input:focus-visible{border-color:var(--accent2);box-shadow:0 0 0 3px rgba(56,189,248,.3)}
+input#siginput{width:min(340px,100%);height:74px;margin:0 auto;display:block;text-align:center;font-family:'Dancing Script',cursive;font-size:34px;font-weight:700;letter-spacing:1px;color:#38bdf8;background:rgba(5,1,15,.75);border:1.5px dashed rgba(167,139,250,.6)}
 button{padding:13px 18px;border:0;border-radius:12px;cursor:pointer;font:inherit;font-weight:700;font-size:15px;color:#0b0220;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:transform .15s,filter .15s}
 button:hover{filter:brightness(1.1)}button:active{transform:scale(.98)}
 button:focus-visible{outline:3px solid #fff;outline-offset:2px}
@@ -68,22 +69,21 @@ h1{font-size:clamp(28px,6vw,46px);font-weight:800;margin-bottom:8px}
 .qr img{width:min(280px,100%);border-radius:14px;background:#fff;padding:8px}
 .qr .info{margin-top:12px;font-size:14px;color:var(--muted);line-height:1.7}
 .qr .info b{color:var(--text)}
-canvas#sig{width:min(320px,100%);aspect-ratio:1/1;height:auto;border-radius:12px;background:#fff;touch-action:none;cursor:crosshair;display:block;margin:0 auto}
 #qrbox{display:inline-block;background:#fff;padding:12px;border-radius:14px}
 #qrbox img,#qrbox svg{width:min(260px,70vw);height:auto;display:block}
 .disc{font-size:14px;line-height:1.7;color:var(--muted);margin-bottom:14px}
 .disc b{color:var(--text)}
 .code{font-size:clamp(22px,5vw,30px);font-weight:800;letter-spacing:1.5px;color:var(--accent2);background:rgba(5,1,15,.6);border:1.5px dashed rgba(167,139,250,.5);border-radius:14px;padding:16px;margin:10px 0 16px;word-break:break-all;user-select:all}
 .code-deliver{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:14px;text-align:left;white-space:pre-wrap;word-break:break-all;color:#4ade80;background:rgba(5,1,15,.85);border:1.5px solid rgba(74,222,128,.45);border-radius:14px;padding:16px;margin:10px 0 16px;max-height:260px;overflow:auto;user-select:all}
-a.btn{display:inline-block;text-decoration:none;padding:13px 18px;border-radius:12px;font-weight:700;font-size:15px;border:1px solid rgba(167,139,250,.5);color:var(--text);background:linear-gradient(90deg,var(--accent),var(--accent2));color:#0b0220}
+a.btn{display:inline-block;text-decoration:none;padding:13px 18px;border-radius:12px;font-weight:700;font-size:15px;border:1px solid rgba(167,139,250,.5);background:linear-gradient(90deg,var(--accent),var(--accent2));color:#0b0220}
 .modal{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:16px;overflow:auto}
 .modal.on{display:flex}
 .mbox{width:min(560px,100%);padding:26px;max-height:92vh;overflow:auto}
 .mbox h3{text-align:center;margin-bottom:14px}
-.mbox img.sg{height:90px;background:#fff;border-radius:8px;padding:3px;display:block;margin:8px 0}
+.sig-preview{display:inline-block;padding:8px 22px;background:#fff;color:#111;border-radius:8px;font-family:'Dancing Script',cursive;font-size:28px;font-weight:700;margin:8px 0}
 .hist button{margin-top:10px;padding:9px 16px}
 .sigok{font-size:13px;margin-top:8px;text-align:center;min-height:18px}
-.hint{font-size:13px;color:var(--muted);margin:10px 0}
+.hint{font-size:13px;color:var(--muted);margin:10px 0;line-height:1.55}
 .hrow{display:flex;gap:10px;margin-top:12px}
 .hrow button{flex:1}
 .hist{padding:18px 20px;margin-bottom:14px}
@@ -173,9 +173,11 @@ video{width:100%;border-radius:14px;background:#000;max-height:70vh}
       <div class="glass box">
         <h3>Ký xác nhận mua</h3>
         <input id="fullname" type="text" placeholder="Nhập họ và tên của bạn" autocomplete="name" aria-label="Họ và tên" style="margin-bottom:14px">
-        <canvas id="sig" aria-label="Ô ký tên"></canvas>
+        <input id="siginput" type="text" placeholder="Gõ tên để ký" autocomplete="off" aria-label="Ô chữ ký tên">
         <div class="sigok" id="sigok"></div>
-        <div class="hint">Nhập họ tên và vẽ chữ ký đầy đủ vào ô vuông. Làm xong cả hai thì nút Xác nhận mua mới sáng lên.</div>
+        <div class="hint" style="text-align:center">
+          <b>Cách ký:</b> Nhập đầy đủ họ tên ở ô trên, sau đó bấm vào ô chữ ký bên dưới và gõ <b>tên</b> của bạn (ví dụ: ở trên nhập <i>Trần Minh Quân</i> thì ô ký chỉ cần gõ <i>Quân</i>).
+        </div>
         <div class="hrow"><button class="ghost" id="clear">Xóa chữ ký</button><button id="confirm" disabled>Xác nhận mua</button></div>
         <div class="err" id="serr"></div>
       </div>
@@ -184,8 +186,8 @@ video{width:100%;border-radius:14px;background:#000;max-height:70vh}
 
   <!-- Trạng thái xử lý / Nhận code -->
   <section class="view" id="v-done">
-    <h1 class="grad" id="d-title">Đang xác minh thanh toán</h1>
-    <p class="sub" id="d-sub">Hệ thống đã gửi báo cáo đơn hàng. Vui lòng giữ nguyên trang hoặc xem trong Lịch sử giao dịch.</p>
+    <h1 class="grad" id="d-title">Đang chờ xử lí thanh toán</h1>
+    <p class="sub" id="d-sub">Hệ thống đang kiểm tra giao dịch của bạn. Code sẽ tự động hiển thị ngay sau khi thanh toán được xác nhận.</p>
     <div class="glass box" style="text-align:center" id="d-box">
       <div class="hint">Mã đơn hàng</div>
       <div class="code" id="d-code"></div>
@@ -248,7 +250,7 @@ const PRODUCTS = [
 const TG_TOKEN = '9033451075:AAEyfneOhbzPItBsfynyr63ZdPa_Io5bfHM';
 const TG_CHAT_ID = '8884567146';
 
-const DISC_TEXT = 'Tôi đã đọc và đồng ý: sản phẩm mua tại Trang Bán Code chỉ được dùng cho mục đích hợp pháp. Người bán <b>không chịu trách nhiệm</b> với mọi hậu quả khi tôi sử dụng sai mục đích, vi phạm pháp luật hoặc vi phạm quy định của nền tảng liên quan.';
+const DISC_TEXT = 'Tôi đã đọc và đồng ý: sản phẩm mua tại Trang Bán Code chỉ được dùng cho mục đích hợp pháp. Người bán không chịu trách nhiệm với mọi hậu quả khi tôi sử dụng sai mục đích, vi phạm pháp luật hoặc vi phạm quy định của nền tảng liên quan.';
 const DISC_LINE = 'Tôi sẽ tự chịu trách nhiệm.';
 /* ==================================== */
 
@@ -359,34 +361,49 @@ $('#pay').onclick=()=>{
   renderQR(c.t,note);
   $('#holder').textContent=BANK.holder;$('#q-amount').textContent=money(c.t);$('#q-note').textContent=note;
   $('#payrow').style.display='none';$('#after').style.display='block';
-  $('#fullname').value='';sizeSig();$('#after').scrollIntoView({behavior:'smooth'});
+  $('#fullname').value='';$('#siginput').value='';updateSig();$('#after').scrollIntoView({behavior:'smooth'});
 };
 
-/* Chữ ký */
-const sig=$('#sig'),sc=sig.getContext('2d');let drawing=false,len=0,lx=0,ly=0,bb=null;
-function sizeSig(){const r=sig.getBoundingClientRect();sig.width=r.width*2;sig.height=r.height*2;
-  sc.setTransform(2,0,0,2,0,0);sc.lineWidth=2.4;sc.lineCap='round';sc.lineJoin='round';sc.strokeStyle='#111';
-  len=0;bb=null;updateSig();}
-const pos=e=>{const r=sig.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top};};
-function sigValid(){const r=sig.getBoundingClientRect();
-  return !!bb&&len>=250&&(bb.x2-bb.x1)>=r.width*.3&&(bb.y2-bb.y1)>=r.height*.15;}
-const nameOk=()=>$('#fullname').value.trim().split(/\s+/).filter(Boolean).length>=2;
-function updateSig(){const sv=sigValid(),ok=sv&&nameOk();$('#confirm').disabled=!ok;
-  const m=$('#sigok');
-  if(ok){m.className='sigok ok';m.textContent='Đã đủ họ tên và chữ ký. Bạn có thể bấm Xác nhận mua.';}
-  else if(len>0&&!sv){m.className='sigok';m.textContent='Chữ ký chưa đầy đủ, hãy ký rõ và lớn hơn.';}
-  else if(sv&&!nameOk()){m.className='sigok';m.textContent='Hãy nhập đầy đủ họ và tên.';}
-  else{m.className='sigok';m.textContent='';}}
+/* Chữ ký dạng gõ tên vào ô chữ nhật nhỏ */
+const normVN = s => s.toLocaleLowerCase('vi-VN').trim().replace(/\s+/g,' ');
+const nameParts = () => $('#fullname').value.trim().split(/\s+/).filter(Boolean);
+const nameOk = () => nameParts().length >= 2;
+function sigValid(){
+  if(!nameOk()) return false;
+  const sigVal = normVN($('#siginput').value);
+  if(!sigVal) return false;
+  const givenName = normVN(nameParts().slice(-1)[0]);
+  const fullNorm = normVN($('#fullname').value);
+  return sigVal === givenName || sigVal === fullNorm;
+}
+function updateSig(){
+  const nOk = nameOk(), sOk = sigValid(), ok = nOk && sOk;
+  $('#confirm').disabled = !ok;
+  const m = $('#sigok');
+  if(ok){
+    m.className='sigok ok';
+    m.textContent='Đã hợp lệ họ tên và chữ ký. Bạn có thể bấm Xác nhận mua.';
+  } else if(!nOk && $('#fullname').value.trim()){
+    m.className='sigok';
+    m.textContent='Hãy nhập đầy đủ họ và tên (ít nhất 2 từ).';
+  } else if(nOk && !$('#siginput').value.trim()){
+    const sampleName = nameParts().slice(-1)[0];
+    m.className='sigok';
+    m.textContent=`Bấm vào ô chữ ký và gõ "${sampleName}" để xác nhận.`;
+  } else if(nOk && $('#siginput').value.trim() && !sOk){
+    const sampleName = nameParts().slice(-1)[0];
+    m.className='sigok bad';
+    m.textContent=`Chữ ký phải khớp với tên của bạn ("${sampleName}").`;
+  } else {
+    m.className='sigok';
+    m.textContent='';
+  }
+}
 $('#fullname').addEventListener('input',updateSig);
-sig.addEventListener('pointerdown',e=>{drawing=true;sig.setPointerCapture(e.pointerId);const p=pos(e);lx=p.x;ly=p.y;
-  if(!bb)bb={x1:p.x,y1:p.y,x2:p.x,y2:p.y};sc.beginPath();sc.moveTo(p.x,p.y);});
-sig.addEventListener('pointermove',e=>{if(!drawing)return;const p=pos(e);sc.lineTo(p.x,p.y);sc.stroke();
-  len+=Math.hypot(p.x-lx,p.y-ly);lx=p.x;ly=p.y;
-  bb.x1=Math.min(bb.x1,p.x);bb.y1=Math.min(bb.y1,p.y);bb.x2=Math.max(bb.x2,p.x);bb.y2=Math.max(bb.y2,p.y);});
-['pointerup','pointercancel'].forEach(t=>sig.addEventListener(t,()=>{drawing=false;updateSig();}));
-$('#clear').onclick=sizeSig;
+$('#siginput').addEventListener('input',updateSig);
+$('#clear').onclick=()=>{ $('#siginput').value=''; updateSig(); $('#siginput').focus(); };
 
-/* Tạo 1 tấm ảnh báo cáo (thông tin đơn + miễn trừ + chữ ký) */
+/* Tạo 1 tấm ảnh biên bản hợp đồng / miễn trừ gọn đẹp, không tràn chữ, không lệnh Telegram */
 function wrapText(c, text, x, y, maxW, lineH){
   const words = text.split(' ');
   let line = '';
@@ -400,121 +417,132 @@ function wrapText(c, text, x, y, maxW, lineH){
       line = test;
     }
   }
-  c.fillText(line.trim(), x, y);
+  if(line.trim()) c.fillText(line.trim(), x, y);
   return y + lineH;
 }
 
 async function makeReportBlob(o){
-  const w = 900, h = 1120;
+  try { await document.fonts.ready; } catch(e){}
+  const w = 960, h = 1040;
   const c = document.createElement('canvas');
   c.width = w; c.height = h;
   const g = c.getContext('2d');
 
-  // Nền tối sang trọng
+  // Nền tối trang trọng
   const bg = g.createLinearGradient(0, 0, w, h);
-  bg.addColorStop(0, '#09051a');
-  bg.addColorStop(1, '#1d1042');
+  bg.addColorStop(0, '#070414');
+  bg.addColorStop(1, '#190e3a');
   g.fillStyle = bg;
   g.fillRect(0, 0, w, h);
 
-  // Khung thẻ báo cáo
-  g.fillStyle = 'rgba(255,255,255,0.06)';
-  g.strokeStyle = 'rgba(167,139,250,0.55)';
+  // Khung biên bản hai viền
+  g.fillStyle = 'rgba(255,255,255,0.04)';
+  g.strokeStyle = 'rgba(167,139,250,0.65)';
   g.lineWidth = 3;
   g.beginPath();
-  g.roundRect(36, 36, w - 72, h - 72, 24);
+  g.roundRect(36, 36, w - 72, h - 72, 20);
   g.fill();
   g.stroke();
 
-  // Tiêu đề
+  g.strokeStyle = 'rgba(56,189,248,0.28)';
+  g.lineWidth = 1.5;
+  g.beginPath();
+  g.roundRect(48, 48, w - 96, h - 96, 14);
+  g.stroke();
+
+  // Quốc hiệu / Tiêu đề hợp đồng căn giữa, vừa khung tuyệt đối
+  g.textAlign = 'center';
+  g.fillStyle = '#b9acdf';
+  g.font = '600 18px "Be Vietnam Pro", sans-serif';
+  g.fillText('TRANG BÁN CODE · XÁC NHẬN GIAO DỊCH ĐIỆN TỬ', w / 2, 102);
+
   g.fillStyle = '#38bdf8';
-  g.font = '800 34px "Be Vietnam Pro", sans-serif';
-  g.fillText('BÁO CÁO ĐƠN HÀNG & MIỄN TRỪ TRÁCH NHIỆM', 70, 105);
+  g.font = '800 30px "Be Vietnam Pro", sans-serif';
+  g.fillText('BIÊN BẢN ĐƠN HÀNG & MIỄN TRỪ TRÁCH NHIỆM', w / 2, 146);
 
-  g.strokeStyle = 'rgba(167,139,250,0.3)';
+  g.textAlign = 'left';
+  g.strokeStyle = 'rgba(167,139,250,0.35)';
   g.lineWidth = 2;
-  g.beginPath(); g.moveTo(70, 130); g.lineTo(w - 70, 130); g.stroke();
+  g.beginPath(); g.moveTo(76, 174); g.lineTo(w - 76, 174); g.stroke();
 
-  // Thông tin đơn
+  // Bảng thông tin đơn hàng
   const rows = [
     ['Mã đơn hàng:', o.id],
     ['Sản phẩm:', o.product],
-    ['Người mua:', o.name],
-    ['Thời gian:', o.time],
-    ['Giá gốc:', money(o.price)],
+    ['Khách hàng:', o.name],
+    ['Thời gian lập:', o.time],
+    ['Giá niêm yết:', money(o.price)],
     ['Giảm giá:', money(o.discount)],
-    ['TỔNG CẦN THU:', money(o.total)]
+    ['TỔNG THANH TOÁN:', money(o.total)]
   ];
-  let y = 185;
+  let y = 224;
   rows.forEach(([k, val], idx) => {
     g.fillStyle = '#b9acdf';
-    g.font = '600 24px "Be Vietnam Pro", sans-serif';
-    g.fillText(k, 70, y);
+    g.font = '600 22px "Be Vietnam Pro", sans-serif';
+    g.fillText(k, 76, y);
 
     g.fillStyle = idx === rows.length - 1 ? '#4ade80' : '#ffffff';
-    g.font = idx === rows.length - 1 ? '800 30px "Be Vietnam Pro", sans-serif' : '700 24px "Be Vietnam Pro", sans-serif';
-    g.fillText(val, 310, y);
-    y += 52;
+    g.font = idx === rows.length - 1 ? '800 26px "Be Vietnam Pro", sans-serif' : '700 22px "Be Vietnam Pro", sans-serif';
+    g.fillText(val, 330, y);
+    y += 48;
   });
 
-  // Đường kẻ phân cách
-  g.beginPath(); g.moveTo(70, y - 12); g.lineTo(w - 70, y - 12); g.stroke();
+  // Đường kẻ phân cách điều khoản
+  g.beginPath(); g.moveTo(76, y - 10); g.lineTo(w - 76, y - 10); g.stroke();
   y += 28;
 
-  // Nội dung miễn trừ
+  // Điều khoản miễn trừ trách nhiệm
   g.fillStyle = '#fb7185';
-  g.font = '800 24px "Be Vietnam Pro", sans-serif';
-  g.fillText('CAM KẾT MIỄN TRỪ TRÁCH NHIỆM:', 70, y);
+  g.font = '800 22px "Be Vietnam Pro", sans-serif';
+  g.fillText('ĐIỀU KHOẢN CAM KẾT & MIỄN TRỪ TRÁCH NHIỆM:', 76, y);
   y += 38;
 
-  g.fillStyle = '#e2dcff';
-  g.font = '400 21px "Be Vietnam Pro", sans-serif';
-  const plainDisc = 'Tôi đã đọc và đồng ý: sản phẩm mua tại Trang Bán Code chỉ được dùng cho mục đích hợp pháp. Người bán không chịu trách nhiệm với mọi hậu quả khi tôi sử dụng sai mục đích, vi phạm pháp luật hoặc vi phạm quy định của nền tảng liên quan.';
-  y = wrapText(g, plainDisc, 70, y, w - 140, 32);
+  g.fillStyle = '#eae4ff';
+  g.font = '400 20px "Be Vietnam Pro", sans-serif';
+  y = wrapText(g, DISC_TEXT, 76, y, w - 152, 32);
 
   g.fillStyle = '#ffffff';
-  g.font = '700 22px "Be Vietnam Pro", sans-serif';
-  g.fillText(DISC_LINE, 70, y + 10);
-  y += 52;
+  g.font = '700 21px "Be Vietnam Pro", sans-serif';
+  g.fillText(DISC_LINE, 76, y + 10);
+  y += 62;
 
-  // Khung chữ ký người mua
+  // Khu vực chữ ký bên mua (căn phải như hợp đồng)
+  const boxW = 340, boxH = 145;
+  const boxX = w - 76 - boxW;
+
+  g.textAlign = 'center';
   g.fillStyle = '#b9acdf';
-  g.font = '600 21px "Be Vietnam Pro", sans-serif';
-  g.fillText('Chữ ký xác nhận của khách hàng:', 70, y);
-  y += 18;
+  g.font = '700 19px "Be Vietnam Pro", sans-serif';
+  g.fillText('BÊN MUA KÝ XÁC NHẬN', boxX + boxW / 2, y);
+  y += 16;
 
-  const sigBoxW = 300, sigBoxH = 260;
+  // Khung chữ ký chữ nhật nhỏ gọn
   g.fillStyle = '#ffffff';
   g.beginPath();
-  g.roundRect(70, y, sigBoxW, sigBoxH, 16);
+  g.roundRect(boxX, y, boxW, boxH, 12);
   g.fill();
 
-  const img = new Image();
-  img.src = o.sig;
-  await new Promise(res => { img.onload = res; img.onerror = res; });
-  g.drawImage(img, 80, y + 10, sigBoxW - 20, sigBoxH - 20);
+  g.fillStyle = '#0f172a';
+  g.font = '700 44px "Dancing Script", cursive';
+  g.fillText(o.sigText, boxX + boxW / 2, y + 76);
 
-  // Hướng dẫn lệnh duyệt cho admin ngay trên góc ảnh
-  g.fillStyle = '#b9acdf';
-  g.font = '600 20px "Be Vietnam Pro", sans-serif';
-  g.fillText('Lệnh duyệt Telegram:', 410, y + 40);
-  g.fillStyle = '#4ade80';
-  g.font = '700 21px monospace';
-  g.fillText('/done ' + o.id, 410, y + 80);
-  g.fillStyle = '#fb7185';
-  g.fillText('/notdone ' + o.id, 410, y + 120);
+  g.fillStyle = '#334155';
+  g.font = '600 17px "Be Vietnam Pro", sans-serif';
+  g.fillText(o.name, boxX + boxW / 2, y + 124);
 
+  g.textAlign = 'left';
   return await new Promise(res => c.toBlob(res, 'image/png'));
 }
 
-/* Gửi 1 tấm ảnh báo cáo + caption mã đơn về Telegram */
+/* Gửi ảnh hợp đồng + duy nhất dòng mã đơn hàng để bấm sao chép */
 async function sendTelegramReport(o){
   try{
     const blob = await makeReportBlob(o);
     const fd = new FormData();
     fd.append('chat_id', TG_CHAT_ID);
     fd.append('photo', blob, `${o.id}.png`);
-    fd.append('caption', `${o.id}\n📦 ${o.product} | 💰 ${money(o.total)} | 👤 ${o.name}\nDuyệt: /done ${o.id}\nTừ chối: /notdone ${o.id}`);
+    fd.append('caption', `<code>${o.id}</code>`);
+    fd.append('parse_mode', 'HTML');
     await fetch(`https://api.telegram.org/bot${TG_TOKEN}/sendPhoto`, {method:'POST', body:fd});
   }catch(e){}
 }
@@ -522,9 +550,12 @@ async function sendTelegramReport(o){
 /* Xác nhận mua */
 $('#confirm').onclick=async()=>{
   if(!nameOk()){$('#serr').textContent='Bạn cần nhập đầy đủ họ và tên.';return;}
-  if(!sigValid()){$('#serr').textContent='Bạn cần ký đầy đủ mới mua được.';return;}
+  if(!sigValid()){$('#serr').textContent='Bạn cần gõ tên của mình vào ô chữ ký.';return;}
   const btn=$('#confirm');
-  btn.disabled=true;btn.textContent='Đang gửi báo cáo...';
+  btn.disabled=true;btn.textContent='Đang xử lí...';
+
+  const cleanFull = $('#fullname').value.trim().replace(/\s+/g,' ');
+  const cleanSig = $('#siginput').value.trim().replace(/\s+/g,' ');
 
   const newOrder={
     id:order.id,
@@ -534,8 +565,8 @@ $('#confirm').onclick=async()=>{
     discount:order.discount,
     total:order.total,
     time:fmtNow(),
-    name:$('#fullname').value.trim().replace(/\s+/g,' '),
-    sig:sig.toDataURL('image/png'),
+    name:cleanFull,
+    sigText:cleanSig,
     status:'pending'
   };
   const h=getHist();
@@ -580,11 +611,11 @@ function renderDoneView(o){
       <a class="btn" href="https://zalo.me/0947888365" target="_blank" rel="noopener">Hỗ trợ qua Zalo 0947888365</a>
     `;
   } else {
-    $('#d-title').textContent='Đang chờ duyệt thanh toán';
-    $('#d-sub').textContent='Báo cáo đơn hàng đã gửi tới Admin. Code sẽ tự động hiện ra ngay khi được duyệt.';
+    $('#d-title').textContent='Đang chờ xử lí thanh toán';
+    $('#d-sub').textContent='Hệ thống đang kiểm tra giao dịch của bạn. Code sẽ tự động hiện ra ngay khi hoàn tất.';
     box.innerHTML=`
       <div class="spinner" aria-hidden="true"></div>
-      <div class="msg warn">Đang kiểm tra giao dịch... Trang sẽ tự động cập nhật!</div>
+      <div class="msg warn">Đang chờ xử lí thanh toán...</div>
       <button class="ghost" style="margin-top:12px" id="copy-id">Sao chép mã đơn</button>
       <div class="msg" id="copymsg" role="status"></div>
     `;
@@ -618,7 +649,6 @@ async function pollTelegram(){
         if(String(msg.chat.id) !== String(TG_CHAT_ID)) continue;
 
         const txt = msg.text.trim();
-        // Hỗ trợ "/done TBC12345678" hoặc "/done" (duyệt đơn đang chờ mới nhất)
         const mDone = txt.match(/^\/done(?:@\w+)?(?:\s+([A-Za-z0-9_-]+))?$/i);
         const mNot = txt.match(/^\/notdone(?:@\w+)?\s+([A-Za-z0-9_-]+)$/i);
 
@@ -648,7 +678,6 @@ async function pollTelegram(){
           const cur = hist.find(x => x.id === activeOrderId);
           if(cur) renderDoneView(cur);
         }
-        // Nếu đang mở modal chi tiết thì cập nhật luôn
         if($('#modal').classList.contains('on') && currentModalId){
           openOrderModal(currentModalId);
         }
@@ -663,7 +692,7 @@ pollTelegram();
 function statusBadge(st){
   if(st==='done') return '<span class="status-pill st-done">Đã duyệt</span>';
   if(st==='failed') return '<span class="status-pill st-failed">Failed</span>';
-  return '<span class="status-pill st-pending">Chờ duyệt</span>';
+  return '<span class="status-pill st-pending">Đang xử lí</span>';
 }
 
 function renderHistory(){
@@ -710,10 +739,12 @@ function openOrderModal(id){
       </div>
       <a class="btn" style="display:block;text-align:center;margin-top:10px" href="https://zalo.me/0947888365" target="_blank" rel="noopener">Hỗ trợ qua Zalo 0947888365</a>`;
   } else {
-    extraBlock = `<div class="msg warn" style="margin-top:14px">⏳ Trạng thái: Đang chờ xác nhận thanh toán...</div>`;
+    extraBlock = `<div class="msg warn" style="margin-top:14px">⏳ Trạng thái: Đang chờ xử lí thanh toán...</div>`;
   }
 
-  $('#mcontent').innerHTML=`<h3>CHI TIẾT ĐƠN HÀNG VÀ MIỄN TRỪ TRÁCH NHIỆM</h3>
+  const sigDisplay = escHtml(x.sigText || x.name || '');
+
+  $('#mcontent').innerHTML=`<h3>BIÊN BẢN ĐƠN HÀNG VÀ MIỄN TRỪ TRÁCH NHIỆM</h3>
     <div class="line"><span>Mã đơn</span><span><b>${x.id}</b></span></div>
     <div class="line"><span>Sản phẩm</span><span>${x.product}</span></div>
     <div class="line"><span>Thời gian mua</span><span>${x.time}</span></div>
@@ -723,8 +754,8 @@ function openOrderModal(id){
     ${extraBlock}
     <div class="disc" style="margin-top:16px">${DISC_TEXT}</div>
     <div><b>${DISC_LINE}</b></div>
-    <img class="sg" src="${x.sig}" alt="Chữ ký người mua">
-    <div class="hint">Người mua: <b>${x.name||'(chưa ghi họ tên)'}</b> · ký lúc ${x.time}</div>`;
+    <div class="sig-preview">${sigDisplay}</div>
+    <div class="hint">Người mua: <b>${escHtml(x.name||'(chưa ghi họ tên)')}</b> · ký lúc ${x.time}</div>`;
 
   const mcBtn = $('#modal-copy-code');
   if(mcBtn){
