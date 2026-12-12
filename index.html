@@ -104,10 +104,12 @@ h1{font-size:clamp(28px,6vw,46px);font-weight:800;margin-bottom:8px}
 .guide-stage{text-align:center;min-height:120px}
 .guide-stage img{max-width:100%;max-height:68vh;border-radius:14px;border:1px solid rgba(167,139,250,.35);background:rgba(5,1,15,.5);display:inline-block}
 .guide-stage img[data-empty="1"]{display:none}
-.preview-video-wrap{margin-top:14px;min-height:40px}
+.preview-card{margin-top:14px;padding:16px 18px;border-radius:16px;background:linear-gradient(145deg,rgba(124,58,237,.16),rgba(56,189,248,.10));border:1px solid rgba(167,139,250,.4)}
+.preview-desc{font-size:16px;font-weight:600;line-height:1.65;color:#ffffff}
+.preview-sub{margin-top:8px;font-size:13px;font-style:italic;color:rgba(185,172,223,.62);line-height:1.5}
+.preview-video-wrap{margin-top:14px;min-height:20px}
 .preview-video-wrap video{width:100%;max-height:300px;border-radius:14px;border:1px solid rgba(167,139,250,.35);background:rgba(5,1,15,.7);display:block}
 .preview-video-wrap video[data-empty="1"]{display:none}
-.preview-desc{margin-top:14px;font-size:14px;line-height:1.7;color:var(--text)}
 .empty{color:var(--muted);text-align:center;padding:40px 0}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -253,9 +255,12 @@ h1{font-size:clamp(28px,6vw,46px);font-weight:800;margin-bottom:8px}
   <div class="glass mbox">
     <h3 id="pv-title"></h3>
     <div class="line"><span>Giá</span><span class="price" id="pv-price"></span></div>
-    <div class="preview-desc" id="pv-desc"></div>
+    <div class="preview-card">
+      <div class="preview-desc" id="pv-desc"></div>
+      <div class="preview-sub" id="pv-sub"></div>
+    </div>
     <div class="preview-video-wrap">
-      <video id="pv-video" controls playsinline data-empty="1"></video>
+      <video id="pv-video" controls autoplay loop muted playsinline data-empty="1"></video>
     </div>
     <button class="full" id="pv-buy">Vào mua</button>
     <button class="ghost full" id="pv-close">Đóng</button>
@@ -279,7 +284,7 @@ const COUPONS = { CTU50: 50, GIAM20: 20 };
 const TAMPER_DEFAULT = 'https://www.tampermonkey.net/';
 const ADMIN_FACEBOOK_URL = 'https://www.facebook.com/me.do.dien.tu.669541';
 const GUIDE_TOTAL_IMAGES = 8;
-const GUIDE_INTERVAL_MS = 700;
+const GUIDE_INTERVAL_MS = 250;
 
 const PRODUCTS = [
   {
@@ -287,7 +292,8 @@ const PRODUCTS = [
     name: 'Tool Đáp Án Azota',
     price: 120000,
     desc: 'Tool hỗ trợ xem đáp án bài làm trên Azota.',
-    previewDesc: 'Công dụng hiện đáp án azota và auto click các đáp án một cách nhanh chóng. Đơn giản, tiện lợi, không cần cài app ngoài, sài thẳng trên google chrome, tránh được việc azota theo dõi thoát tab',
+    previewDesc: 'Hỗ trợ xem đáp án bài làm trên Azota nhanh chóng, rõ ràng và dễ sử dụng.',
+    previewNote: 'Bấm Vào mua để tiến hành tạo đơn và thanh toán',
     video: 'videos/azota.mp4',
     tamperUrl: 'https://gist.githubusercontent.com/KrixStore/0bce82dc36193ce5750aa768babdbac1/raw/731d037b2aa4211052fed805ce700a3f0332061c/heocon.user.js'
   },
@@ -296,7 +302,8 @@ const PRODUCTS = [
     name: 'Skip Ads YouTube',
     price: 50000,
     desc: 'Tự động bỏ qua quảng cáo YouTube.',
-    previewDesc: 'Công dụng skips quảng cáo youtube tự động, biến youtube thành "youtube premium" một cách đơn giản. Đặc biệt ko cài app ngoài mà sài trực tiếp trên google chrome và các trình duyệt khác',
+    previewDesc: 'Tự động bỏ qua quảng cáo YouTube giúp trải nghiệm xem liền mạch, không gián đoạn.',
+    previewNote: 'Bấm Vào mua để tiến hành tạo đơn và thanh toán',
     video: 'videos/yt-skip.mp4',
     tamperUrl: 'https://gist.github.com/KrixStore/bb0d0070d3b0bd4059632ed02763c968/raw/4f69a7037915383d953f048733a6d2dab453b4a4/skip.user.js'
   },
@@ -419,12 +426,18 @@ function openProductPreview(id) {
   $('#pv-title').textContent = p.name;
   $('#pv-price').textContent = money(p.price);
   $('#pv-desc').textContent = p.previewDesc || p.desc || '';
+  $('#pv-sub').textContent = p.previewNote || '';
   const vid = $('#pv-video');
   vid.pause();
+  vid.loop = true;
   vid.dataset.empty = '1';
   vid.removeAttribute('src');
   if (p.video) {
-    vid.onloadeddata = () => { vid.dataset.empty = '0'; };
+    vid.onloadeddata = () => {
+      vid.dataset.empty = '0';
+      vid.loop = true;
+      vid.play().catch(() => { });
+    };
     vid.onerror = () => { vid.dataset.empty = '1'; vid.removeAttribute('src'); };
     vid.src = p.video;
     vid.load();
