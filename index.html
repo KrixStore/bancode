@@ -173,10 +173,12 @@ video{width:100%;border-radius:14px;background:#000;max-height:70vh}
       <div class="glass box">
         <h3>Ký xác nhận mua</h3>
         <input id="fullname" type="text" placeholder="Nhập họ và tên của bạn" autocomplete="name" aria-label="Họ và tên" style="margin-bottom:14px">
+        <input id="phone" type="tel" inputmode="tel" placeholder="Số điện thoại Zalo (ví dụ: 0912345678)" autocomplete="tel" aria-label="Số điện thoại Zalo" style="margin-bottom:6px">
+        <div class="hint" style="margin:0 0 14px;text-align:left">⚠️ Lưu ý: hãy nhập đúng <b>số điện thoại đang dùng Zalo</b> để shop gửi hướng dẫn cho bạn.</div>
         <input id="siginput" type="text" placeholder="Gõ tên để ký" autocomplete="off" aria-label="Ô chữ ký tên">
         <div class="sigok" id="sigok"></div>
         <div class="hint" style="text-align:center">
-          <b>Cách ký:</b> Nhập đầy đủ họ tên ở ô trên, sau đó bấm vào ô chữ ký bên dưới và gõ <b>tên</b> của bạn (ví dụ: ở trên nhập <i>Trần Minh Quân</i> thì ô ký chỉ cần gõ <i>Quân</i>).
+          <b>Cách ký:</b> Nhập đầy đủ họ tên và số điện thoại Zalo ở các ô trên, sau đó bấm vào ô chữ ký bên dưới và gõ <b>tên</b> của bạn (ví dụ: ở trên nhập <i>Trần Minh Quân</i> thì ô ký chỉ cần gõ <i>Quân</i>).
         </div>
         <div class="hrow"><button class="ghost" id="clear">Xóa chữ ký</button><button id="confirm" disabled>Xác nhận mua</button></div>
         <div class="err" id="serr"></div>
@@ -361,15 +363,22 @@ $('#pay').onclick=()=>{
   renderQR(c.t,note);
   $('#holder').textContent=BANK.holder;$('#q-amount').textContent=money(c.t);$('#q-note').textContent=note;
   $('#payrow').style.display='none';$('#after').style.display='block';
-  $('#fullname').value='';$('#siginput').value='';updateSig();$('#after').scrollIntoView({behavior:'smooth'});
+  $('#fullname').value='';$('#phone').value='';$('#siginput').value='';updateSig();$('#after').scrollIntoView({behavior:'smooth'});
 };
 
 /* Chữ ký dạng gõ tên vào ô chữ nhật nhỏ */
 const normVN = s => s.toLocaleLowerCase('vi-VN').trim().replace(/\s+/g,' ');
 const nameParts = () => $('#fullname').value.trim().split(/\s+/).filter(Boolean);
 const nameOk = () => nameParts().length >= 2;
+const phoneNorm = v => {
+  let d = String(v||'').replace(/[\s.\-()]/g,'');
+  if(d.startsWith('+84')) d = '0' + d.slice(3);
+  else if(/^84\d{9}$/.test(d)) d = '0' + d.slice(2);
+  return d;
+};
+const phoneOk = () => /^0[35789]\d{8}$/.test(phoneNorm($('#phone').value));
 function sigValid(){
-  if(!nameOk()) return false;
+  if(!nameOk() || !phoneOk()) return false;
   const sigVal = normVN($('#siginput').value);
   if(!sigVal) return false;
   const givenName = normVN(nameParts().slice(-1)[0]);
@@ -377,29 +386,29 @@ function sigValid(){
   return sigVal === givenName || sigVal === fullNorm;
 }
 function updateSig(){
-  const nOk = nameOk(), sOk = sigValid(), ok = nOk && sOk;
+  const nOk = nameOk(), pOk = phoneOk(), sOk = sigValid(), ok = nOk && pOk && sOk;
   $('#confirm').disabled = !ok;
   const m = $('#sigok');
+  const sigTxt = $('#siginput').value.trim();
   if(ok){
     m.className='sigok ok';
-    m.textContent='Đã hợp lệ họ tên và chữ ký. Bạn có thể bấm Xác nhận mua.';
-  } else if(!nOk && $('#fullname').value.trim()){
+    m.textContent='Đã hợp lệ họ tên, số Zalo và chữ ký. Bạn có thể bấm Xác nhận mua.';
+  } else if(!nOk){
     m.className='sigok';
-    m.textContent='Hãy nhập đầy đủ họ và tên (ít nhất 2 từ).';
-  } else if(nOk && !$('#siginput').value.trim()){
-    const sampleName = nameParts().slice(-1)[0];
+    m.textContent = $('#fullname').value.trim() ? 'Hãy nhập đầy đủ họ và tên (ít nhất 2 từ).' : '';
+  } else if(!pOk){
+    m.className='sigok' + ($('#phone').value.trim() ? ' bad' : '');
+    m.textContent = $('#phone').value.trim() ? 'Số điện thoại Zalo chưa đúng (cần 10 số, ví dụ 0912345678).' : 'Hãy nhập số điện thoại Zalo của bạn.';
+  } else if(!sigTxt){
     m.className='sigok';
-    m.textContent=`Bấm vào ô chữ ký và gõ "${sampleName}" để xác nhận.`;
-  } else if(nOk && $('#siginput').value.trim() && !sOk){
-    const sampleName = nameParts().slice(-1)[0];
-    m.className='sigok bad';
-    m.textContent=`Chữ ký phải khớp với tên của bạn ("${sampleName}").`;
+    m.textContent=`Bấm vào ô chữ ký và gõ "${nameParts().slice(-1)[0]}" để xác nhận.`;
   } else {
-    m.className='sigok';
-    m.textContent='';
+    m.className='sigok bad';
+    m.textContent=`Chữ ký phải khớp với tên của bạn ("${nameParts().slice(-1)[0]}").`;
   }
 }
 $('#fullname').addEventListener('input',updateSig);
+$('#phone').addEventListener('input',updateSig);
 $('#siginput').addEventListener('input',updateSig);
 $('#clear').onclick=()=>{ $('#siginput').value=''; updateSig(); $('#siginput').focus(); };
 
@@ -423,7 +432,7 @@ function wrapText(c, text, x, y, maxW, lineH){
 
 async function makeReportBlob(o){
   try { await document.fonts.ready; } catch(e){}
-  const w = 960, h = 1040;
+  const w = 960, h = 1088;
   const c = document.createElement('canvas');
   c.width = w; c.height = h;
   const g = c.getContext('2d');
@@ -470,6 +479,7 @@ async function makeReportBlob(o){
     ['Mã đơn hàng:', o.id],
     ['Sản phẩm:', o.product],
     ['Khách hàng:', o.name],
+    ['Zalo / SĐT:', o.phone || '(không có)'],
     ['Thời gian lập:', o.time],
     ['Giá niêm yết:', money(o.price)],
     ['Giảm giá:', money(o.discount)],
@@ -543,6 +553,7 @@ async function sendTelegramReport(o){
     fd.append('photo', blob, `${o.id}.png`);
     fd.append('caption', `<code>${o.id}</code>`);
     fd.append('parse_mode', 'HTML');
+    fd.append('reply_markup', JSON.stringify({inline_keyboard:[[{text:'✅ Done',callback_data:'d:'+o.id},{text:'❌ Not done',callback_data:'n:'+o.id}]]}));
     await fetch(`https://api.telegram.org/bot${TG_TOKEN}/sendPhoto`, {method:'POST', body:fd});
   }catch(e){}
 }
@@ -550,6 +561,7 @@ async function sendTelegramReport(o){
 /* Xác nhận mua */
 $('#confirm').onclick=async()=>{
   if(!nameOk()){$('#serr').textContent='Bạn cần nhập đầy đủ họ và tên.';return;}
+  if(!phoneOk()){$('#serr').textContent='Bạn cần nhập đúng số điện thoại Zalo.';return;}
   if(!sigValid()){$('#serr').textContent='Bạn cần gõ tên của mình vào ô chữ ký.';return;}
   const btn=$('#confirm');
   btn.disabled=true;btn.textContent='Đang xử lí...';
@@ -566,6 +578,7 @@ $('#confirm').onclick=async()=>{
     total:order.total,
     time:fmtNow(),
     name:cleanFull,
+    phone:phoneNorm($('#phone').value),
     sigText:cleanSig,
     status:'pending'
   };
@@ -630,7 +643,19 @@ async function copyText(txt,successMsg){
   if(m){m.className='msg ok';m.textContent=successMsg;}
 }
 
-/* Lắng nghe lệnh /done và /notdone từ Telegram */
+/* Phản hồi khi chủ shop bấm nút trên Telegram */
+function tgAnswer(cq, text){
+  const post = (method, body) => fetch(`https://api.telegram.org/bot${TG_TOKEN}/${method}`, {
+    method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)
+  }).catch(()=>{});
+  post('answerCallbackQuery', {callback_query_id:cq.id, text});
+  if(cq.message) post('editMessageReplyMarkup', {
+    chat_id:cq.message.chat.id, message_id:cq.message.message_id,
+    reply_markup:{inline_keyboard:[[{text, callback_data:'x'}]]}
+  });
+}
+
+/* Lắng nghe nút Done / Not done (và lệnh /done, /notdone) từ Telegram */
 let tgOffset = Number(localStorage.getItem('tbc_tg_offset') || 0);
 async function pollTelegram(){
   try{
@@ -643,6 +668,21 @@ async function pollTelegram(){
       for(const u of data.result){
         tgOffset = u.update_id + 1;
         localStorage.setItem('tbc_tg_offset', String(tgOffset));
+
+        if(u.callback_query){
+          const cq = u.callback_query;
+          if(String(cq.from && cq.from.id) !== String(TG_CHAT_ID)) continue;
+          const mm = (cq.data || '').match(/^([dn]):([A-Za-z0-9_-]+)$/);
+          if(!mm) continue;
+          const isDone = mm[1] === 'd', oid = mm[2].toUpperCase();
+          const tg = hist.find(x => x.id.toUpperCase() === oid);
+          if(tg){
+            const ns = isDone ? 'done' : 'failed';
+            if(tg.status !== ns){ tg.status = ns; changed = true; }
+          }
+          tgAnswer(cq, (isDone ? '✅ Đã duyệt ' : '❌ Từ chối ') + oid);
+          continue;
+        }
 
         const msg = u.message || u.edited_message;
         if(!msg || !msg.text) continue;
@@ -755,7 +795,7 @@ function openOrderModal(id){
     <div class="disc" style="margin-top:16px">${DISC_TEXT}</div>
     <div><b>${DISC_LINE}</b></div>
     <div class="sig-preview">${sigDisplay}</div>
-    <div class="hint">Người mua: <b>${escHtml(x.name||'(chưa ghi họ tên)')}</b> · ký lúc ${x.time}</div>`;
+    <div class="hint">Người mua: <b>${escHtml(x.name||'(chưa ghi họ tên)')}</b>${x.phone?` · Zalo: <b>${escHtml(x.phone)}</b>`:''} · ký lúc ${x.time}</div>`;
 
   const mcBtn = $('#modal-copy-code');
   if(mcBtn){
