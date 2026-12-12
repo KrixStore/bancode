@@ -9,7 +9,7 @@
 :root{--bg1:#05010f;--bg2:#1a0b3b;--bg3:#3b1d78;--text:#f1ecff;--muted:#b9acdf;--accent:#a78bfa;--accent2:#38bdf8;--danger:#fb7185;--ok:#4ade80;--warn:#fbbf24}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{min-height:100%}
-body{font-family:'Be Vietnam Pro',system-ui,sans-serif;color:var(--text);
+body{font-family:'Be Vietnam+Pro','Be Vietnam Pro',system-ui,sans-serif;color:var(--text);
  background:radial-gradient(ellipse at 20% 20%,rgba(124,58,237,.45),transparent 55%),radial-gradient(ellipse at 80% 70%,rgba(14,165,233,.30),transparent 55%),radial-gradient(ellipse at 50% 100%,rgba(219,39,119,.25),transparent 50%),linear-gradient(160deg,var(--bg1),var(--bg2) 60%,var(--bg3));background-attachment:fixed;overflow-x:hidden}
 #stars{position:fixed;inset:0;z-index:0;pointer-events:none}
 .screen{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;transition:opacity .6s,visibility .6s}
@@ -30,16 +30,14 @@ body{font-family:'Be Vietnam Pro',system-ui,sans-serif;color:var(--text);
 input[type=text],input[type=tel]{width:100%;padding:13px 15px;border-radius:12px;border:1.5px solid rgba(167,139,250,.4);background:rgba(5,1,15,.6);color:var(--text);font:inherit;font-size:16px;outline:none}
 input:focus-visible{border-color:var(--accent2);box-shadow:0 0 0 3px rgba(56,189,248,.3)}
 input#siginput{width:100%;height:auto;margin:0;padding:10px 15px;line-height:1.2;display:block;text-align:left;font-family:'Dancing Script',cursive;font-size:20px;font-weight:700;letter-spacing:.5px;color:#38bdf8;background:rgba(5,1,15,.6);border:1.5px dashed rgba(167,139,250,.6)}
-button{padding:13px 18px;border:0;border-radius:12px;cursor:pointer;font:inherit;font-weight:700;font-size:15px;color:#0b0220;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:transform .15s,filter .15s}
+button{padding:13px 18px;border:0;border-radius:12px;cursor:pointer;font:inherit;font-weight:700;font-size:15px;color:#0b0220;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:transform .15s,filter .15s;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
 button:hover{filter:brightness(1.1)}button:active{transform:scale(.98)}
 button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 button.ghost{background:transparent;color:var(--text);border:1px solid rgba(167,139,250,.5)}
 button.full{width:100%;margin-top:14px}
 button:disabled{opacity:.45;cursor:not-allowed}
 .err{min-height:22px;margin-top:10px;color:var(--danger);font-size:14px}
-.shake{animation:shake .4s}@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 
-/* app */
 #app{position:relative;z-index:2;display:none;min-height:100vh}
 #app.show{display:block;animation:in .8s}@keyframes in{from{opacity:0}to{opacity:1}}
 nav{display:flex;align-items:center;gap:10px;padding:16px 20px;max-width:1000px;margin:0 auto;flex-wrap:wrap}
@@ -58,55 +56,53 @@ h1{font-size:clamp(28px,6vw,46px);font-weight:800;margin-bottom:8px}
 .tag{font-size:12px;padding:3px 10px;border-radius:99px;background:rgba(74,222,128,.15);color:var(--ok);align-self:flex-start}
 .box{padding:24px;margin-bottom:18px}
 .box h3{margin-bottom:14px;font-size:18px}
-.line{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid rgba(167,139,250,.18);font-size:15px}
+.line{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid rgba(167,139,250,.18);font-size:15px}
 .line:last-child{border:0}
 .line span:first-child{color:var(--muted)}
 .total{font-size:20px;font-weight:800;color:var(--accent2)}
-.coupon{display:flex;gap:10px;margin-top:6px}
+.coupon{display:flex;gap:10px;margin-top:6px;align-items:stretch}
+.coupon input{flex:1;min-width:0}
+.coupon button{flex:none}
 .msg{font-size:14px;margin-top:8px;min-height:20px}
 .ok{color:var(--ok)}.bad{color:var(--danger)}.warn{color:var(--warn)}
 .qr{text-align:center}
-.qr img{width:min(280px,100%);border-radius:14px;background:#fff;padding:8px}
 .qr .info{margin-top:12px;font-size:14px;color:var(--muted);line-height:1.7}
 .qr .info b{color:var(--text)}
 .tabs{display:flex;gap:8px;margin-bottom:16px}
 .tabs button{flex:1;padding:11px 10px}
-.frow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;border-radius:12px;background:rgba(5,1,15,.55);border:1px solid rgba(167,139,250,.25);margin-bottom:10px;text-align:left}
+.frow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 14px;border-radius:12px;background:rgba(5,1,15,.55);border:1px solid rgba(167,139,250,.25);margin-bottom:10px;text-align:left}
 .frow small{display:block;color:var(--muted);font-size:12px;margin-bottom:2px}
 .frow b{font-size:16px;word-break:break-all}
 .frow button{padding:8px 14px;font-size:13px;flex:none}
-.qrnote{font-size:12px;font-style:italic;opacity:.6;margin-top:14px;line-height:1.5}
-.agree{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;color:var(--muted);margin-top:14px;text-align:left;cursor:pointer;line-height:1.5}
-.agree input{width:18px;height:18px;flex:none;margin-top:1px;accent-color:#a78bfa;cursor:pointer}
+.qrnote{font-size:12px;font-style:italic;opacity:.65;margin-top:14px;line-height:1.5}
 #qrbox{display:inline-block;background:#fff;padding:12px;border-radius:14px}
 #qrbox img,#qrbox svg{width:min(260px,70vw);height:auto;display:block}
 .disc{font-size:14px;line-height:1.7;color:var(--muted);margin-bottom:14px}
 .disc b{color:var(--text)}
 .code{font-size:clamp(22px,5vw,30px);font-weight:800;letter-spacing:1.5px;color:var(--accent2);background:rgba(5,1,15,.6);border:1.5px dashed rgba(167,139,250,.5);border-radius:14px;padding:16px;margin:10px 0 16px;word-break:break-all;user-select:all}
-.code-deliver{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:14px;text-align:left;white-space:pre-wrap;word-break:break-all;color:#4ade80;background:rgba(5,1,15,.85);border:1.5px solid rgba(74,222,128,.45);border-radius:14px;padding:16px;margin:10px 0 16px;max-height:260px;overflow:auto;user-select:all}
-a.btn{display:inline-block;text-decoration:none;padding:13px 18px;border-radius:12px;font-weight:700;font-size:15px;border:1px solid rgba(167,139,250,.5);background:linear-gradient(90deg,var(--accent),var(--accent2));color:#0b0220}
 .modal{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:16px;overflow:auto}
 .modal.on{display:flex}
 .mbox{width:min(560px,100%);padding:26px;max-height:92vh;overflow:auto}
 .mbox h3{text-align:center;margin-bottom:14px}
-.sig-preview{display:inline-block;padding:8px 22px;background:#fff;color:#111;border-radius:8px;font-family:'Dancing Script',cursive;font-size:28px;font-weight:700;margin:8px 0}
-.hist button{margin-top:10px;padding:9px 16px}
 .sigok{font-size:13px;margin-top:8px;text-align:center;min-height:18px}
 .hint{font-size:13px;color:var(--muted);margin:10px 0;line-height:1.55}
-.hrow{display:flex;gap:10px;margin-top:12px}
-.hrow button{flex:1}
+.hrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px;align-items:stretch}
+.hrow button{width:100%;min-width:0}
 .hist{padding:18px 20px;margin-bottom:14px}
-.hist .top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.hist .top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px}
 .hist .name{font-weight:700}
 .hist .meta{font-size:13px;color:var(--muted);line-height:1.7}
+.hist .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 .status-pill{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;margin-left:8px;vertical-align:middle}
 .st-pending{background:rgba(251,191,36,.18);color:var(--warn)}
 .st-done{background:rgba(74,222,128,.18);color:var(--ok)}
 .st-failed{background:rgba(251,113,133,.18);color:var(--danger)}
-.spinner{width:46px;height:46px;border-radius:50%;border:4px solid rgba(167,139,250,.2);border-top-color:var(--accent2);animation:spin 1s linear infinite;margin:0 auto 14px}
+.spinner{width:42px;height:42px;border-radius:50%;border:4px solid rgba(167,139,250,.2);border-top-color:var(--accent2);animation:spin 1s linear infinite;margin:0 auto 12px}
 @keyframes spin{to{transform:rotate(360deg)}}
-.alert-failed{background:rgba(251,113,133,.12);border:1px solid rgba(251,113,133,.45);border-radius:14px;padding:16px;margin:14px 0;color:#fecdd3;line-height:1.6}
-video{width:100%;border-radius:14px;background:#000;max-height:70vh}
+.proc-banner{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.35);margin-top:10px;color:var(--warn);font-size:14px;font-weight:600}
+.slide-stage{text-align:center}
+.slide-stage img{max-width:100%;max-height:65vh;border-radius:14px;border:1px solid rgba(167,139,250,.35);background:rgba(5,1,15,.5);display:inline-block}
+.slide-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .empty{color:var(--muted);text-align:center;padding:40px 0}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -138,6 +134,7 @@ video{width:100%;border-radius:14px;background:#000;max-height:70vh}
     <div class="logo grad">Trang Bán Code</div>
     <button class="ghost active" data-nav="shop">Cửa hàng</button>
     <button class="ghost" data-nav="history">Lịch sử giao dịch</button>
+    <button class="ghost" data-nav="guide">Xem hướng dẫn</button>
   </nav>
 
   <!-- Cửa hàng -->
@@ -150,26 +147,55 @@ video{width:100%;border-radius:14px;background:#000;max-height:70vh}
   <!-- Thanh toán -->
   <section class="view" id="v-checkout">
     <h1 class="grad">Thanh toán</h1>
-    <p class="sub">Kiểm tra đơn hàng trước khi thanh toán.</p>
-    <div class="glass box">
-      <h3>Chi tiết đơn hàng</h3>
-      <div class="line"><span>Mã đơn</span><span id="c-id"></span></div>
-      <div class="line"><span>Sản phẩm</span><span id="c-name"></span></div>
-      <div class="line"><span>Ngày giờ mua</span><span id="c-time"></span></div>
-      <div class="line"><span>Giá</span><span id="c-price"></span></div>
-      <div class="line"><span>Giảm giá</span><span id="c-disc">0đ</span></div>
-      <div class="line"><span>Tổng thanh toán</span><span class="total" id="c-total"></span></div>
-    </div>
-    <div class="glass box">
-      <h3>Mã giảm giá (nếu có)</h3>
-      <div class="coupon"><input id="coupon" type="text" placeholder="Nhập mã giảm giá" autocomplete="off" aria-label="Mã giảm giá"><button id="apply">Áp dụng</button></div>
-      <div class="msg" id="cmsg"></div>
-    </div>
-    <div class="hrow" id="payrow"><button class="ghost" id="back">Quay lại</button><button id="pay">Thanh toán</button></div>
+    <p class="sub" id="co-sub">Kiểm tra đơn hàng trước khi thanh toán.</p>
 
-    <div id="after" style="display:none;margin-top:18px">
+    <div id="step-summary">
+      <div class="glass box">
+        <h3>Chi tiết đơn hàng</h3>
+        <div class="line"><span>Mã đơn</span><span id="c-id"></span></div>
+        <div class="line"><span>Sản phẩm</span><span id="c-name"></span></div>
+        <div class="line"><span>Ngày giờ mua</span><span id="c-time"></span></div>
+        <div class="line"><span>Giá</span><span id="c-price"></span></div>
+        <div class="line"><span>Giảm giá</span><span id="c-disc">0đ</span></div>
+        <div class="line"><span>Tổng thanh toán</span><span class="total" id="c-total"></span></div>
+      </div>
+      <div class="glass box">
+        <h3>Mã giảm giá (nếu có)</h3>
+        <div class="coupon">
+          <input id="coupon" type="text" placeholder="Nhập mã giảm giá" autocomplete="off" aria-label="Mã giảm giá">
+          <button id="apply">Áp dụng</button>
+        </div>
+        <div class="msg" id="cmsg"></div>
+      </div>
+      <div class="hrow" id="payrow">
+        <button class="ghost" id="back">Quay lại</button>
+        <button id="pay">Thanh toán</button>
+      </div>
+    </div>
+
+    <div id="step-sign" style="display:none">
+      <div class="glass box">
+        <h3>Thông tin &amp; Ký xác nhận</h3>
+        <input id="fullname" type="text" placeholder="Nhập họ và tên của bạn" autocomplete="name" aria-label="Họ và tên" style="margin-bottom:14px">
+        <input id="phone" type="tel" inputmode="tel" placeholder="Số điện thoại Zalo (ví dụ: 0912345678)" autocomplete="tel" aria-label="Số điện thoại Zalo" style="margin-bottom:6px">
+        <div class="hint" style="margin:0 0 14px;text-align:left">⚠️ Lưu ý: hãy nhập đúng <b>số điện thoại đang dùng Zalo</b> để shop hỗ trợ khi cần.</div>
+        <input id="siginput" type="text" placeholder="Gõ tên để ký" autocomplete="off" aria-label="Ô chữ ký tên">
+        <div class="sigok" id="sigok"></div>
+        <div class="hint" style="text-align:center">
+          <b>Cách ký:</b> Nhập đầy đủ họ tên và số điện thoại Zalo ở trên, sau đó gõ <b>tên</b> của bạn vào ô chữ ký (ví dụ: <i>Trần Minh Quân</i> → gõ <i>Quân</i>).
+        </div>
+        <div class="hrow">
+          <button class="ghost" id="back-to-summary">Quay lại</button>
+          <button class="ghost" id="clear">Xóa chữ ký</button>
+        </div>
+        <button class="full" id="confirm" disabled>Xác nhận</button>
+        <div class="err" id="serr"></div>
+      </div>
+    </div>
+
+    <div id="after" style="display:none">
       <div class="glass box qr">
-        <h3>Thanh toán</h3>
+        <h3>Thanh toán QR &amp; Chuyển khoản</h3>
         <div class="tabs" role="tablist">
           <button class="tab" id="tabbtn-qr" role="tab" data-tab="qr">Mã QR</button>
           <button class="tab ghost" id="tabbtn-bank" role="tab" data-tab="bank">Chuyển Khoản</button>
@@ -177,6 +203,7 @@ video{width:100%;border-radius:14px;background:#000;max-height:70vh}
 
         <div id="tab-qr" role="tabpanel">
           <div id="qrbox" role="img" aria-label="Mã QR chuyển khoản Vietcombank"></div>
+          <button class="ghost" id="dlqr" style="margin-top:14px">⬇ Tải mã QR</button>
           <div class="qrnote">* Bạn nên chụp lại màn hình giao dịch để phòng trường hợp lỗi, có thể gửi qua Zalo admin.</div>
         </div>
 
@@ -187,29 +214,19 @@ video{width:100%;border-radius:14px;background:#000;max-height:70vh}
           <div class="frow"><div><small>Nội dung chuyển khoản</small><b id="q-note"></b></div><button class="ghost" data-copy="q-note">Sao chép</button></div>
           <div class="frow"><div><small>Số tiền cần chuyển</small><b id="q-amount"></b></div><button class="ghost" data-copy="q-amount">Sao chép</button></div>
         </div>
-
-        <label class="agree"><input type="checkbox" id="agree"><span>Tôi đã hiểu: nếu chuyển sai nội dung chuyển khoản, shop chỉ hoàn lại 50% số tiền.</span></label>
       </div>
-      <div class="glass box">
-        <h3>Ký xác nhận mua</h3>
-        <input id="fullname" type="text" placeholder="Nhập họ và tên của bạn" autocomplete="name" aria-label="Họ và tên" style="margin-bottom:14px">
-        <input id="phone" type="tel" inputmode="tel" placeholder="Số điện thoại Zalo (ví dụ: 0912345678)" autocomplete="tel" aria-label="Số điện thoại Zalo" style="margin-bottom:6px">
-        <div class="hint" style="margin:0 0 14px;text-align:left">⚠️ Lưu ý: hãy nhập đúng <b>số điện thoại đang dùng Zalo</b> để shop gửi hướng dẫn cho bạn.</div>
-        <input id="siginput" type="text" placeholder="Gõ tên để ký" autocomplete="off" aria-label="Ô chữ ký tên">
-        <div class="sigok" id="sigok"></div>
-        <div class="hint" style="text-align:center">
-          <b>Cách ký:</b> Nhập đầy đủ họ tên và số điện thoại Zalo ở các ô trên, sau đó bấm vào ô chữ ký bên dưới và gõ <b>tên</b> của bạn (ví dụ: ở trên nhập <i>Trần Minh Quân</i> thì ô ký chỉ cần gõ <i>Quân</i>).
-        </div>
-        <div class="hrow"><button class="ghost" id="clear">Xóa chữ ký</button><button id="confirm" disabled>Xác nhận mua</button></div>
-        <div class="err" id="serr"></div>
+
+      <div class="hrow">
+        <button class="ghost" id="back-to-sign">Quay lại</button>
+        <button id="paidBtn">Đã thanh toán</button>
       </div>
     </div>
   </section>
 
-  <!-- Trạng thái xử lý / Nhận code -->
+  <!-- Trạng thái xử lý -->
   <section class="view" id="v-done">
-    <h1 class="grad" id="d-title">Đang chờ xử lí thanh toán</h1>
-    <p class="sub" id="d-sub">Hệ thống đang kiểm tra giao dịch của bạn. Code sẽ tự động hiển thị ngay sau khi thanh toán được xác nhận.</p>
+    <h1 class="grad" id="d-title">Đang chờ xử lí</h1>
+    <p class="sub" id="d-sub">Đơn hàng đang chờ xử lí trên hệ thống.</p>
     <div class="glass box" style="text-align:center" id="d-box">
       <div class="hint">Mã đơn hàng</div>
       <div class="code" id="d-code"></div>
@@ -221,23 +238,540 @@ video{width:100%;border-radius:14px;background:#000;max-height:70vh}
   <!-- Lịch sử -->
   <section class="view" id="v-history">
     <h1 class="grad">Lịch sử giao dịch</h1>
-    <p class="sub">Theo dõi trạng thái đơn hàng và nhận code tại đây.</p>
+    <p class="sub">Theo dõi trạng thái chờ xử lí / hoàn thành xử lí và mở Cài đặt.</p>
     <div style="margin-bottom:16px"><button class="ghost" id="clearhist">Xóa lịch sử đơn hàng</button> <span class="msg bad" id="chmsg"></span></div>
     <div id="hlist"></div>
   </section>
 
   <!-- Hướng dẫn -->
   <section class="view" id="v-guide">
-    <h1 class="grad">Hướng dẫn sử dụng</h1>
-    <p class="sub">Video hướng dẫn chi tiết cách sử dụng code.</p>
-    <div class="glass box"><video controls preload="metadata" src="videos/huongdan.mp4"></video></div>
+    <h1 class="grad">Xem hướng dẫn</h1>
+    <p class="sub">Tự động chiếu ảnh từ thư mục <code>pics/</code> mỗi 0,5 giây cho tới khi hết ảnh.</p>
+    <div class="glass box">
+      <div class="slide-bar">
+        <span id="guide-status" class="msg ok" style="margin:0">Đang chiếu: pics/1.png</span>
+        <button class="ghost" id="toggleGuideBtn">Dừng hướng dẫn</button>
+      </div>
+      <div class="slide-stage">
+        <img id="guideImg" src="pics/1.png" alt="Ảnh hướng dẫn sử dụng">
+      </div>
+    </div>
     <button class="ghost" data-nav="shop">Về cửa hàng</button>
   </section>
+</div>
+
+<div class="modal" id="warnModal">
+  <div class="glass mbox">
+    <h3 style="color:var(--danger);text-align:center">⚠️ Cảnh báo thanh toán</h3>
+    <div class="disc" id="warnText"></div>
+    <button class="full" id="warnOk">Tôi hiểu</button>
+  </div>
 </div>
 
 <div class="modal" id="modal"><div class="glass mbox"><div id="mcontent"></div><button class="full" id="mclose">Đóng</button></div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
-<script>const a0_0x545985=a0_0x1003;(function(_0x525941,_0x410404){const _0x1d0208=a0_0x1003,_0x5c2e18=_0x525941();while(!![]){try{const _0x22b67a=-parseInt(_0x1d0208(0x366))/0x1*(parseInt(_0x1d0208(0x1c0))/0x2)+-parseInt(_0x1d0208(0x29e))/0x3*(-parseInt(_0x1d0208(0x416))/0x4)+parseInt(_0x1d0208(0x2f2))/0x5+-parseInt(_0x1d0208(0x200))/0x6*(parseInt(_0x1d0208(0x249))/0x7)+-parseInt(_0x1d0208(0x38c))/0x8*(parseInt(_0x1d0208(0x12f))/0x9)+parseInt(_0x1d0208(0x374))/0xa+-parseInt(_0x1d0208(0x2c9))/0xb*(-parseInt(_0x1d0208(0x34c))/0xc);if(_0x22b67a===_0x410404)break;else _0x5c2e18['push'](_0x5c2e18['shift']());}catch(_0x1c337b){_0x5c2e18['push'](_0x5c2e18['shift']());}}}(a0_0x13d7,0x9e389));const BANK={'bin':a0_0x545985(0x27a),'napas':a0_0x545985(0x1a9),'account':'9945164162','holder':a0_0x545985(0x3ab)},COUPONS={'CTU50':0x32,'GIAM20':0x14},PRODUCTS=[{'id':a0_0x545985(0x389),'name':'Tool\x20Đáp\x20Án\x20Azota','price':0x1d4c0,'desc':a0_0x545985(0x18d),'deliverCode':a0_0x545985(0x34e)},{'id':a0_0x545985(0x2ed),'name':a0_0x545985(0x2b8),'price':0xc350,'desc':a0_0x545985(0x251),'deliverCode':a0_0x545985(0x10c)},{'id':a0_0x545985(0x3f7),'name':a0_0x545985(0x1e5),'price':0x0,'desc':'Video\x20hướng\x20dẫn\x20dùng\x20code\x20chi\x20tiết,\x20xem\x20miễn\x20phí.','guide':!![]}],TG_TOKEN=a0_0x545985(0x1cd),TG_CHAT_ID=a0_0x545985(0x278),DISC_TEXT=a0_0x545985(0x315),DISC_LINE=a0_0x545985(0x20c),$=_0x170346=>document[a0_0x545985(0x2ac)](_0x170346),money=_0x42c3df=>_0x42c3df[a0_0x545985(0x19a)]('vi-VN')+'đ',escHtml=_0x140b38=>String(_0x140b38)['replace'](/[&<>"']/g,_0x446c2f=>({'&':a0_0x545985(0x248),'<':a0_0x545985(0x32c),'>':a0_0x545985(0xe8),'\x22':a0_0x545985(0x186),'\x27':a0_0x545985(0x1fb)}[_0x446c2f])),cv=$('#stars'),ctx=cv[a0_0x545985(0x3a6)]('2d');let stars=[];function resize(){const _0x483591=a0_0x545985,_0x4c3488={'MoHjl':function(_0x1ec7e7,_0x44f1b0){return _0x1ec7e7*_0x44f1b0;}};cv[_0x483591(0x351)]=innerWidth,cv[_0x483591(0x2b0)]=innerHeight,stars=Array[_0x483591(0x271)]({'length':Math[_0x483591(0x29d)](0x104,Math[_0x483591(0x195)](_0x4c3488['MoHjl'](innerWidth,innerHeight)/0x1770))},()=>({'x':Math[_0x483591(0x17c)]()*cv['width'],'y':Math[_0x483591(0x17c)]()*cv[_0x483591(0x2b0)],'r':Math[_0x483591(0x17c)]()*1.6+0.2,'p':Math[_0x483591(0x17c)]()*6.28,'s':Math[_0x483591(0x17c)]()*0.02+0.005}));}function draw(){const _0x1ec7e6=a0_0x545985,_0x5f28b8={'ioJqF':function(_0x21dd88){return _0x21dd88();},'UwGIk':function(_0x647fb1,_0x2af81b){return _0x647fb1(_0x2af81b);},'LjBbh':_0x1ec7e6(0x1f0),'LfWsZ':function(_0x1bc1e5,_0x5a823e){return _0x1bc1e5(_0x5a823e);},'OrQKX':function(_0x4b4f90,_0x198583){return _0x4b4f90+_0x198583;},'dfjJy':_0x1ec7e6(0x3ef),'RVnQm':_0x1ec7e6(0x20d),'ilizt':function(_0x181566,_0x5521c7,_0x2c9b94){return _0x181566(_0x5521c7,_0x2c9b94);},'TxTfs':function(_0x45d619){return _0x45d619();},'wwpmu':_0x1ec7e6(0x34f),'tsnNT':function(_0x1e0c13,_0x14c200){return _0x1e0c13+_0x14c200;},'gcdmy':function(_0x125a8c,_0x368fd0){return _0x125a8c*_0x368fd0;}},_0x37a5c6=(function(){const _0x5987c4=_0x1ec7e6,_0x3ab276={'NVrcN':_0x5f28b8[_0x5987c4(0x23e)]};let _0x431ba2=!![];return function(_0x5c261f,_0x28fe9d){const _0x279ac6=_0x5987c4,_0x525312={'sOhQi':function(_0x19ae81){return _0x5f28b8['ioJqF'](_0x19ae81);},'tvoae':function(_0x580d28,_0xf9449){const _0x1b301f=a0_0x1003;return _0x5f28b8[_0x1b301f(0x3c7)](_0x580d28,_0xf9449);},'dZeHp':_0x5f28b8[_0x279ac6(0x2cb)],'GbegU':function(_0x34187a,_0x2994b9){const _0x318760=_0x279ac6;return _0x5f28b8[_0x318760(0x402)](_0x34187a,_0x2994b9);},'vhzKa':function(_0x560b98,_0x5b3db1){return _0x560b98(_0x5b3db1);},'eDJAC':_0x279ac6(0xda),'omWUK':function(_0x1cdce4,_0x4ecab4){const _0x42e886=_0x279ac6;return _0x5f28b8[_0x42e886(0x2d0)](_0x1cdce4,_0x4ecab4);},'poyLS':_0x279ac6(0x103),'zJcNe':function(_0x203847,_0x4bdd03){return _0x5f28b8['UwGIk'](_0x203847,_0x4bdd03);}},_0x533bc6=_0x431ba2?function(){const _0x405fdf=_0x279ac6;if(_0x3ab276[_0x405fdf(0x3ac)]!==_0x3ab276[_0x405fdf(0x3ac)]){const _0x3b06ff=_0x525312[_0x405fdf(0x179)](_0x63c241);_0x525312[_0x405fdf(0x2bb)](_0x17c854,_0x525312[_0x405fdf(0x1a3)])[_0x405fdf(0x3c1)]=_0x525312[_0x405fdf(0x25e)](_0x1b5abb,_0x287df9[_0x405fdf(0x140)]),_0x525312[_0x405fdf(0xcd)](_0x5dc734,_0x525312[_0x405fdf(0x2ba)])[_0x405fdf(0x3c1)]=_0x525312[_0x405fdf(0x1bf)](_0x3b06ff['d']?'-':'',_0x3d488c(_0x3b06ff['d'])),_0x525312[_0x405fdf(0x2bb)](_0x350eeb,_0x525312[_0x405fdf(0x25d)])[_0x405fdf(0x3c1)]=_0x525312[_0x405fdf(0x141)](_0x566346,_0x3b06ff['t']);}else{if(_0x28fe9d){const _0x1a0b1d=_0x28fe9d[_0x405fdf(0x2a2)](_0x5c261f,arguments);return _0x28fe9d=null,_0x1a0b1d;}}}:function(){};return _0x431ba2=![],_0x533bc6;};}()),_0x1ee1e5=_0x5f28b8[_0x1ec7e6(0x2ff)](_0x37a5c6,this,function(){const _0x1f8352=_0x1ec7e6;if(_0x1ee1e5[_0x1f8352(0x113)]()[_0x1f8352(0x2e8)]()[_0x1f8352(0xfb)]('\x0a')!==-0x1)return;return _0x1ee1e5[_0x1f8352(0x2e8)]()[_0x1f8352(0x272)](_0x5f28b8[_0x1f8352(0x21e)])[_0x1f8352(0x2e8)]()[_0x1f8352(0x377)](_0x1ee1e5)[_0x1f8352(0x272)](_0x5f28b8[_0x1f8352(0x21e)]);});_0x5f28b8[_0x1ec7e6(0x2f3)](_0x1ee1e5),ctx[_0x1ec7e6(0x32b)](0x0,0x0,cv[_0x1ec7e6(0x351)],cv[_0x1ec7e6(0x2b0)]),ctx[_0x1ec7e6(0x342)]='#fff';for(const _0x4266ef of stars){const _0x45aadf=_0x5f28b8[_0x1ec7e6(0x3bc)]['split']('|');let _0x5378cd=0x0;while(!![]){switch(_0x45aadf[_0x5378cd++]){case'0':ctx[_0x1ec7e6(0x331)]();continue;case'1':ctx['globalAlpha']=_0x5f28b8[_0x1ec7e6(0x350)](0.4,_0x5f28b8[_0x1ec7e6(0x36a)](0.6,Math[_0x1ec7e6(0x3b8)](Math[_0x1ec7e6(0x22d)](_0x4266ef['p']))));continue;case'2':ctx[_0x1ec7e6(0x259)]();continue;case'3':_0x4266ef['p']+=_0x4266ef['s'];continue;case'4':ctx[_0x1ec7e6(0x38a)](_0x4266ef['x'],_0x4266ef['y'],_0x4266ef['r'],0x0,6.28);continue;}break;}}requestAnimationFrame(draw);}addEventListener(a0_0x545985(0x2f6),resize),resize(),draw();let v=0x0;const timer=setInterval(()=>{const _0x260930=a0_0x545985,_0x4c1156={'NJXjH':function(_0x435923){return _0x435923();},'Ilxes':function(_0x2fe741,_0x9be2a5){return _0x2fe741(_0x9be2a5);},'mZcKN':_0x260930(0x263),'rwBFQ':_0x260930(0x3dc),'nGHbG':function(_0x2c6972,_0x19d251){return _0x2c6972(_0x19d251);},'zuFqU':function(_0x1a0dd5,_0x4e6ff0){return _0x1a0dd5+_0x4e6ff0;},'UXTLT':_0x260930(0x327),'XxMyQ':_0x260930(0x1e8),'dQeqA':function(_0x5e3316,_0x398c45){return _0x5e3316+_0x398c45;},'uyUjY':_0x260930(0x1c6),'FlvIT':function(_0x2572cc,_0x5cffd1){return _0x2572cc>=_0x5cffd1;},'bqyyB':function(_0x331dd7,_0x2099ec){return _0x331dd7===_0x2099ec;},'DrEHj':_0x260930(0x234),'StUIE':'jjoUE','OZgrL':function(_0x529721,_0x3c7d7b,_0x5c54bc){return _0x529721(_0x3c7d7b,_0x5c54bc);}};v=Math['min'](0x64,_0x4c1156[_0x260930(0xe1)](_0x4c1156[_0x260930(0xe1)](v,Math[_0x260930(0x17c)]()*0x7),0x2)),_0x4c1156[_0x260930(0x163)]($,_0x4c1156[_0x260930(0x3d9)])[_0x260930(0xe2)]['width']=v+'%',_0x4c1156[_0x260930(0x163)]($,_0x4c1156[_0x260930(0x14a)])[_0x260930(0x3c1)]=_0x4c1156[_0x260930(0x13b)](_0x4c1156[_0x260930(0xe1)](_0x4c1156[_0x260930(0x37a)],Math[_0x260930(0x195)](v)),'%'),_0x4c1156[_0x260930(0x269)](v,0x64)&&(_0x4c1156[_0x260930(0x3a8)](_0x4c1156[_0x260930(0xcc)],_0x4c1156[_0x260930(0x126)])?(_0x59a736[_0x260930(0x305)]=_0x260930(0x33a),_0x561570[_0x260930(0x3c1)]=_0x260930(0x15a)[_0x260930(0x2f9)](_0x4c1156[_0x260930(0x1d2)](_0x1db509)[_0x260930(0x211)](-0x1)[0x0],_0x260930(0xcf))):(_0x4c1156[_0x260930(0x13c)](clearInterval,timer),_0x4c1156[_0x260930(0x110)](setTimeout,()=>{const _0x6bf93d=_0x260930;_0x4c1156[_0x6bf93d(0x13c)]($,_0x4c1156[_0x6bf93d(0x117)])[_0x6bf93d(0x212)][_0x6bf93d(0x1a7)](_0x4c1156[_0x6bf93d(0x2d2)]),_0x4c1156[_0x6bf93d(0x163)]($,_0x6bf93d(0x160))[_0x6bf93d(0x212)][_0x6bf93d(0x247)](_0x4c1156[_0x6bf93d(0x2d2)]);},0x190)));},0x78);function enterSite(){const _0x426b08=a0_0x545985,_0x28388b={'lgsZo':function(_0x2be56e,_0x3d3a41){return _0x2be56e(_0x3d3a41);},'lngBG':_0x426b08(0x160),'sUCDX':function(_0x4ffb8d,_0x1f7490){return _0x4ffb8d(_0x1f7490);},'bBbGi':_0x426b08(0x34a),'vLHes':'show'};_0x28388b[_0x426b08(0x130)]($,_0x28388b[_0x426b08(0x3b6)])[_0x426b08(0x212)]['add'](_0x426b08(0x3dc)),_0x28388b[_0x426b08(0x384)]($,_0x28388b[_0x426b08(0x39f)])[_0x426b08(0x212)][_0x426b08(0x1a7)](_0x28388b[_0x426b08(0x255)]);}document[a0_0x545985(0x41d)](a0_0x545985(0xee))[a0_0x545985(0x317)](_0x29a27f=>_0x29a27f[a0_0x545985(0x1f3)]=enterSite);function getHist(){const _0x322b5c=a0_0x545985,_0xa59f0e={'iejcY':function(_0x300cf1,_0x11f62b){return _0x300cf1!==_0x11f62b;},'evkGt':'(((.+)+)+)+$','KWcmW':_0x322b5c(0x16a),'eXnLU':function(_0x3b643e,_0x145aec){return _0x3b643e!==_0x145aec;},'PtpKQ':_0x322b5c(0x283),'LUDvr':_0x322b5c(0xdf),'TUEsM':_0x322b5c(0x1b1)};try{if(_0xa59f0e[_0x322b5c(0x3c6)](_0xa59f0e['PtpKQ'],_0xa59f0e[_0x322b5c(0x33e)])){if(rVQPSG[_0x322b5c(0x2df)](_0x5ee04e[_0x322b5c(0x113)]()[_0x322b5c(0x2e8)]()[_0x322b5c(0xfb)]('\x0a'),-0x1))return;return _0x24da03[_0x322b5c(0x2e8)]()[_0x322b5c(0x272)](rVQPSG[_0x322b5c(0x18e)])[_0x322b5c(0x2e8)]()[_0x322b5c(0x377)](_0xfb57b5)[_0x322b5c(0x272)](rVQPSG[_0x322b5c(0x18e)]);}else return JSON[_0x322b5c(0x1fd)](localStorage[_0x322b5c(0x403)](_0xa59f0e[_0x322b5c(0x1b6)])||'[]');}catch(_0x3ff3e9){if(_0xa59f0e[_0x322b5c(0x2a5)]!==_0xa59f0e[_0x322b5c(0x2a5)])_0x5e8388[_0x322b5c(0x305)]=_0x322b5c(0x30a),_0xc5a97e[_0x322b5c(0x3c1)]=_0xa59f0e[_0x322b5c(0x415)];else return[];}}function saveHist(_0x4a1c95){const _0x1dbd9d=a0_0x545985,_0x2a50f1={'OpAeO':'tbc_hist'};try{localStorage[_0x1dbd9d(0x340)](_0x2a50f1[_0x1dbd9d(0xd3)],JSON[_0x1dbd9d(0x23d)](_0x4a1c95));}catch(_0x1d0955){}}function show(_0x1347db){const _0x4b83fc=a0_0x545985,_0x59ad76={'RFkye':_0x4b83fc(0x260),'ZYhHR':function(_0x23f38c,_0xa320fc){return _0x23f38c===_0xa320fc;},'ZbkDI':function(_0x545e49){return _0x545e49();},'NlLOe':function(_0x513f9c,_0x288691){return _0x513f9c(_0x288691);},'ILrqo':function(_0x11b27c,_0x2d6011){return _0x11b27c+_0x2d6011;},'wAwkf':_0x4b83fc(0x174),'hgzTU':function(_0x30b562,_0x4b8510){return _0x30b562===_0x4b8510;},'WqIhs':_0x4b83fc(0xca),'xjnDf':function(_0x39dca5){return _0x39dca5();},'VdRlZ':function(_0x7f9275,_0x479ca2,_0x5917a3){return _0x7f9275(_0x479ca2,_0x5917a3);}},_0x3f8f84=_0x4b83fc(0x36d)[_0x4b83fc(0x311)]('|');let _0xe0b81=0x0;while(!![]){switch(_0x3f8f84[_0xe0b81++]){case'0':document['querySelectorAll'](_0x59ad76[_0x4b83fc(0x2c8)])[_0x4b83fc(0x317)](_0x120b3a=>_0x120b3a['classList'][_0x4b83fc(0x247)]('on'));continue;case'1':if(_0x59ad76[_0x4b83fc(0x347)](_0x1347db,_0x4b83fc(0x1b5)))_0x59ad76[_0x4b83fc(0x15d)](renderHistory);continue;case'2':document[_0x4b83fc(0x41d)](_0x4b83fc(0x308))[_0x4b83fc(0x317)](_0x1f10db=>_0x1f10db[_0x4b83fc(0x212)][_0x4b83fc(0x2e5)](_0x4b83fc(0x15b),_0x1f10db[_0x4b83fc(0x104)][_0x4b83fc(0x1b3)]===_0x1347db));continue;case'3':_0x59ad76[_0x4b83fc(0x422)]($,_0x59ad76['ILrqo'](_0x59ad76[_0x4b83fc(0x172)],_0x1347db))[_0x4b83fc(0x212)][_0x4b83fc(0x1a7)]('on');continue;case'4':if(_0x59ad76[_0x4b83fc(0x23a)](_0x1347db,_0x59ad76[_0x4b83fc(0x3d6)]))_0x59ad76[_0x4b83fc(0x233)](renderProducts);continue;case'5':_0x59ad76[_0x4b83fc(0x214)](scrollTo,0x0,0x0);continue;}break;}}document['addEventListener'](a0_0x545985(0x1ae),_0x22d5a8=>{const _0x118498=a0_0x545985,_0x46e12c={'kYiEE':'[data-nav]','jNRZP':function(_0x2ceabd,_0xce5068){return _0x2ceabd(_0xce5068);}},_0x2a9d3b=_0x22d5a8[_0x118498(0x190)][_0x118498(0x325)](_0x46e12c[_0x118498(0x348)]);if(_0x2a9d3b)_0x46e12c[_0x118498(0x3b3)](show,_0x2a9d3b[_0x118498(0x104)][_0x118498(0x1b3)]);});function renderProducts(){const _0x2ec514=a0_0x545985,_0x5e98ca={'UHuqx':function(_0x28bb7a,_0x46ba72){return _0x28bb7a(_0x46ba72);},'EqrCW':_0x2ec514(0x237)};_0x5e98ca[_0x2ec514(0x378)]($,_0x5e98ca[_0x2ec514(0x2f5)])[_0x2ec514(0x277)]=PRODUCTS[_0x2ec514(0x257)](_0x304ac5=>{const _0x181835=_0x2ec514;if(_0x304ac5[_0x181835(0x3f7)])return _0x181835(0x150)[_0x181835(0x2f9)](_0x304ac5[_0x181835(0x37c)],_0x181835(0x3de))[_0x181835(0x2f9)](_0x304ac5[_0x181835(0x201)],_0x181835(0x2b6));return _0x181835(0x192)[_0x181835(0x2f9)](_0x304ac5[_0x181835(0x37c)],_0x181835(0x3de))[_0x181835(0x2f9)](_0x304ac5[_0x181835(0x201)],_0x181835(0x2fa))['concat'](_0x5e98ca['UHuqx'](money,_0x304ac5[_0x181835(0x140)]),_0x181835(0x1a2))[_0x181835(0x2f9)](_0x304ac5['id'],_0x181835(0x2f7));})[_0x2ec514(0x409)]('');}$(a0_0x545985(0x237))[a0_0x545985(0x1f3)]=_0x1c53e1=>{const _0x255547=a0_0x545985,_0x3ed4d3={'zJPBs':function(_0x31d82c,_0x110e23){return _0x31d82c(_0x110e23);},'mcSNv':function(_0x5904c4,_0xced5a5){return _0x5904c4 in _0xced5a5;},'NKYrj':_0x255547(0x3f7),'VbHEP':function(_0x30b2e8,_0x512e8e){return _0x30b2e8(_0x512e8e);}},_0x1add78=_0x1c53e1[_0x255547(0x190)][_0x255547(0x325)](_0x255547(0x1ed));if(!_0x1add78||_0x1add78[_0x255547(0x12a)])return;if(_0x1add78[_0x255547(0x104)][_0x255547(0x3bd)])_0x3ed4d3[_0x255547(0x322)](startCheckout,_0x1add78[_0x255547(0x104)]['buy']);if(_0x3ed4d3[_0x255547(0x38b)](_0x3ed4d3[_0x255547(0x3fc)],_0x1add78[_0x255547(0x104)]))_0x3ed4d3[_0x255547(0x2b4)](show,_0x255547(0x3f7));};const tlv=(_0x52c6e1,_0x20b584)=>_0x52c6e1+String(_0x20b584[a0_0x545985(0x14d)])[a0_0x545985(0x21c)](0x2,'0')+_0x20b584;function crc16(_0x2cd92a){const _0x10c72e=a0_0x545985,_0x10de57={'MLqnY':function(_0x381767,_0x5b1764){return _0x381767<_0x5b1764;},'TUeEI':function(_0x17c1d2,_0x39805e){return _0x17c1d2<<_0x39805e;},'PAVJz':function(_0x33bbf2,_0xa92fa3){return _0x33bbf2&_0xa92fa3;},'sJNJG':function(_0x5b4680,_0x33d1c8){return _0x5b4680<<_0x33d1c8;}};let _0x125b28=0xffff;for(let _0x4db418=0x0;_0x10de57[_0x10c72e(0x1fc)](_0x4db418,_0x2cd92a[_0x10c72e(0x14d)]);_0x4db418++){_0x125b28^=_0x10de57[_0x10c72e(0x2b5)](_0x2cd92a[_0x10c72e(0x24a)](_0x4db418),0x8);for(let _0x447c7a=0x0;_0x10de57[_0x10c72e(0x1fc)](_0x447c7a,0x8);_0x447c7a++)_0x125b28=_0x10de57[_0x10c72e(0x225)](_0x125b28,0x8000)?_0x10de57[_0x10c72e(0x3d0)](_0x125b28,0x1)^0x1021:_0x10de57[_0x10c72e(0x2b5)](_0x125b28,0x1);_0x125b28&=0xffff;}return _0x125b28[_0x10c72e(0x2e8)](0x10)[_0x10c72e(0x239)]()[_0x10c72e(0x21c)](0x4,'0');}function vietqr(_0x35eeaf,_0x5b914b){const _0x40cc9e=a0_0x545985,_0x3dd3c2={'XsSwi':function(_0x517d61,_0x41e763){return _0x517d61+_0x41e763;},'eyCEn':function(_0x8aefae,_0x457553){return _0x8aefae+_0x457553;},'tJjch':function(_0x1bc5a6,_0x1bcc6d,_0x4a2831){return _0x1bc5a6(_0x1bcc6d,_0x4a2831);},'KJzzn':_0x40cc9e(0x133),'SFzFt':function(_0x547a9a,_0x4fdb06,_0x13a721){return _0x547a9a(_0x4fdb06,_0x13a721);},'cWzTi':function(_0x297581,_0x1d5669,_0x3070c4){return _0x297581(_0x1d5669,_0x3070c4);},'CgHYZ':'QRIBFTTA','gvQBW':function(_0xea6aa2,_0x5ef399){return _0xea6aa2+_0x5ef399;},'kfAfc':_0x40cc9e(0x1b9),'dftCj':function(_0xd212c4,_0x3ba050){return _0xd212c4(_0x3ba050);},'pFhuN':function(_0x47e107,_0x169491,_0xb7f2b7){return _0x47e107(_0x169491,_0xb7f2b7);},'nKuSn':function(_0x5a187,_0x5c7537,_0x37c4dd){return _0x5a187(_0x5c7537,_0x37c4dd);},'UVpOm':_0x40cc9e(0x29a),'Yxidr':function(_0x2454a0,_0x3e7f2b){return _0x2454a0+_0x3e7f2b;}},_0x1cf962=_0x3dd3c2[_0x40cc9e(0x33d)](_0x3dd3c2[_0x40cc9e(0x256)](_0x3dd3c2['tJjch'](tlv,'00',_0x3dd3c2[_0x40cc9e(0x38d)]),tlv('01',_0x3dd3c2[_0x40cc9e(0x35a)](tlv,'00',BANK[_0x40cc9e(0x411)])+_0x3dd3c2['cWzTi'](tlv,'01',BANK[_0x40cc9e(0x1b4)]))),_0x3dd3c2[_0x40cc9e(0x1e4)](tlv,'02',_0x3dd3c2[_0x40cc9e(0x28a)]));let _0x4a711f=_0x3dd3c2[_0x40cc9e(0x256)](_0x3dd3c2[_0x40cc9e(0x353)](_0x3dd3c2[_0x40cc9e(0x353)](_0x3dd3c2[_0x40cc9e(0x303)](tlv,'00','01')+_0x3dd3c2['SFzFt'](tlv,'01','12'),tlv('38',_0x1cf962))+tlv('53',_0x3dd3c2[_0x40cc9e(0x323)]),_0x3dd3c2['tJjch'](tlv,'54',_0x3dd3c2[_0x40cc9e(0x39a)](String,_0x35eeaf)))+_0x3dd3c2[_0x40cc9e(0x312)](tlv,'58','VN'),_0x3dd3c2[_0x40cc9e(0x1e4)](tlv,'62',_0x3dd3c2[_0x40cc9e(0x11f)](tlv,'08',_0x5b914b)));return _0x4a711f+=_0x3dd3c2['UVpOm'],_0x3dd3c2[_0x40cc9e(0x307)](_0x4a711f,crc16(_0x4a711f));}function renderQR(_0x4bfe04,_0x203d3d){const _0x502148=a0_0x545985,_0x45ee6e={'QLhGX':_0x502148(0x165),'tJTzI':'#qrbox','rxnbs':function(_0x1eb627,_0x3a7c26){return _0x1eb627!==_0x3a7c26;},'RWOKm':'RmUzs','yRKza':_0x502148(0x235),'nLvDo':function(_0x4d53f9,_0x55030f,_0x5f5bda){return _0x4d53f9(_0x55030f,_0x5f5bda);},'xLfxn':function(_0x3552a4,_0x2ecf42,_0x19f619){return _0x3552a4(_0x2ecf42,_0x19f619);},'HGgfg':function(_0x508b1c,_0x285bc5){return _0x508b1c(_0x285bc5);}},_0x4989d3=$(_0x45ee6e['tJTzI']);try{if(_0x45ee6e[_0x502148(0x2e2)](_0x45ee6e['RWOKm'],_0x45ee6e[_0x502148(0x31c)])){const _0x178582=_0x45ee6e[_0x502148(0x20a)](qrcode,0x0,'M');_0x178582[_0x502148(0x138)](_0x45ee6e[_0x502148(0x111)](vietqr,_0x4bfe04,_0x203d3d)),_0x178582[_0x502148(0x1a4)](),_0x4989d3['innerHTML']=_0x178582[_0x502148(0x262)]({'cellSize':0x6,'margin':0x0,'scalable':!![]});}else{const _0x2be661=_0x5c5b9e[_0x502148(0x181)](_0x502148(0x232));_0x2be661['value']=_0x4cc761,_0x84241f[_0x502148(0x1dd)][_0x502148(0xd0)](_0x2be661),_0x2be661[_0x502148(0x3ba)]();try{_0x3dc85a[_0x502148(0x300)](_0x45ee6e[_0x502148(0x116)]);}catch(_0x55a4e6){}_0x2be661[_0x502148(0x247)]();}}catch(_0x4b8415){_0x4989d3[_0x502148(0x277)]=_0x502148(0x2dd)[_0x502148(0x2f9)](BANK[_0x502148(0x31f)],'-')[_0x502148(0x2f9)](BANK[_0x502148(0x1b4)],'-compact2.png?amount=')[_0x502148(0x2f9)](_0x4bfe04,_0x502148(0x41e))[_0x502148(0x2f9)](_0x45ee6e['HGgfg'](encodeURIComponent,_0x203d3d),'\x22>');}}let order=null,clockT=null,activeOrderId=null;const fmtNow=()=>new Date()[a0_0x545985(0x19a)](a0_0x545985(0x345));function startCheckout(_0x3b8297){const _0xa4e5f6=a0_0x545985,_0xf83ce1={'TFnwX':function(_0x53719f){return _0x53719f();},'ByPfu':function(_0x34623a,_0x1ae441){return _0x34623a(_0x1ae441);},'GlYWJ':_0xa4e5f6(0x1a5),'YoIks':function(_0x331ef8,_0x5bdc79){return _0x331ef8+_0x5bdc79;},'aNDDl':'TBC','hlhgx':function(_0x5ecabb){return _0x5ecabb();},'YZoDm':function(_0x1df778,_0x48f03c){return _0x1df778(_0x48f03c);},'LcXyc':_0xa4e5f6(0x2a4),'nVtSB':_0xa4e5f6(0x3fe),'fzBBy':'#payrow','PAUEJ':_0xa4e5f6(0x404),'VCKpn':function(_0x1eb1ad,_0x38db68){return _0x1eb1ad(_0x38db68);},'WXaTN':_0xa4e5f6(0x230),'zZtPb':_0xa4e5f6(0x219),'uaDtt':function(_0x563ec2,_0x3ea936){return _0x563ec2(_0x3ea936);},'ADDyG':_0xa4e5f6(0x159),'qKrVw':_0xa4e5f6(0x298),'HMtGc':_0xa4e5f6(0x3db),'spCXb':function(_0x5723d2,_0x178b6a){return _0x5723d2(_0x178b6a);},'PWdXy':function(_0x5b0584,_0x9fbaeb,_0x4d0778){return _0x5b0584(_0x9fbaeb,_0x4d0778);},'vStZU':function(_0x1df8a2,_0x1b62bf){return _0x1df8a2(_0x1b62bf);}},_0xfc6b9f=PRODUCTS[_0xa4e5f6(0x3cd)](_0xa9530f=>_0xa9530f['id']===_0x3b8297);order={'id':_0xf83ce1[_0xa4e5f6(0x215)](_0xf83ce1[_0xa4e5f6(0x2b9)],Date[_0xa4e5f6(0x299)]()[_0xa4e5f6(0x2e8)]()[_0xa4e5f6(0x211)](-0x8)),'productId':_0xfc6b9f['id'],'product':_0xfc6b9f[_0xa4e5f6(0x37c)],'price':_0xfc6b9f[_0xa4e5f6(0x140)],'percent':0x0,'time':_0xf83ce1[_0xa4e5f6(0x288)](fmtNow)},_0xf83ce1[_0xa4e5f6(0x2a8)]($,_0xf83ce1[_0xa4e5f6(0x3f8)])[_0xa4e5f6(0xe2)][_0xa4e5f6(0x10b)]=_0xf83ce1[_0xa4e5f6(0x324)],$(_0xf83ce1[_0xa4e5f6(0x26c)])[_0xa4e5f6(0xe2)][_0xa4e5f6(0x10b)]=_0xf83ce1[_0xa4e5f6(0xff)],_0xf83ce1[_0xa4e5f6(0x27c)]($,_0xf83ce1[_0xa4e5f6(0x19d)])[_0xa4e5f6(0x26d)]='',_0xf83ce1[_0xa4e5f6(0x2a8)]($,'#coupon')[_0xa4e5f6(0x12a)]=![],_0xf83ce1[_0xa4e5f6(0x2a8)]($,_0xf83ce1[_0xa4e5f6(0x193)])[_0xa4e5f6(0x12a)]=![],_0xf83ce1[_0xa4e5f6(0x280)]($,'#cmsg')[_0xa4e5f6(0x3c1)]='',$(_0xf83ce1[_0xa4e5f6(0x37d)])[_0xa4e5f6(0x3c1)]='',_0xf83ce1[_0xa4e5f6(0x27c)]($,_0xf83ce1[_0xa4e5f6(0x1c8)])[_0xa4e5f6(0x3c1)]=order['id'],$(_0xf83ce1[_0xa4e5f6(0x17a)])['textContent']=_0xfc6b9f[_0xa4e5f6(0x37c)],updateTotals(),_0xf83ce1[_0xa4e5f6(0x170)](show,_0xa4e5f6(0x3e2)),_0xf83ce1[_0xa4e5f6(0x27c)](clearInterval,clockT),clockT=_0xf83ce1['PWdXy'](setInterval,()=>{const _0x4655bc=_0xa4e5f6;order&&!order[_0x4655bc(0x254)]&&(order[_0x4655bc(0xd1)]=_0xf83ce1[_0x4655bc(0x289)](fmtNow),_0xf83ce1['ByPfu']($,_0xf83ce1[_0x4655bc(0x3e4)])[_0x4655bc(0x3c1)]=order[_0x4655bc(0xd1)]);},0x3e8),_0xf83ce1[_0xa4e5f6(0xf6)]($,_0xa4e5f6(0x1a5))[_0xa4e5f6(0x3c1)]=order[_0xa4e5f6(0xd1)];}function calc(){const _0x32a8c9=a0_0x545985,_0xf45edc=Math[_0x32a8c9(0x221)](order['price']*order[_0x32a8c9(0x18c)]/0x64);return{'d':_0xf45edc,'t':order[_0x32a8c9(0x140)]-_0xf45edc};}function updateTotals(){const _0x136b40=a0_0x545985,_0x21d149={'kwGvI':function(_0x85c4bb){return _0x85c4bb();},'tGDzn':function(_0x193ec6,_0x3d90ca){return _0x193ec6(_0x3d90ca);},'Jttvx':_0x136b40(0x1f0),'tgwAH':_0x136b40(0xda),'tKZix':function(_0x289d2f,_0xf934fd){return _0x289d2f(_0xf934fd);},'xshCq':_0x136b40(0x103)},_0x30e11c=_0x21d149[_0x136b40(0x38e)](calc);_0x21d149[_0x136b40(0x334)]($,_0x21d149[_0x136b40(0x162)])[_0x136b40(0x3c1)]=_0x21d149[_0x136b40(0x334)](money,order[_0x136b40(0x140)]),$(_0x21d149[_0x136b40(0x24b)])[_0x136b40(0x3c1)]=(_0x30e11c['d']?'-':'')+_0x21d149[_0x136b40(0x334)](money,_0x30e11c['d']),_0x21d149[_0x136b40(0x152)]($,_0x21d149[_0x136b40(0x2a3)])[_0x136b40(0x3c1)]=_0x21d149[_0x136b40(0x152)](money,_0x30e11c['t']);}$(a0_0x545985(0x219))[a0_0x545985(0x1f3)]=()=>{const _0x105199=a0_0x545985,_0x14b6c0={'FESMa':function(_0x3b8354,_0x40b227){return _0x3b8354(_0x40b227);},'BnofR':_0x105199(0xca),'kyVwy':_0x105199(0x230),'wAaLw':function(_0x3b8155,_0x3a758c){return _0x3b8155(_0x3a758c);},'gBQyf':_0x105199(0x2c6),'HSYHm':function(_0x286495,_0x5dce12){return _0x286495!==_0x5dce12;},'QKwBu':_0x105199(0x206),'mUuFa':_0x105199(0x2ab),'vHLKa':function(_0x1046fa,_0x108916){return _0x1046fa+_0x108916;},'BtYaM':function(_0x5101fb,_0x512254){return _0x5101fb+_0x512254;},'xktoT':function(_0x48e1d6,_0x14173c){return _0x48e1d6+_0x14173c;},'esvcc':_0x105199(0x2db),'xSUYH':_0x105199(0x168),'wnzfV':_0x105199(0x375),'Vgoae':function(_0x35a232){return _0x35a232();}},_0x3ccd87=_0x14b6c0[_0x105199(0x2b1)]($,_0x14b6c0[_0x105199(0x2d9)])[_0x105199(0x26d)][_0x105199(0x398)]()[_0x105199(0x239)](),_0x121cee=_0x14b6c0[_0x105199(0x2eb)]($,_0x14b6c0[_0x105199(0x31a)]);if(!_0x3ccd87){if(_0x14b6c0[_0x105199(0x145)](_0x14b6c0[_0x105199(0x31d)],_0x14b6c0[_0x105199(0x31d)]))_0x14b6c0[_0x105199(0x2b1)](_0x1d38ab,_0x3fc0f2),_0x14b6c0[_0x105199(0x2b1)](_0x882152,_0x14b6c0[_0x105199(0x304)]);else{_0x121cee[_0x105199(0x305)]=_0x14b6c0['mUuFa'],_0x121cee[_0x105199(0x3c1)]=_0x105199(0x337);return;}}COUPONS[_0x3ccd87]?(order[_0x105199(0x18c)]=COUPONS[_0x3ccd87],_0x121cee[_0x105199(0x305)]=_0x105199(0x328),_0x121cee[_0x105199(0x3c1)]=_0x14b6c0[_0x105199(0x1e9)](_0x14b6c0[_0x105199(0x270)](_0x14b6c0[_0x105199(0x1c4)](_0x14b6c0[_0x105199(0x217)]+_0x3ccd87,_0x14b6c0[_0x105199(0x412)]),COUPONS[_0x3ccd87]),'%.')):(order[_0x105199(0x18c)]=0x0,_0x121cee['className']=_0x14b6c0[_0x105199(0x338)],_0x121cee[_0x105199(0x3c1)]=_0x14b6c0[_0x105199(0x3f4)]),_0x14b6c0[_0x105199(0x10f)](updateTotals);},$(a0_0x545985(0x208))[a0_0x545985(0x1f3)]=()=>{const _0x599feb=a0_0x545985,_0x34a297={'zFQZr':function(_0x57d69d,_0x5a77ba){return _0x57d69d(_0x5a77ba);},'iFYFh':function(_0x5b33f7,_0x25c587){return _0x5b33f7(_0x25c587);}};_0x34a297[_0x599feb(0x144)](clearInterval,clockT),_0x34a297[_0x599feb(0x1eb)](show,_0x599feb(0xca));},$(a0_0x545985(0x1ea))[a0_0x545985(0x1f3)]=()=>{const _0x258821=a0_0x545985,_0x33cbaf={'EpTuF':function(_0x4c6cc6){return _0x4c6cc6();},'pjImc':function(_0x1f6983,_0x3ad078){return _0x1f6983(_0x3ad078);},'wJUxA':_0x258821(0x1a5),'BIwjh':function(_0x19368b){return _0x19368b();},'wbbLw':_0x258821(0x219),'xkGOE':function(_0x152e49,_0x267a88){return _0x152e49(_0x267a88);},'fhebf':_0x258821(0x230),'QADXc':function(_0x524528,_0x27a9b6,_0xd014b7){return _0x524528(_0x27a9b6,_0xd014b7);},'UPGww':function(_0x285478,_0xea5ac6){return _0x285478(_0xea5ac6);},'ZTeyq':'#q-amount','upxwA':function(_0x3053d7,_0x2e6320){return _0x3053d7(_0x2e6320);},'dxovE':_0x258821(0x376),'Onilh':_0x258821(0x115),'YOJaB':_0x258821(0x3fe),'xZbBt':_0x258821(0x2a4),'NMMjH':_0x258821(0x41b),'pTlxp':function(_0x2f0010,_0x2ed778){return _0x2f0010(_0x2ed778);},'FtSox':'#fullname','VVBsS':function(_0x409afa,_0x127a46){return _0x409afa(_0x127a46);},'EzBSg':_0x258821(0x352),'fsOQN':function(_0x39bac6,_0x40dc6e){return _0x39bac6(_0x40dc6e);},'gnKQB':'#agree'};order[_0x258821(0x254)]=!![],order[_0x258821(0xd1)]=_0x33cbaf[_0x258821(0x267)](fmtNow),_0x33cbaf[_0x258821(0x13d)]($,_0x33cbaf[_0x258821(0x227)])[_0x258821(0x3c1)]=order[_0x258821(0xd1)];const _0x3bcb70=_0x33cbaf['BIwjh'](calc);order[_0x258821(0x1bb)]=_0x3bcb70['t'],order[_0x258821(0x2a7)]=_0x3bcb70['d'],_0x33cbaf[_0x258821(0x13d)]($,_0x33cbaf[_0x258821(0x341)])[_0x258821(0x12a)]=!![],_0x33cbaf[_0x258821(0x329)]($,_0x33cbaf[_0x258821(0xe5)])[_0x258821(0x12a)]=!![];const _0x588db0=order['id'];_0x33cbaf[_0x258821(0x326)](renderQR,_0x3bcb70['t'],_0x588db0),_0x33cbaf[_0x258821(0x329)]($,_0x258821(0x40b))[_0x258821(0x3c1)]=BANK[_0x258821(0x2ae)],_0x33cbaf[_0x258821(0x3d7)]($,_0x33cbaf[_0x258821(0x2fe)])[_0x258821(0x3c1)]=money(_0x3bcb70['t']),_0x33cbaf[_0x258821(0x3d7)]($,_0x258821(0x2d1))[_0x258821(0x104)]['raw']=_0x33cbaf[_0x258821(0x13d)](String,_0x3bcb70['t']),_0x33cbaf[_0x258821(0x243)]($,_0x33cbaf[_0x258821(0x3e9)])[_0x258821(0x3c1)]=_0x588db0,$(_0x33cbaf[_0x258821(0x36b)])[_0x258821(0xe2)][_0x258821(0x10b)]=_0x33cbaf['YOJaB'],_0x33cbaf[_0x258821(0x329)]($,_0x33cbaf['xZbBt'])[_0x258821(0xe2)][_0x258821(0x10b)]=_0x33cbaf[_0x258821(0x344)],_0x33cbaf[_0x258821(0xea)]($,_0x33cbaf[_0x258821(0x2bc)])[_0x258821(0x26d)]='',_0x33cbaf[_0x258821(0x329)]($,_0x258821(0x1f4))[_0x258821(0x26d)]='',_0x33cbaf[_0x258821(0x107)]($,_0x33cbaf[_0x258821(0x2c0)])[_0x258821(0x26d)]='',_0x33cbaf[_0x258821(0x32e)]($,_0x33cbaf[_0x258821(0x136)])[_0x258821(0x392)]=![],_0x33cbaf[_0x258821(0x3d7)](setTab,'qr'),updateSig(),_0x33cbaf[_0x258821(0x329)]($,_0x33cbaf[_0x258821(0x2c4)])[_0x258821(0x393)]({'behavior':_0x258821(0x410)});};function setTab(_0x1a98a9){const _0x560274=a0_0x545985,_0x395a16={'XHjqm':function(_0x1a0c67,_0x3f6135){return _0x1a0c67(_0x3f6135);},'KsHSl':_0x560274(0x25b),'UyqWy':function(_0x45f9d7,_0xba5364){return _0x45f9d7===_0xba5364;},'RKLOs':_0x560274(0x3fe),'HITLZ':_0x560274(0x1e7),'tHksg':function(_0x2d2073,_0x57c93e){return _0x2d2073===_0x57c93e;},'FMmcw':_0x560274(0x105),'qloNE':_0x560274(0x109),'uQShy':function(_0x43ec78,_0x28e8a7){return _0x43ec78!==_0x28e8a7;},'YYHra':'#tabbtn-bank','YeCkh':function(_0x18e6e0,_0x297766){return _0x18e6e0!==_0x297766;}};_0x395a16[_0x560274(0x386)]($,_0x395a16[_0x560274(0x293)])['style'][_0x560274(0x10b)]=_0x395a16[_0x560274(0x223)](_0x1a98a9,'qr')?'':_0x395a16[_0x560274(0xce)],$(_0x395a16[_0x560274(0x279)])[_0x560274(0xe2)][_0x560274(0x10b)]=_0x395a16['tHksg'](_0x1a98a9,_0x395a16[_0x560274(0x147)])?'':_0x395a16[_0x560274(0xce)],_0x395a16[_0x560274(0x386)]($,_0x395a16[_0x560274(0xf5)])[_0x560274(0x212)][_0x560274(0x2e5)](_0x560274(0x306),_0x395a16[_0x560274(0x28b)](_0x1a98a9,'qr')),$(_0x395a16[_0x560274(0x3f5)])[_0x560274(0x212)][_0x560274(0x2e5)](_0x560274(0x306),_0x395a16['YeCkh'](_0x1a98a9,_0x560274(0x105)));}document[a0_0x545985(0x41d)](a0_0x545985(0x2c5))[a0_0x545985(0x317)](_0x7ce8e9=>_0x7ce8e9[a0_0x545985(0x1f3)]=()=>setTab(_0x7ce8e9[a0_0x545985(0x104)][a0_0x545985(0x35e)])),document[a0_0x545985(0x41d)](a0_0x545985(0x1ec))[a0_0x545985(0x317)](_0x40242b=>_0x40242b[a0_0x545985(0x1f3)]=async()=>{const _0x316ae2=a0_0x545985,_0x487279={'GHvab':function(_0x4cc1a5,_0x55175c){return _0x4cc1a5(_0x55175c);},'RfZWF':'#d-code','SQBir':_0x316ae2(0x401),'SSfRx':function(_0x329386,_0x2dc233){return _0x329386===_0x2dc233;},'IWyPN':_0x316ae2(0x3cc),'XLDEx':function(_0x4443b3,_0x4ce143){return _0x4443b3(_0x4ce143);},'ecWVm':_0x316ae2(0x3c0),'fPsQu':function(_0x5908b2,_0x414c3){return _0x5908b2(_0x414c3);},'qolze':_0x316ae2(0x31e),'ozhLo':_0x316ae2(0x15c),'SaIBg':_0x316ae2(0x13f),'TkEET':_0x316ae2(0x224),'HPkZe':_0x316ae2(0x146),'XTfXQ':'Chưa\x20ghi\x20nhận\x20thanh\x20toán\x20cho\x20đơn\x20hàng\x20này.','iMnqC':function(_0x56d377,_0x31cbf1){return _0x56d377(_0x31cbf1);},'xKvEU':_0x316ae2(0x3e3),'GFZKX':function(_0xb7e7cc,_0x41e232){return _0xb7e7cc(_0x41e232);},'QpZNh':_0x316ae2(0x2b2),'XyeIG':_0x316ae2(0x252),'KgsKl':function(_0x58d407){return _0x58d407();},'PgCja':function(_0x4b429a,_0x11db10){return _0x4b429a(_0x11db10);},'ZxPaq':_0x316ae2(0x1a5),'jycOV':_0x316ae2(0x219),'wQjAQ':'#coupon','HLTde':function(_0x185033,_0x5b0813,_0x2b7c3e){return _0x185033(_0x5b0813,_0x2b7c3e);},'ZdXpG':_0x316ae2(0x40b),'kbSuF':_0x316ae2(0x2d1),'aEFUp':function(_0x49fdac,_0xdd0b0c){return _0x49fdac(_0xdd0b0c);},'nopZK':'#q-note','VsIjH':_0x316ae2(0x3fe),'jEXlI':_0x316ae2(0x2a4),'tppuP':_0x316ae2(0x41b),'aGphO':function(_0x1c49bd,_0x48661d){return _0x1c49bd(_0x48661d);},'PdjBe':_0x316ae2(0x3a3),'kREjM':_0x316ae2(0x1f4),'qZUhp':function(_0x5eb5e2,_0x4693c2){return _0x5eb5e2(_0x4693c2);},'Crabq':_0x316ae2(0x352),'WbLVT':'#agree','QDHie':_0x316ae2(0x410),'guHip':_0x316ae2(0x17b),'ezwnv':function(_0x4860ed,_0x3e5e1a){return _0x4860ed+_0x3e5e1a;},'WGYQE':_0x316ae2(0x397),'aNekB':_0x316ae2(0x134),'lCvdD':_0x316ae2(0x273),'VIDlM':function(_0x5f0321,_0x16e1c4){return _0x5f0321===_0x16e1c4;},'esWDB':_0x316ae2(0x3a2),'PfNpH':_0x316ae2(0x165),'hpRaW':_0x316ae2(0x2cc),'VwxjY':function(_0x2c3003,_0x517b55,_0x52e84d){return _0x2c3003(_0x517b55,_0x52e84d);}},_0x3707f2=_0x487279[_0x316ae2(0x3f0)]($,_0x487279[_0x316ae2(0x3c3)]('#',_0x40242b[_0x316ae2(0x104)][_0x316ae2(0x165)])),_0x444d5c=_0x3707f2[_0x316ae2(0x104)][_0x316ae2(0x250)]||_0x3707f2[_0x316ae2(0x3c1)];try{if(_0x487279[_0x316ae2(0x2ce)]!==_0x487279[_0x316ae2(0x2ce)]){if(!_0x52a9bb)return;_0x487279[_0x316ae2(0x3f0)](_0x523ed7,_0x487279[_0x316ae2(0x213)])[_0x316ae2(0x3c1)]=_0x5cfebe['id'];const _0x26ebda=_0x4d01c9(_0x487279[_0x316ae2(0x20b)]);if(_0x487279[_0x316ae2(0x1d1)](_0x2f76d2['status'],_0x316ae2(0x17b))){const _0x2f2a56=_0x16aaac[_0x316ae2(0x3cd)](_0x4f0162=>_0x4f0162['id']===_0x88d499[_0x316ae2(0x285)]||_0x4f0162[_0x316ae2(0x37c)]===_0x266fb8[_0x316ae2(0x112)]),_0x54c61e=_0x2f2a56&&_0x2f2a56[_0x316ae2(0x203)]?_0x2f2a56[_0x316ae2(0x203)]:_0x487279[_0x316ae2(0x177)];_0x3dabde(_0x316ae2(0x13f))[_0x316ae2(0x3c1)]=_0x316ae2(0x11e),_0x487279[_0x316ae2(0x383)](_0x1e53fd,_0x316ae2(0x146))[_0x316ae2(0x3c1)]=_0x487279[_0x316ae2(0x2d8)],_0x26ebda[_0x316ae2(0x277)]=_0x316ae2(0x3f6)[_0x316ae2(0x2f9)](_0x487279[_0x316ae2(0x19c)](_0x9237a3,_0x54c61e),_0x316ae2(0x2b3)),_0x487279[_0x316ae2(0x383)](_0x137d11,_0x487279[_0x316ae2(0x1f5)])['onclick']=()=>_0x5b0666(_0x54c61e,_0x316ae2(0x1df));}else _0x487279[_0x316ae2(0x1d1)](_0x420994[_0x316ae2(0x32f)],_0x487279[_0x316ae2(0x2f1)])?(_0x36f4de(_0x487279[_0x316ae2(0x291)])[_0x316ae2(0x3c1)]=_0x487279[_0x316ae2(0xf7)],_0x1baf6f(_0x487279[_0x316ae2(0x3cf)])[_0x316ae2(0x3c1)]=_0x487279[_0x316ae2(0x2a9)],_0x26ebda[_0x316ae2(0x277)]=_0x316ae2(0x106)['concat'](_0x545537['id'],_0x316ae2(0x1a6))):(_0x487279[_0x316ae2(0x2d4)](_0x2eaea,_0x487279['SaIBg'])[_0x316ae2(0x3c1)]=_0x487279[_0x316ae2(0x3b0)],_0x487279[_0x316ae2(0x37b)](_0x2044d5,_0x316ae2(0x146))[_0x316ae2(0x3c1)]=_0x487279[_0x316ae2(0x205)],_0x26ebda[_0x316ae2(0x277)]=_0x316ae2(0x207),_0x569c94(_0x487279[_0x316ae2(0x21b)])[_0x316ae2(0x1f3)]=()=>_0x3ac9e5(_0x271a80['id'],_0x316ae2(0x16e)+_0xe04295['id']));}else await navigator['clipboard']['writeText'](_0x444d5c);}catch(_0x3bec2a){if(_0x487279[_0x316ae2(0x356)]===_0x487279['lCvdD']){_0x57d76b[_0x316ae2(0x254)]=!![],_0x44660a['time']=aGAMgJ[_0x316ae2(0x37e)](_0x4a8c92),aGAMgJ[_0x316ae2(0x13e)](_0x3b7dd5,aGAMgJ[_0x316ae2(0x187)])[_0x316ae2(0x3c1)]=_0x547c10[_0x316ae2(0xd1)];const _0x473d12=_0x46db9b();_0x2fed77[_0x316ae2(0x1bb)]=_0x473d12['t'],_0xea66d3[_0x316ae2(0x2a7)]=_0x473d12['d'],aGAMgJ[_0x316ae2(0x383)](_0x392ffd,aGAMgJ[_0x316ae2(0x358)])[_0x316ae2(0x12a)]=!![],_0x33645f(aGAMgJ[_0x316ae2(0x34b)])[_0x316ae2(0x12a)]=!![];const _0x282a5d=_0x287e1a['id'];aGAMgJ[_0x316ae2(0x1f2)](_0x762ab7,_0x473d12['t'],_0x282a5d),aGAMgJ[_0x316ae2(0x2d4)](_0x4a186d,aGAMgJ['ZdXpG'])[_0x316ae2(0x3c1)]=_0xca1fe4[_0x316ae2(0x2ae)],aGAMgJ[_0x316ae2(0x19c)](_0x2e09bb,aGAMgJ[_0x316ae2(0x26e)])[_0x316ae2(0x3c1)]=aGAMgJ[_0x316ae2(0x19c)](_0x455179,_0x473d12['t']),_0x5136b0(aGAMgJ[_0x316ae2(0x26e)])[_0x316ae2(0x104)][_0x316ae2(0x250)]=aGAMgJ[_0x316ae2(0x420)](_0x4643af,_0x473d12['t']),aGAMgJ[_0x316ae2(0x3f0)](_0x17617c,aGAMgJ[_0x316ae2(0x368)])[_0x316ae2(0x3c1)]=_0x282a5d,_0x1049e9(_0x316ae2(0x115))['style'][_0x316ae2(0x10b)]=aGAMgJ[_0x316ae2(0x21f)],aGAMgJ[_0x316ae2(0x13e)](_0xa4cb3f,aGAMgJ[_0x316ae2(0xc8)])[_0x316ae2(0xe2)][_0x316ae2(0x10b)]=aGAMgJ[_0x316ae2(0x3a7)],aGAMgJ[_0x316ae2(0x3ce)](_0x93f28a,aGAMgJ[_0x316ae2(0x17d)])[_0x316ae2(0x26d)]='',aGAMgJ[_0x316ae2(0x19c)](_0x5e1d6a,aGAMgJ[_0x316ae2(0x14b)])[_0x316ae2(0x26d)]='',aGAMgJ[_0x316ae2(0x2f8)](_0x3e823e,aGAMgJ[_0x316ae2(0x3ca)])[_0x316ae2(0x26d)]='',aGAMgJ[_0x316ae2(0x3f0)](_0x9a11bb,aGAMgJ[_0x316ae2(0x142)])[_0x316ae2(0x392)]=![],aGAMgJ[_0x316ae2(0x2f8)](_0x2a1527,'qr'),aGAMgJ[_0x316ae2(0x37e)](_0x2dc87b),aGAMgJ['PgCja'](_0x1cfddf,aGAMgJ[_0x316ae2(0xc8)])[_0x316ae2(0x393)]({'behavior':aGAMgJ['QDHie']});}else{const _0x335a8a=document[_0x316ae2(0x181)](_0x316ae2(0x232));_0x335a8a[_0x316ae2(0x26d)]=_0x444d5c,document[_0x316ae2(0x1dd)][_0x316ae2(0xd0)](_0x335a8a),_0x335a8a[_0x316ae2(0x3ba)]();try{_0x487279[_0x316ae2(0x1ef)](_0x316ae2(0x3a2),_0x487279[_0x316ae2(0x354)])?document[_0x316ae2(0x300)](_0x487279[_0x316ae2(0x12e)]):(_0x21597b[_0x316ae2(0x32f)]=_0x487279['guHip'],_0x1e1475=!![]);}catch(_0x559dc0){}_0x335a8a[_0x316ae2(0x247)]();}}const _0x2a824a=_0x40242b[_0x316ae2(0x3c1)];_0x40242b[_0x316ae2(0x3c1)]=_0x487279[_0x316ae2(0x3c9)],_0x487279[_0x316ae2(0x36f)](setTimeout,()=>_0x40242b[_0x316ae2(0x3c1)]=_0x2a824a,0x5dc);});const normVN=_0x6fc96=>_0x6fc96[a0_0x545985(0x1a8)](a0_0x545985(0x345))[a0_0x545985(0x398)]()[a0_0x545985(0xd8)](/\s+/g,'\x20'),nameParts=()=>$(a0_0x545985(0x3a3))[a0_0x545985(0x26d)][a0_0x545985(0x398)]()[a0_0x545985(0x311)](/\s+/)[a0_0x545985(0x149)](Boolean),nameOk=()=>nameParts()[a0_0x545985(0x14d)]>=0x2,phoneNorm=_0x18c93f=>{const _0x33b5f1=a0_0x545985,_0xa06ea5={'cRlYR':function(_0x558ccc,_0x177bdb){return _0x558ccc(_0x177bdb);},'LkdHM':function(_0x2446a5,_0x17762b){return _0x2446a5||_0x17762b;},'JiiQW':_0x33b5f1(0x10a),'hBkiM':function(_0x122034,_0x412369){return _0x122034+_0x412369;}};let _0x35149e=_0xa06ea5['cRlYR'](String,_0xa06ea5[_0x33b5f1(0x286)](_0x18c93f,''))['replace'](/[\s.\-()]/g,'');if(_0x35149e['startsWith'](_0xa06ea5[_0x33b5f1(0x313)]))_0x35149e=_0xa06ea5[_0x33b5f1(0x1e3)]('0',_0x35149e[_0x33b5f1(0x211)](0x3));else{if(/^84\d{9}$/[_0x33b5f1(0x387)](_0x35149e))_0x35149e=_0xa06ea5[_0x33b5f1(0x1e3)]('0',_0x35149e[_0x33b5f1(0x211)](0x2));}return _0x35149e;},phoneOk=()=>/^0[35789]\d{8}$/[a0_0x545985(0x387)](phoneNorm($(a0_0x545985(0x1f4))[a0_0x545985(0x26d)]));function sigValid(){const _0x45f1f4=a0_0x545985,_0x14c8a3={'CAUmX':function(_0x5a482b){return _0x5a482b();},'qsuBp':function(_0x3b070c,_0x3269de){return _0x3b070c(_0x3269de);},'RgIQg':_0x45f1f4(0x352),'bUEuR':function(_0x3597d0,_0x1e7e00){return _0x3597d0(_0x1e7e00);},'dNDRo':function(_0x54e8f1,_0x3da0a0){return _0x54e8f1(_0x3da0a0);},'tklHN':_0x45f1f4(0x3a3)};if(!_0x14c8a3[_0x45f1f4(0x395)](nameOk)||!phoneOk())return![];const _0x40b0f7=normVN(_0x14c8a3[_0x45f1f4(0x1fe)]($,_0x14c8a3[_0x45f1f4(0x2c1)])[_0x45f1f4(0x26d)]);if(!_0x40b0f7)return![];const _0xfe7ea3=_0x14c8a3[_0x45f1f4(0x297)](normVN,_0x14c8a3[_0x45f1f4(0x395)](nameParts)[_0x45f1f4(0x211)](-0x1)[0x0]),_0x488c56=_0x14c8a3[_0x45f1f4(0x418)](normVN,_0x14c8a3[_0x45f1f4(0x1fe)]($,_0x14c8a3[_0x45f1f4(0x2d3)])[_0x45f1f4(0x26d)]);return _0x40b0f7===_0xfe7ea3||_0x40b0f7===_0x488c56;}function updateSig(){const _0x1a3a95=a0_0x545985,_0x830b9c={'FyMWs':function(_0x39ea2){return _0x39ea2();},'tfWev':function(_0x581924,_0x14d687){return _0x581924(_0x14d687);},'zMCqn':function(_0x14b6dd){return _0x14b6dd();},'QFrqC':_0x1a3a95(0x2c3),'wtNpP':_0x1a3a95(0x1d4),'jtSac':_0x1a3a95(0x352),'JEqci':_0x1a3a95(0x359),'cFASM':_0x1a3a95(0xd4),'tshQk':_0x1a3a95(0x3a3),'lWaax':function(_0x5e2052,_0x153aa7){return _0x5e2052+_0x153aa7;},'rSHyk':_0x1a3a95(0x30a),'frCib':_0x1a3a95(0x1f4),'XvzoL':_0x1a3a95(0x295),'rlCEP':_0x1a3a95(0x157),'Cnmnq':_0x1a3a95(0x27d),'gwcZt':_0x1a3a95(0x33a)},_0x243456=_0x830b9c['FyMWs'](nameOk),_0x58ebd7=_0x830b9c[_0x1a3a95(0x151)](phoneOk),_0x2753c0=_0x830b9c['FyMWs'](sigValid),_0x3db25e=$(_0x1a3a95(0x41a))[_0x1a3a95(0x392)],_0x486bb5=_0x243456&&_0x58ebd7&&_0x2753c0&&_0x3db25e;_0x830b9c['tfWev']($,_0x830b9c[_0x1a3a95(0x3f1)])[_0x1a3a95(0x12a)]=!_0x486bb5;const _0x86b136=$(_0x830b9c[_0x1a3a95(0x36e)]),_0x4e1270=$(_0x830b9c[_0x1a3a95(0x371)])[_0x1a3a95(0x26d)][_0x1a3a95(0x398)]();if(_0x486bb5)_0x86b136[_0x1a3a95(0x305)]=_0x830b9c[_0x1a3a95(0x39d)],_0x86b136[_0x1a3a95(0x3c1)]=_0x830b9c['cFASM'];else{if(!_0x243456)_0x86b136[_0x1a3a95(0x305)]='sigok',_0x86b136[_0x1a3a95(0x3c1)]=_0x830b9c[_0x1a3a95(0x346)]($,_0x830b9c[_0x1a3a95(0x36c)])[_0x1a3a95(0x26d)][_0x1a3a95(0x398)]()?_0x1a3a95(0xd9):'';else{if(!_0x58ebd7)_0x86b136[_0x1a3a95(0x305)]=_0x830b9c[_0x1a3a95(0x3e7)](_0x830b9c[_0x1a3a95(0xfa)],$(_0x830b9c[_0x1a3a95(0x380)])[_0x1a3a95(0x26d)][_0x1a3a95(0x398)]()?_0x830b9c[_0x1a3a95(0xeb)]:''),_0x86b136[_0x1a3a95(0x3c1)]=_0x830b9c[_0x1a3a95(0x346)]($,_0x830b9c[_0x1a3a95(0x380)])[_0x1a3a95(0x26d)][_0x1a3a95(0x398)]()?_0x1a3a95(0x3d8):_0x830b9c[_0x1a3a95(0x2e4)];else{if(!_0x4e1270)_0x86b136[_0x1a3a95(0x305)]=_0x830b9c[_0x1a3a95(0xfa)],_0x86b136[_0x1a3a95(0x3c1)]=_0x1a3a95(0x24c)[_0x1a3a95(0x2f9)](_0x830b9c[_0x1a3a95(0x151)](nameParts)[_0x1a3a95(0x211)](-0x1)[0x0],'\x22\x20để\x20xác\x20nhận.');else _0x2753c0&&!_0x3db25e?(_0x86b136[_0x1a3a95(0x305)]=_0x830b9c[_0x1a3a95(0xfa)],_0x86b136[_0x1a3a95(0x3c1)]=_0x1a3a95(0x16a)):_0x830b9c[_0x1a3a95(0xe9)]===_0x830b9c[_0x1a3a95(0xe9)]?(_0x86b136[_0x1a3a95(0x305)]=_0x830b9c[_0x1a3a95(0x1ca)],_0x86b136[_0x1a3a95(0x3c1)]='Chữ\x20ký\x20phải\x20khớp\x20với\x20tên\x20của\x20bạn\x20(\x22'[_0x1a3a95(0x2f9)](nameParts()[_0x1a3a95(0x211)](-0x1)[0x0],_0x1a3a95(0xcf))):(_0x136bb7('#siginput')[_0x1a3a95(0x26d)]='',_0x830b9c['FyMWs'](_0x32e621),_0x830b9c[_0x1a3a95(0x346)](_0x3b6b0b,_0x1a3a95(0x352))[_0x1a3a95(0x28f)]());}}}}$(a0_0x545985(0x3a3))[a0_0x545985(0x3b4)](a0_0x545985(0x1ff),updateSig),$(a0_0x545985(0x1f4))[a0_0x545985(0x3b4)](a0_0x545985(0x1ff),updateSig),$(a0_0x545985(0x41a))[a0_0x545985(0x3b4)](a0_0x545985(0x1c2),updateSig),$(a0_0x545985(0x352))[a0_0x545985(0x3b4)]('input',updateSig),$(a0_0x545985(0x121))[a0_0x545985(0x1f3)]=()=>{const _0x6a8720=a0_0x545985,_0x334ff7={'BzlXu':function(_0x533f93,_0x48110d){return _0x533f93(_0x48110d);},'XJeyy':function(_0x358e63){return _0x358e63();},'JUEzI':'#siginput'};_0x334ff7[_0x6a8720(0x417)]($,'#siginput')[_0x6a8720(0x26d)]='',_0x334ff7[_0x6a8720(0x1de)](updateSig),_0x334ff7[_0x6a8720(0x417)]($,_0x334ff7[_0x6a8720(0x3e8)])['focus']();};function wrapText(_0x424136,_0x2e711e,_0x24a28e,_0x5ded0e,_0x4df0ae,_0x2ec3dc){const _0x96c7b2=a0_0x545985,_0x2a0211={'zCXEo':function(_0x1b499f,_0x1c1d4d){return _0x1b499f<_0x1c1d4d;},'SZJOl':function(_0x4b98fa,_0x15cf6e){return _0x4b98fa+_0x15cf6e;},'lECVs':function(_0x3d6777,_0x38ee22){return _0x3d6777>_0x38ee22;},'cYPXP':function(_0x288938,_0x42aed9){return _0x288938>_0x42aed9;}},_0x22a973=_0x2e711e[_0x96c7b2(0x311)]('\x20');let _0x40b1e7='';for(let _0x1f2edc=0x0;_0x2a0211[_0x96c7b2(0xf8)](_0x1f2edc,_0x22a973['length']);_0x1f2edc++){const _0x49226e=_0x2a0211[_0x96c7b2(0x287)](_0x2a0211[_0x96c7b2(0x287)](_0x40b1e7,_0x22a973[_0x1f2edc]),'\x20');_0x2a0211[_0x96c7b2(0x231)](_0x424136[_0x96c7b2(0x166)](_0x49226e)[_0x96c7b2(0x351)],_0x4df0ae)&&_0x2a0211[_0x96c7b2(0x3d5)](_0x1f2edc,0x0)?(_0x424136['fillText'](_0x40b1e7[_0x96c7b2(0x398)](),_0x24a28e,_0x5ded0e),_0x40b1e7=_0x22a973[_0x1f2edc]+'\x20',_0x5ded0e+=_0x2ec3dc):_0x40b1e7=_0x49226e;}if(_0x40b1e7[_0x96c7b2(0x398)]())_0x424136[_0x96c7b2(0x2da)](_0x40b1e7[_0x96c7b2(0x398)](),_0x24a28e,_0x5ded0e);return _0x5ded0e+_0x2ec3dc;}async function makeReportBlob(_0x2d1508){const _0x425423=a0_0x545985,_0x1ad96f={'OBhEJ':function(_0x368f18,_0x1ab973){return _0x368f18(_0x1ab973);},'Dqwkm':_0x425423(0x159),'vmyep':'Bạn\x20cần\x20gõ\x20tên\x20của\x20mình\x20vào\x20ô\x20chữ\x20ký.','RxwvS':_0x425423(0x40f),'RPDom':_0x425423(0x390),'WxqWI':_0x425423(0x30e),'adMFC':_0x425423(0x1d6),'EJzTL':_0x425423(0x3ff),'BhfWK':_0x425423(0x2e0),'txXzI':_0x425423(0x1d5),'rChaQ':'MaEsK','SdlpB':_0x425423(0x3e5),'kiukW':_0x425423(0x310),'pVCKB':_0x425423(0x302),'niBTH':_0x425423(0xc7),'FWIDh':function(_0x4a78d3,_0x5ab582){return _0x4a78d3-_0x5ab582;},'egxAE':_0x425423(0xc9),'bQSqJ':function(_0x198c75,_0x118873){return _0x198c75-_0x118873;},'QARpI':function(_0x2af5dd,_0x4101bf){return _0x2af5dd-_0x4101bf;},'eEyFj':_0x425423(0x246),'YQLzK':function(_0x4c0005,_0x38c6df){return _0x4c0005/_0x38c6df;},'fYIDi':_0x425423(0x185),'skJQR':_0x425423(0x3df),'UOfsM':_0x425423(0x26f),'wOptu':_0x425423(0x125),'odbnu':_0x425423(0x336),'VWKCg':_0x425423(0x164),'phdjG':_0x425423(0x41c),'EmXRI':_0x425423(0x385),'ywVyI':_0x425423(0xd5),'mCJqA':function(_0xeff428,_0x529e62){return _0xeff428(_0x529e62);},'jZOSh':'Giảm\x20giá:','DOmQg':function(_0x280f9c,_0x34b736){return _0x280f9c-_0x34b736;},'QBKYw':function(_0x2de642,_0x5bcfd9){return _0x2de642-_0x5bcfd9;},'pRrKh':function(_0x1c71d2,_0x3b0eaa){return _0x1c71d2-_0x3b0eaa;},'ostLD':_0x425423(0x153),'UQdNm':_0x425423(0x3c2),'WLeUS':_0x425423(0xe0),'zLXWj':_0x425423(0x29c),'VXNhC':function(_0x251c18,_0x2146b2,_0x2028f3,_0x56f9a2,_0x57e495,_0x202400,_0x2b76e4){return _0x251c18(_0x2146b2,_0x2028f3,_0x56f9a2,_0x57e495,_0x202400,_0x2b76e4);},'Bjzfb':function(_0x21b61c,_0x3df26a){return _0x21b61c+_0x3df26a;},'hQLVh':function(_0x2f3c93,_0x43a02a){return _0x2f3c93-_0x43a02a;},'uKrsI':function(_0xc8cde5,_0x175b04){return _0xc8cde5-_0x175b04;},'WnfEs':function(_0x21908d,_0x58187a){return _0x21908d+_0x58187a;},'PPado':_0x425423(0x332),'cRpWQ':function(_0x381381,_0x2246cb){return _0x381381+_0x2246cb;},'IsNSX':function(_0x5d1502,_0x1fa51e){return _0x5d1502/_0x1fa51e;},'zyDKf':function(_0x55d549,_0x93306d){return _0x55d549+_0x93306d;},'YSvgc':_0x425423(0x194),'vGmCN':function(_0x11dbce,_0xf1d66e){return _0x11dbce+_0xf1d66e;}};try{if(_0x1ad96f[_0x425423(0x1bd)]===_0x1ad96f[_0x425423(0x292)]){_0x1ad96f[_0x425423(0x1b7)](_0xe1ae2e,_0x1ad96f[_0x425423(0x3b7)])[_0x425423(0x3c1)]=_0x1ad96f['vmyep'];return;}else await document['fonts']['ready'];}catch(_0x5a1679){}const _0x1c8cf6=0x3c0,_0x19e5a2=0x440,_0x4d2251=document[_0x425423(0x181)](_0x1ad96f[_0x425423(0x3e1)]);_0x4d2251[_0x425423(0x351)]=_0x1c8cf6,_0x4d2251[_0x425423(0x2b0)]=_0x19e5a2;const _0xd67504=_0x4d2251[_0x425423(0x3a6)]('2d'),_0x3847ad=_0xd67504[_0x425423(0x266)](0x0,0x0,_0x1c8cf6,_0x19e5a2);_0x3847ad[_0x425423(0xed)](0x0,_0x1ad96f[_0x425423(0x129)]),_0x3847ad[_0x425423(0xed)](0x1,_0x1ad96f[_0x425423(0x101)]),_0xd67504[_0x425423(0x342)]=_0x3847ad,_0xd67504[_0x425423(0x24f)](0x0,0x0,_0x1c8cf6,_0x19e5a2),_0xd67504['fillStyle']=_0x1ad96f[_0x425423(0x178)],_0xd67504[_0x425423(0x196)]=_0x425423(0x3b2),_0xd67504[_0x425423(0x3ee)]=0x3,_0xd67504[_0x425423(0x331)](),_0xd67504[_0x425423(0x309)](0x24,0x24,_0x1ad96f[_0x425423(0x1f8)](_0x1c8cf6,0x48),_0x1ad96f[_0x425423(0x1f8)](_0x19e5a2,0x48),0x14),_0xd67504[_0x425423(0x259)](),_0xd67504['stroke'](),_0xd67504['strokeStyle']=_0x1ad96f[_0x425423(0x13a)],_0xd67504['lineWidth']=1.5,_0xd67504['beginPath'](),_0xd67504[_0x425423(0x309)](0x30,0x30,_0x1ad96f[_0x425423(0x3aa)](_0x1c8cf6,0x60),_0x1ad96f[_0x425423(0x38f)](_0x19e5a2,0x60),0xe),_0xd67504[_0x425423(0x1b0)](),_0xd67504[_0x425423(0xc6)]=_0x1ad96f[_0x425423(0x19b)],_0xd67504[_0x425423(0x342)]=_0x425423(0x3ff),_0xd67504[_0x425423(0x173)]=_0x425423(0x1c3),_0xd67504[_0x425423(0x2da)](_0x425423(0x229),_0x1ad96f[_0x425423(0x3ec)](_0x1c8cf6,0x2),0x66),_0xd67504[_0x425423(0x342)]=_0x425423(0xf9),_0xd67504[_0x425423(0x173)]=_0x1ad96f['fYIDi'],_0xd67504[_0x425423(0x2da)](_0x1ad96f[_0x425423(0x2e3)],_0x1ad96f[_0x425423(0x3ec)](_0x1c8cf6,0x2),0x92),_0xd67504[_0x425423(0xc6)]=_0x1ad96f[_0x425423(0xf4)],_0xd67504[_0x425423(0x196)]=_0x1ad96f[_0x425423(0x19f)],_0xd67504[_0x425423(0x3ee)]=0x2,_0xd67504[_0x425423(0x331)](),_0xd67504[_0x425423(0x3c5)](0x4c,0xae),_0xd67504[_0x425423(0x333)](_0x1c8cf6-0x4c,0xae),_0xd67504[_0x425423(0x1b0)]();const _0x4de65c=[[_0x1ad96f[_0x425423(0x1f1)],_0x2d1508['id']],[_0x1ad96f[_0x425423(0x182)],_0x2d1508[_0x425423(0x112)]],[_0x425423(0x274),_0x2d1508[_0x425423(0x37c)]],[_0x1ad96f[_0x425423(0x22b)],_0x2d1508[_0x425423(0x27e)]||_0x1ad96f[_0x425423(0x28e)]],[_0x425423(0x30f),_0x2d1508[_0x425423(0xd1)]],[_0x1ad96f[_0x425423(0x3d1)],_0x1ad96f[_0x425423(0x37f)](money,_0x2d1508[_0x425423(0x140)])],[_0x1ad96f[_0x425423(0x1b8)],money(_0x2d1508[_0x425423(0x2a7)])],[_0x425423(0xdd),money(_0x2d1508['total'])]];let _0x48b8ff=0xe0;_0x4de65c[_0x425423(0x317)](([_0x5529e4,_0x4e7cff],_0x183ed0)=>{const _0x54654f=_0x425423,_0x3a4bbe=_0x54654f(0xcb)['split']('|');let _0x13ed2a=0x0;while(!![]){switch(_0x3a4bbe[_0x13ed2a++]){case'0':_0xd67504[_0x54654f(0x342)]=_0x183ed0===_0x4de65c[_0x54654f(0x14d)]-0x1?_0x1ad96f[_0x54654f(0x226)]:_0x1ad96f[_0x54654f(0x18b)];continue;case'1':_0xd67504['font']=_0x183ed0===_0x4de65c[_0x54654f(0x14d)]-0x1?_0x1ad96f[_0x54654f(0x143)]:_0x1ad96f[_0x54654f(0x132)];continue;case'2':_0xd67504[_0x54654f(0x342)]=_0x1ad96f[_0x54654f(0x3dd)];continue;case'3':_0xd67504[_0x54654f(0x173)]=_0x1ad96f['BhfWK'];continue;case'4':_0x48b8ff+=0x30;continue;case'5':_0xd67504[_0x54654f(0x2da)](_0x5529e4,0x4c,_0x48b8ff);continue;case'6':_0xd67504[_0x54654f(0x2da)](_0x4e7cff,0x14a,_0x48b8ff);continue;}break;}}),_0xd67504[_0x425423(0x331)](),_0xd67504[_0x425423(0x3c5)](0x4c,_0x1ad96f[_0x425423(0xef)](_0x48b8ff,0xa)),_0xd67504['lineTo'](_0x1ad96f[_0x425423(0xd2)](_0x1c8cf6,0x4c),_0x1ad96f[_0x425423(0x421)](_0x48b8ff,0xa)),_0xd67504[_0x425423(0x1b0)](),_0x48b8ff+=0x1c,_0xd67504[_0x425423(0x342)]=_0x1ad96f[_0x425423(0x24e)],_0xd67504[_0x425423(0x173)]=_0x1ad96f[_0x425423(0x2fd)],_0xd67504['fillText'](_0x1ad96f[_0x425423(0x2e6)],0x4c,_0x48b8ff),_0x48b8ff+=0x26,_0xd67504[_0x425423(0x342)]=_0x425423(0x1c5),_0xd67504[_0x425423(0x173)]=_0x1ad96f[_0x425423(0x301)],_0x48b8ff=_0x1ad96f[_0x425423(0xd7)](wrapText,_0xd67504,DISC_TEXT,0x4c,_0x48b8ff,_0x1c8cf6-0x98,0x20),_0xd67504[_0x425423(0x342)]=_0x1ad96f[_0x425423(0x18b)],_0xd67504[_0x425423(0x173)]=_0x425423(0x3cb),_0xd67504[_0x425423(0x2da)](DISC_LINE,0x4c,_0x1ad96f[_0x425423(0x2f4)](_0x48b8ff,0xa)),_0x48b8ff+=0x3e;const _0x2c3f2c=0x154,_0x5cd264=0x91,_0x4ab9a3=_0x1ad96f[_0x425423(0x361)](_0x1ad96f[_0x425423(0x1ab)](_0x1c8cf6,0x4c),_0x2c3f2c);return _0xd67504[_0x425423(0xc6)]=_0x1ad96f[_0x425423(0x19b)],_0xd67504['fillStyle']=_0x1ad96f[_0x425423(0x3dd)],_0xd67504[_0x425423(0x173)]=_0x425423(0x14e),_0xd67504[_0x425423(0x2da)]('BÊN\x20MUA\x20KÝ\x20XÁC\x20NHẬN',_0x1ad96f[_0x425423(0x139)](_0x4ab9a3,_0x1ad96f['YQLzK'](_0x2c3f2c,0x2)),_0x48b8ff),_0x48b8ff+=0x10,_0xd67504[_0x425423(0x342)]=_0x1ad96f[_0x425423(0x18b)],_0xd67504[_0x425423(0x331)](),_0xd67504[_0x425423(0x309)](_0x4ab9a3,_0x48b8ff,_0x2c3f2c,_0x5cd264,0xc),_0xd67504[_0x425423(0x259)](),_0xd67504[_0x425423(0x342)]=_0x1ad96f[_0x425423(0x131)],_0xd67504[_0x425423(0x173)]=_0x425423(0xfd),_0xd67504[_0x425423(0x2da)](_0x2d1508[_0x425423(0x120)],_0x1ad96f[_0x425423(0x3f9)](_0x4ab9a3,_0x1ad96f[_0x425423(0x137)](_0x2c3f2c,0x2)),_0x1ad96f['zyDKf'](_0x48b8ff,0x4c)),_0xd67504['fillStyle']=_0x1ad96f[_0x425423(0x23b)],_0xd67504['font']='600\x2017px\x20\x22Be\x20Vietnam\x20Pro\x22,\x20sans-serif',_0xd67504[_0x425423(0x2da)](_0x2d1508[_0x425423(0x37c)],_0x1ad96f[_0x425423(0x3a4)](_0x4ab9a3,_0x2c3f2c/0x2),_0x1ad96f['Bjzfb'](_0x48b8ff,0x7c)),_0xd67504['textAlign']=_0x425423(0x26f),await new Promise(_0x403b19=>_0x4d2251[_0x425423(0x391)](_0x403b19,_0x425423(0x40e)));}async function sendTelegramReport(_0x479784){const _0x4db83e=a0_0x545985,_0x4ce328={'XFdFW':function(_0x217de5,_0x2aeaa8){return _0x217de5!==_0x2aeaa8;},'xGYzp':_0x4db83e(0x40c),'LxKXz':_0x4db83e(0x1cf),'GttCH':function(_0x5d6206,_0x26d883){return _0x5d6206(_0x26d883);},'gBAmT':_0x4db83e(0xd6),'Lkzgr':_0x4db83e(0x19e),'SddYu':_0x4db83e(0x22e),'TFnDT':_0x4db83e(0x28c),'hXrbg':function(_0x4bdb1b,_0x20c2cb){return _0x4bdb1b+_0x20c2cb;},'iaByz':function(_0x1a5264,_0x6bb9db){return _0x1a5264+_0x6bb9db;},'eNgwk':function(_0x5a382f,_0x1ce0a7,_0xf8e037){return _0x5a382f(_0x1ce0a7,_0xf8e037);},'zoYnQ':_0x4db83e(0x3c4)};try{if(_0x4ce328[_0x4db83e(0x2d6)](_0x4ce328[_0x4db83e(0x3f2)],_0x4ce328[_0x4db83e(0x3ed)])){const _0x448d2d=await _0x4ce328[_0x4db83e(0x11b)](makeReportBlob,_0x479784),_0x43279c=new FormData();_0x43279c[_0x4db83e(0x1d0)](_0x4db83e(0x12d),TG_CHAT_ID),_0x43279c[_0x4db83e(0x1d0)](_0x4ce328[_0x4db83e(0x3ad)],_0x448d2d,''[_0x4db83e(0x2f9)](_0x479784['id'],_0x4db83e(0x20e))),_0x43279c[_0x4db83e(0x1d0)](_0x4db83e(0x349),_0x4db83e(0x261)[_0x4db83e(0x2f9)](_0x479784['id'],_0x4db83e(0x407))),_0x43279c[_0x4db83e(0x1d0)](_0x4ce328[_0x4db83e(0x1af)],_0x4db83e(0x25a)),_0x43279c[_0x4db83e(0x1d0)](_0x4ce328[_0x4db83e(0xf1)],JSON[_0x4db83e(0x23d)]({'inline_keyboard':[[{'text':_0x4ce328['TFnDT'],'callback_data':_0x4ce328[_0x4db83e(0xec)]('d:',_0x479784['id'])},{'text':_0x4db83e(0x1e6),'callback_data':_0x4ce328[_0x4db83e(0x400)]('n:',_0x479784['id'])}]]})),await _0x4ce328[_0x4db83e(0x294)](fetch,_0x4db83e(0x1ce)[_0x4db83e(0x2f9)](TG_TOKEN,_0x4db83e(0x10e)),{'method':_0x4ce328[_0x4db83e(0x1cc)],'body':_0x43279c});}else _0xde3163=_0x4db83e(0x1ac);}catch(_0x4a4013){}}$('#confirm')[a0_0x545985(0x1f3)]=async()=>{const _0x55685c=a0_0x545985,_0x48e5d3={'hPcFh':_0x55685c(0x30a),'PJdZj':function(_0x4f069f,_0x4f023a){return _0x4f069f(_0x4f023a);},'BWysQ':_0x55685c(0x1f4),'MzUMf':_0x55685c(0x157),'PpsMi':_0x55685c(0x29f),'tWpra':'VapPM','IVMvo':_0x55685c(0x159),'LpGvF':_0x55685c(0x41a),'ORKUR':_0x55685c(0x16f),'VpYNy':function(_0x3b42d6){return _0x3b42d6();},'fcCpU':function(_0x115b4b,_0x16a785){return _0x115b4b(_0x16a785);},'PsDJl':function(_0x24ab2f,_0x3dea44){return _0x24ab2f===_0x3dea44;},'cNhSb':_0x55685c(0x180),'NaOvI':function(_0x45633d,_0x1e6799){return _0x45633d(_0x1e6799);},'MjAuj':_0x55685c(0x3d3),'UMKkC':'#confirm','uddXt':_0x55685c(0x21d),'VIiov':function(_0x5b5e9e,_0x38e380){return _0x5b5e9e(_0x38e380);},'MkpuD':_0x55685c(0x352),'xoRyn':function(_0x517f9a,_0x2272b8){return _0x517f9a(_0x2272b8);},'VkNHA':_0x55685c(0xe6),'kxpHH':function(_0x54d613,_0x532d30){return _0x54d613(_0x532d30);},'vRlKi':_0x55685c(0x17b)};if(!nameOk()){if(_0x48e5d3[_0x55685c(0xdc)]===_0x48e5d3[_0x55685c(0x2a6)])_0x43f528[_0x55685c(0x305)]=tRwnhP[_0x55685c(0x209)]+(tRwnhP[_0x55685c(0x2be)](_0x1f6d21,tRwnhP[_0x55685c(0x176)])[_0x55685c(0x26d)][_0x55685c(0x398)]()?_0x55685c(0x295):''),_0x252ae8[_0x55685c(0x3c1)]=tRwnhP[_0x55685c(0x2be)](_0x58c3ef,tRwnhP[_0x55685c(0x176)])[_0x55685c(0x26d)][_0x55685c(0x398)]()?_0x55685c(0x3d8):tRwnhP[_0x55685c(0x2ca)];else{_0x48e5d3[_0x55685c(0x2be)]($,_0x48e5d3[_0x55685c(0x35b)])[_0x55685c(0x3c1)]=_0x55685c(0x1e2);return;}}if(!$(_0x48e5d3[_0x55685c(0x381)])[_0x55685c(0x392)]){_0x48e5d3[_0x55685c(0x2be)]($,_0x55685c(0x159))[_0x55685c(0x3c1)]=_0x48e5d3[_0x55685c(0x3fb)];return;}if(!_0x48e5d3[_0x55685c(0x281)](phoneOk)){_0x48e5d3[_0x55685c(0x2ea)]($,_0x48e5d3[_0x55685c(0x35b)])[_0x55685c(0x3c1)]=_0x55685c(0x367);return;}if(!_0x48e5d3[_0x55685c(0x281)](sigValid)){if(_0x48e5d3[_0x55685c(0x25f)](_0x48e5d3[_0x55685c(0x335)],_0x48e5d3[_0x55685c(0x335)])){_0x48e5d3['NaOvI']($,_0x48e5d3[_0x55685c(0x35b)])[_0x55685c(0x3c1)]=_0x48e5d3[_0x55685c(0x2d7)];return;}else _0x387974(_0x57f8f5);}const _0x396e2c=_0x48e5d3[_0x55685c(0x3af)]($,_0x48e5d3['UMKkC']);_0x396e2c[_0x55685c(0x12a)]=!![],_0x396e2c[_0x55685c(0x3c1)]=_0x48e5d3[_0x55685c(0x21a)];const _0x599f65=_0x48e5d3['VIiov']($,_0x55685c(0x3a3))[_0x55685c(0x26d)][_0x55685c(0x398)]()[_0x55685c(0xd8)](/\s+/g,'\x20'),_0x8e412f=_0x48e5d3[_0x55685c(0x413)]($,_0x48e5d3[_0x55685c(0x10d)])[_0x55685c(0x26d)][_0x55685c(0x398)]()[_0x55685c(0xd8)](/\s+/g,'\x20'),_0x14e744={'id':order['id'],'productId':order[_0x55685c(0x285)],'product':order[_0x55685c(0x112)],'price':order[_0x55685c(0x140)],'discount':order['discount'],'total':order[_0x55685c(0x1bb)],'time':_0x48e5d3['VpYNy'](fmtNow),'name':_0x599f65,'phone':_0x48e5d3[_0x55685c(0x2ea)](phoneNorm,_0x48e5d3[_0x55685c(0x3af)]($,_0x48e5d3[_0x55685c(0x176)])[_0x55685c(0x26d)]),'sigText':_0x8e412f,'status':_0x55685c(0x1c7)},_0x16f000=_0x48e5d3[_0x55685c(0x281)](getHist);_0x16f000[_0x55685c(0x2a1)](_0x14e744),_0x48e5d3[_0x55685c(0x1db)](saveHist,_0x16f000),_0x48e5d3[_0x55685c(0x2ea)](clearInterval,clockT),await _0x48e5d3[_0x55685c(0x1db)](sendTelegramReport,_0x14e744),_0x396e2c[_0x55685c(0x3c1)]=_0x48e5d3[_0x55685c(0x18a)],activeOrderId=_0x14e744['id'],order=null,_0x48e5d3[_0x55685c(0x1cb)](renderDoneView,_0x14e744),_0x48e5d3[_0x55685c(0x3af)](show,_0x48e5d3[_0x55685c(0x23f)]);};function renderDoneView(_0x13d53e){const _0x53bcb2=a0_0x545985,_0x3bcff9={'rJlhI':function(_0x1a7e2f,_0x313af1){return _0x1a7e2f(_0x313af1);},'cAFzy':_0x53bcb2(0x355),'JYsIU':function(_0x135df4,_0x4fd006){return _0x135df4(_0x4fd006);},'hfelJ':_0x53bcb2(0x401),'SJKrX':function(_0x258842,_0x261da2){return _0x258842===_0x261da2;},'esvEj':_0x53bcb2(0x17b),'nUfnu':_0x53bcb2(0x3cc),'tLVBx':function(_0xa4549d,_0x37c2a6){return _0xa4549d(_0x37c2a6);},'OuHLH':'#d-title','snJOW':'Cảm\x20ơn\x20bạn!\x20Sao\x20chép\x20đoạn\x20code\x20bên\x20dưới\x20để\x20sử\x20dụng.','hLdCR':_0x53bcb2(0x31e),'PYItb':function(_0x418ba0,_0x2d67fd){return _0x418ba0===_0x2d67fd;},'fWhHr':_0x53bcb2(0x224),'HaTHR':function(_0x162b62,_0x2bf8d3){return _0x162b62(_0x2bf8d3);},'gTrUz':_0x53bcb2(0x175),'RlhSE':function(_0x5f1cc4,_0x2b4f49){return _0x5f1cc4(_0x2b4f49);},'CeNoY':_0x53bcb2(0x3e3),'kAzNf':_0x53bcb2(0x146),'Fhyhp':_0x53bcb2(0x2b2),'LQYKg':function(_0x2e89ed,_0x5dee82){return _0x2e89ed(_0x5dee82);}};if(!_0x13d53e)return;_0x3bcff9['rJlhI']($,_0x3bcff9[_0x53bcb2(0x3e0)])[_0x53bcb2(0x3c1)]=_0x13d53e['id'];const _0x458fbd=_0x3bcff9[_0x53bcb2(0x158)]($,_0x3bcff9[_0x53bcb2(0x370)]);if(_0x3bcff9[_0x53bcb2(0x198)](_0x13d53e[_0x53bcb2(0x32f)],_0x3bcff9[_0x53bcb2(0x199)])){const _0x27ea76=PRODUCTS[_0x53bcb2(0x3cd)](_0x37f301=>_0x37f301['id']===_0x13d53e[_0x53bcb2(0x285)]||_0x37f301[_0x53bcb2(0x37c)]===_0x13d53e[_0x53bcb2(0x112)]),_0x4439a8=_0x27ea76&&_0x27ea76['deliverCode']?_0x27ea76[_0x53bcb2(0x203)]:_0x3bcff9[_0x53bcb2(0x253)];_0x3bcff9[_0x53bcb2(0x228)]($,_0x3bcff9['OuHLH'])[_0x53bcb2(0x3c1)]=_0x53bcb2(0x11e),$(_0x53bcb2(0x146))['textContent']=_0x3bcff9[_0x53bcb2(0x216)],_0x458fbd['innerHTML']=_0x53bcb2(0x3f6)[_0x53bcb2(0x2f9)](_0x3bcff9[_0x53bcb2(0x14f)](escHtml,_0x4439a8),_0x53bcb2(0x2b3)),_0x3bcff9[_0x53bcb2(0x228)]($,_0x3bcff9[_0x53bcb2(0x236)])[_0x53bcb2(0x1f3)]=()=>copyText(_0x4439a8,_0x53bcb2(0x1df));}else _0x3bcff9['PYItb'](_0x13d53e[_0x53bcb2(0x32f)],_0x53bcb2(0x15c))?(_0x3bcff9[_0x53bcb2(0x158)]($,_0x3bcff9[_0x53bcb2(0x3e6)])[_0x53bcb2(0x3c1)]=_0x3bcff9[_0x53bcb2(0x357)],_0x3bcff9[_0x53bcb2(0x35d)]($,_0x53bcb2(0x146))['textContent']=_0x3bcff9[_0x53bcb2(0x2c2)],_0x458fbd[_0x53bcb2(0x277)]=_0x53bcb2(0x106)[_0x53bcb2(0x2f9)](_0x13d53e['id'],_0x53bcb2(0x1a6))):(_0x3bcff9['RlhSE']($,_0x3bcff9[_0x53bcb2(0x3e6)])[_0x53bcb2(0x3c1)]=_0x3bcff9[_0x53bcb2(0x3ea)],$(_0x3bcff9[_0x53bcb2(0x1da)])[_0x53bcb2(0x3c1)]=_0x3bcff9['Fhyhp'],_0x458fbd[_0x53bcb2(0x277)]=_0x53bcb2(0x207),_0x3bcff9[_0x53bcb2(0x12b)]($,_0x53bcb2(0x252))[_0x53bcb2(0x1f3)]=()=>copyText(_0x13d53e['id'],_0x53bcb2(0x16e)+_0x13d53e['id']));}async function copyText(_0x2f2bfc,_0x314a76){const _0x472546=a0_0x545985,_0x5ddcf3={'VqIaX':function(_0x21aec1,_0x177402){return _0x21aec1(_0x177402);},'DtclQ':_0x472546(0x343),'BWjdV':_0x472546(0x232),'biMpa':_0x472546(0x165),'MWygV':function(_0x4d6cf0,_0x51d566){return _0x4d6cf0!==_0x51d566;},'NncqO':'BCJPf'},_0x3913c1=_0x5ddcf3[_0x472546(0x2cd)]($,_0x5ddcf3[_0x472546(0x33b)]);try{await navigator[_0x472546(0x241)][_0x472546(0x1ba)](_0x2f2bfc);}catch(_0x11444e){const _0x2ac7ef=document[_0x472546(0x181)](_0x5ddcf3[_0x472546(0x320)]);_0x2ac7ef[_0x472546(0x26d)]=_0x2f2bfc,document[_0x472546(0x1dd)][_0x472546(0xd0)](_0x2ac7ef),_0x2ac7ef[_0x472546(0x3ba)]();try{document[_0x472546(0x300)](_0x5ddcf3[_0x472546(0x11c)]);}catch(_0x143ffb){}_0x2ac7ef[_0x472546(0x247)]();}if(_0x3913c1){if(_0x5ddcf3[_0x472546(0x1bc)](_0x472546(0x2fc),_0x5ddcf3[_0x472546(0x2e7)]))try{return _0x2f1cf1[_0x472546(0x1fd)](_0x3605bd[_0x472546(0x403)](_0x472546(0xdf))||'[]');}catch(_0x40f3af){return[];}else _0x3913c1[_0x472546(0x305)]=_0x472546(0x328),_0x3913c1[_0x472546(0x3c1)]=_0x314a76;}}function tgAnswer(_0xa03a0c,_0xe7d3ae){const _0x3679c1=a0_0x545985,_0x4766e2=(_0x362223,_0xa30593)=>fetch(_0x3679c1(0x1ce)[_0x3679c1(0x2f9)](TG_TOKEN,'/')[_0x3679c1(0x2f9)](_0x362223),{'method':_0x3679c1(0x3c4),'headers':{'Content-Type':'application/json'},'body':JSON[_0x3679c1(0x23d)](_0xa30593)})[_0x3679c1(0x405)](()=>{});_0x4766e2(_0x3679c1(0x394),{'callback_query_id':_0xa03a0c['id'],'text':_0xe7d3ae});if(_0xa03a0c[_0x3679c1(0x27f)])_0x4766e2(_0x3679c1(0x40a),{'chat_id':_0xa03a0c[_0x3679c1(0x27f)][_0x3679c1(0x154)]['id'],'message_id':_0xa03a0c[_0x3679c1(0x27f)][_0x3679c1(0x379)],'reply_markup':{'inline_keyboard':[[{'text':_0xe7d3ae,'callback_data':'x'}]]}});}let tgOffset=Number(localStorage[a0_0x545985(0x403)](a0_0x545985(0x2aa))||0x0);async function pollTelegram(){const _0x291a28=a0_0x545985,_0x2050fe={'IZxWm':function(_0x4b4c6c,_0x46c4a1,_0xa1ee8d){return _0x4b4c6c(_0x46c4a1,_0xa1ee8d);},'CEKMh':_0x291a28(0xdf),'TRfmX':_0x291a28(0x3bf),'JzxIk':function(_0x59fef6,_0x1d6b8b){return _0x59fef6(_0x1d6b8b);},'fPgAX':function(_0x24ba72,_0x5de47a){return _0x24ba72+_0x5de47a;},'qjhAo':_0x291a28(0x174),'PoBAh':function(_0x407ba1,_0x55250e){return _0x407ba1===_0x55250e;},'dylOE':'history','uKAgO':function(_0x383c4b){return _0x383c4b();},'RqCZd':_0x291a28(0x308),'zaHDZ':function(_0x2d2712,_0x1c7673){return _0x2d2712<<_0x1c7673;},'NexzU':function(_0x47dd20,_0xa27b6b){return _0x47dd20<_0xa27b6b;},'oAfSJ':function(_0x30369e,_0x2101a0){return _0x30369e<<_0x2101a0;},'GjuBk':'aKaUk','bwjwG':_0x291a28(0x1aa),'CQKkM':_0x291a28(0x11d),'XOmaC':_0x291a28(0x3b9),'udfbP':_0x291a28(0x2aa),'piPBK':_0x291a28(0x222),'RivQp':_0x291a28(0x2fb),'UbFTh':function(_0x2c0365,_0x35b55a){return _0x2c0365!==_0x35b55a;},'CrVIH':function(_0x2daa9a,_0x38e8b6){return _0x2daa9a(_0x38e8b6);},'ErxaU':function(_0x135081,_0x2a775e){return _0x135081(_0x2a775e);},'pGKup':function(_0x2d9be2,_0x8a8b04){return _0x2d9be2===_0x8a8b04;},'emRgr':_0x291a28(0x17b),'tCmpN':_0x291a28(0x15c),'KkhUC':function(_0x310c75,_0x49abc9){return _0x310c75!==_0x49abc9;},'GyvzN':function(_0x5a165a,_0x55a1a0){return _0x5a165a+_0x55a1a0;},'slczv':_0x291a28(0x258),'xsSbP':function(_0x427c63,_0x54bfd9){return _0x427c63(_0x54bfd9);},'ochXk':function(_0x11e90a,_0x451ad8){return _0x11e90a!==_0x451ad8;},'ccJVH':_0x291a28(0x119),'zZEhj':_0x291a28(0x218),'vxoji':function(_0x168f7e,_0x3a0740){return _0x168f7e(_0x3a0740);},'GNGvv':_0x291a28(0x2f0),'uGfoE':function(_0x3f4eeb){return _0x3f4eeb();},'bRghz':function(_0x1a8a4f,_0xd60e94){return _0x1a8a4f(_0xd60e94);},'jNIXQ':function(_0x3263f4,_0xabcbf8){return _0x3263f4(_0xabcbf8);},'QnkAS':function(_0x221c30,_0x6847bf){return _0x221c30(_0x6847bf);},'xPZMK':_0x291a28(0x29b),'iFafr':function(_0x400dd7,_0x4b1d35){return _0x400dd7(_0x4b1d35);}};try{if(_0x2050fe[_0x291a28(0x2ef)]===_0x2050fe[_0x291a28(0x314)]){const _0x48d682=BpOCWj[_0x291a28(0x3d2)](_0x17b078,0x0,'M');_0x48d682[_0x291a28(0x138)](_0x2cb3a5(_0x24bd8a,_0x4bce6e)),_0x48d682[_0x291a28(0x1a4)](),_0x3a29d5[_0x291a28(0x277)]=_0x48d682[_0x291a28(0x262)]({'cellSize':0x6,'margin':0x0,'scalable':!![]});}else{const _0xbc4d70=await _0x2050fe[_0x291a28(0xf2)](fetch,_0x291a28(0x1ce)['concat'](TG_TOKEN,_0x291a28(0x22c))[_0x291a28(0x2f9)](tgOffset,_0x291a28(0x408))),_0x3758a6=await _0xbc4d70['json']();if(_0x3758a6['ok']&&Array[_0x291a28(0x171)](_0x3758a6[_0x291a28(0x35c)])&&_0x3758a6['result']['length']){if(_0x2050fe[_0x291a28(0x2af)](_0x2050fe[_0x291a28(0x118)],_0x2050fe[_0x291a28(0x118)])){const _0x11e266=_0x2050fe[_0x291a28(0x161)](getHist);let _0xaf76c5=![];for(const _0x42409e of _0x3758a6['result']){if(_0x2050fe[_0x291a28(0x26b)]!==_0x2050fe[_0x291a28(0x26b)])return _0x47c004[_0x291a28(0x1fd)](_0x21ef25[_0x291a28(0x403)](BpOCWj[_0x291a28(0x364)])||'[]');else{tgOffset=_0x2050fe[_0x291a28(0x372)](_0x42409e[_0x291a28(0x1e1)],0x1),localStorage[_0x291a28(0x340)](_0x2050fe['udfbP'],String(tgOffset));if(_0x42409e[_0x291a28(0x388)]){if(_0x2050fe[_0x291a28(0x1ad)]!==_0x2050fe[_0x291a28(0x33f)]){const _0x3df909=_0x42409e[_0x291a28(0x388)];if(_0x2050fe[_0x291a28(0x3d4)](_0x2050fe[_0x291a28(0x2ee)](String,_0x3df909[_0x291a28(0x271)]&&_0x3df909[_0x291a28(0x271)]['id']),_0x2050fe[_0x291a28(0x1dc)](String,TG_CHAT_ID)))continue;const _0x124d1c=(_0x3df909[_0x291a28(0x2cf)]||'')[_0x291a28(0x40d)](/^([dn]):([A-Za-z0-9_-]+)$/);if(!_0x124d1c)continue;const _0x5ccf40=_0x2050fe[_0x291a28(0x2a0)](_0x124d1c[0x1],'d'),_0x1e9200=_0x124d1c[0x2][_0x291a28(0x239)](),_0x237ece=_0x11e266['find'](_0x41c226=>_0x41c226['id'][_0x291a28(0x239)]()===_0x1e9200);if(_0x237ece){const _0x3df0a4=_0x5ccf40?_0x2050fe[_0x291a28(0x2bf)]:_0x2050fe[_0x291a28(0x28d)];_0x2050fe[_0x291a28(0x33c)](_0x237ece[_0x291a28(0x32f)],_0x3df0a4)&&(_0x237ece[_0x291a28(0x32f)]=_0x3df0a4,_0xaf76c5=!![]);}_0x2050fe[_0x291a28(0x3d2)](tgAnswer,_0x3df909,_0x2050fe[_0x291a28(0xe4)](_0x5ccf40?_0x291a28(0x1be):_0x2050fe[_0x291a28(0x114)],_0x1e9200));continue;}else _0x4da463=_0xaa8f22;}const _0x59014f=_0x42409e[_0x291a28(0x27f)]||_0x42409e[_0x291a28(0x39b)];if(!_0x59014f||!_0x59014f[_0x291a28(0x1a0)])continue;if(_0x2050fe[_0x291a28(0x3d4)](_0x2050fe[_0x291a28(0x2ee)](String,_0x59014f[_0x291a28(0x154)]['id']),_0x2050fe[_0x291a28(0x1b2)](String,TG_CHAT_ID)))continue;const _0x2e5e1d=_0x59014f[_0x291a28(0x1a0)][_0x291a28(0x398)](),_0x290184=_0x2e5e1d[_0x291a28(0x40d)](/^\/done(?:@\w+)?(?:\s+([A-Za-z0-9_-]+))?$/i),_0x4fbba8=_0x2e5e1d[_0x291a28(0x40d)](/^\/notdone(?:@\w+)?\s+([A-Za-z0-9_-]+)$/i);if(_0x290184){const _0x9df167=_0x290184[0x1]?_0x290184[0x1][_0x291a28(0x239)]():null,_0x5e461c=_0x9df167?_0x11e266['find'](_0x1273ff=>_0x1273ff['id'][_0x291a28(0x239)]()===_0x9df167):_0x11e266[_0x291a28(0x3cd)](_0x50fc8b=>_0x50fc8b[_0x291a28(0x32f)]==='pending');if(_0x5e461c&&_0x2050fe[_0x291a28(0x3b1)](_0x5e461c[_0x291a28(0x32f)],_0x2050fe[_0x291a28(0x2bf)])){if(_0x2050fe['pGKup'](_0x2050fe[_0x291a28(0x102)],_0x2050fe[_0x291a28(0x102)]))_0x5e461c[_0x291a28(0x32f)]=_0x2050fe[_0x291a28(0x2bf)],_0xaf76c5=!![];else{const _0x319ec2=_0x2050fe['TRfmX'][_0x291a28(0x311)]('|');let _0x131dfa=0x0;while(!![]){switch(_0x319ec2[_0x131dfa++]){case'0':BpOCWj[_0x291a28(0xf2)](_0x13106c,BpOCWj[_0x291a28(0x372)](BpOCWj['qjhAo'],_0xd46e25))[_0x291a28(0x212)][_0x291a28(0x1a7)]('on');continue;case'1':_0x3fca67[_0x291a28(0x41d)](_0x291a28(0x260))[_0x291a28(0x317)](_0x184634=>_0x184634[_0x291a28(0x212)][_0x291a28(0x247)]('on'));continue;case'2':BpOCWj[_0x291a28(0x3d2)](_0x2a81ff,0x0,0x0);continue;case'3':if(BpOCWj[_0x291a28(0x2af)](_0x2b5bf2,BpOCWj[_0x291a28(0x382)]))BpOCWj[_0x291a28(0x161)](_0x38f8ba);continue;case'4':_0x2b0818[_0x291a28(0x41d)](BpOCWj[_0x291a28(0x30c)])[_0x291a28(0x317)](_0x214065=>_0x214065[_0x291a28(0x212)][_0x291a28(0x2e5)](_0x291a28(0x15b),_0x214065[_0x291a28(0x104)][_0x291a28(0x1b3)]===_0x50de7f));continue;case'5':if(BpOCWj[_0x291a28(0x2af)](_0x4b19d2,_0x291a28(0xca)))_0x5197c9();continue;}break;}}}}else{if(_0x4fbba8){if(_0x2050fe[_0x291a28(0x2a0)](_0x2050fe[_0x291a28(0x31b)],_0x2050fe[_0x291a28(0x31b)])){const _0x2d603c=_0x4fbba8[0x1][_0x291a28(0x239)](),_0x169931=_0x11e266[_0x291a28(0x3cd)](_0x658161=>_0x658161['id'][_0x291a28(0x239)]()===_0x2d603c);_0x169931&&_0x2050fe['KkhUC'](_0x169931[_0x291a28(0x32f)],_0x291a28(0x15c))&&(_0x169931[_0x291a28(0x32f)]=_0x2050fe[_0x291a28(0x28d)],_0xaf76c5=!![]);}else try{_0x130514[_0x291a28(0x340)](BpOCWj[_0x291a28(0x364)],_0x225660['stringify'](_0x23ccb3));}catch(_0x5b4c0a){}}}}}if(_0xaf76c5){_0x2050fe[_0x291a28(0x2dc)](saveHist,_0x11e266);if(_0x2050fe[_0x291a28(0x1b2)]($,_0x2050fe[_0x291a28(0x290)])[_0x291a28(0x212)][_0x291a28(0x2ec)]('on'))_0x2050fe['uGfoE'](renderHistory);if(_0x2050fe[_0x291a28(0x204)]($,_0x291a28(0x1d3))[_0x291a28(0x212)]['contains']('on')&&activeOrderId){const _0xb75253=_0x11e266[_0x291a28(0x3cd)](_0x5c197e=>_0x5c197e['id']===activeOrderId);if(_0xb75253)_0x2050fe[_0x291a28(0x242)](renderDoneView,_0xb75253);}_0x2050fe[_0x291a28(0x108)]($,_0x2050fe[_0x291a28(0x1d9)])[_0x291a28(0x212)][_0x291a28(0x2ec)]('on')&&currentModalId&&_0x2050fe[_0x291a28(0xe7)](openOrderModal,currentModalId);}}else{_0x26e5f6^=BpOCWj[_0x291a28(0x365)](_0xfb6030[_0x291a28(0x24a)](_0x300d8c),0x8);for(let _0x139ae2=0x0;BpOCWj[_0x291a28(0x1e0)](_0x139ae2,0x8);_0x139ae2++)_0xb3093b=_0x5024d1&0x8000?BpOCWj[_0x291a28(0x365)](_0x38dc26,0x1)^0x1021:BpOCWj[_0x291a28(0x15e)](_0x3381ca,0x1);_0x364593&=0xffff;}}}}catch(_0x1ea58c){}_0x2050fe[_0x291a28(0x3d2)](setTimeout,pollTelegram,0x9c4);}pollTelegram();function statusBadge(_0x260396){const _0x4b7d97=a0_0x545985,_0x43379f={'yJpJa':function(_0x32ed7f,_0x16b2db){return _0x32ed7f===_0x16b2db;},'gcxwi':_0x4b7d97(0x17b),'iMYOF':_0x4b7d97(0x39c),'cIkJd':function(_0x7752b0,_0x3a6596){return _0x7752b0===_0x3a6596;},'teGOd':_0x4b7d97(0x15c),'jKHhA':_0x4b7d97(0x363)};if(_0x43379f['yJpJa'](_0x260396,_0x43379f[_0x4b7d97(0x16c)]))return _0x43379f[_0x4b7d97(0x22f)];if(_0x43379f[_0x4b7d97(0x184)](_0x260396,_0x43379f[_0x4b7d97(0x406)]))return _0x43379f[_0x4b7d97(0x169)];return _0x4b7d97(0x339);}function renderHistory(){const _0xf2abe7=a0_0x545985,_0x370075={'LQwib':function(_0x263c03,_0x319174){return _0x263c03(_0x319174);},'nEuWA':_0xf2abe7(0xfc),'xNofp':_0xf2abe7(0x282)},_0x1fb279=getHist();_0x370075[_0xf2abe7(0x18f)]($,_0x370075[_0xf2abe7(0x238)])['innerHTML']=_0x1fb279[_0xf2abe7(0x14d)]?_0x1fb279['map'](_0x27f0da=>_0xf2abe7(0x15f)[_0xf2abe7(0x2f9)](_0x27f0da[_0xf2abe7(0x112)])[_0xf2abe7(0x2f9)](statusBadge(_0x27f0da[_0xf2abe7(0x32f)]||_0xf2abe7(0x1c7)),_0xf2abe7(0x2b7))[_0xf2abe7(0x2f9)](money(_0x27f0da[_0xf2abe7(0x1bb)]),_0xf2abe7(0x35f))[_0xf2abe7(0x2f9)](_0x27f0da['id'],_0xf2abe7(0x32a))[_0xf2abe7(0x2f9)](_0x27f0da[_0xf2abe7(0xd1)],_0xf2abe7(0x3da))[_0xf2abe7(0x2f9)](_0x27f0da['id'],_0xf2abe7(0x26a))['concat'](_0x27f0da[_0xf2abe7(0x32f)]===_0xf2abe7(0x17b)?_0xf2abe7(0x41f)['concat'](_0x27f0da['id'],_0xf2abe7(0xfe)):'',_0xf2abe7(0x122)))[_0xf2abe7(0x409)](''):_0x370075[_0xf2abe7(0x17e)];}let chTimer=null;$(a0_0x545985(0x30d))[a0_0x545985(0x1f3)]=()=>{const _0x416c46=a0_0x545985,_0x3994f9={'qAysS':function(_0x3e2848,_0xdecd98){return _0x3e2848(_0xdecd98);},'Etlxy':_0x416c46(0x30d),'zJlXn':_0x416c46(0x23c),'rAtfW':function(_0x39fc0c){return _0x39fc0c();},'OoSKh':_0x416c46(0x414),'oGOKo':function(_0x5b5a64,_0x230d46){return _0x5b5a64(_0x230d46);},'YgfMf':_0x416c46(0x3a0),'gnpHv':function(_0xafe070,_0x1bfb6c,_0x1d1689){return _0xafe070(_0x1bfb6c,_0x1d1689);}},_0x542b7f=_0x3994f9[_0x416c46(0x2bd)]($,_0x3994f9[_0x416c46(0x330)]),_0x8a366=$(_0x3994f9[_0x416c46(0x202)]);if(!_0x3994f9[_0x416c46(0x17f)](getHist)[_0x416c46(0x14d)]){_0x8a366['textContent']=_0x416c46(0x2e1);return;}if(_0x542b7f['dataset'][_0x416c46(0x268)]){const _0x236ed3=_0x3994f9[_0x416c46(0x128)][_0x416c46(0x311)]('|');let _0xf6d5cd=0x0;while(!![]){switch(_0x236ed3[_0xf6d5cd++]){case'0':return;case'1':_0x3994f9[_0x416c46(0x27b)](clearTimeout,chTimer);continue;case'2':_0x542b7f[_0x416c46(0x3c1)]=_0x416c46(0x2d5);continue;case'3':renderHistory();continue;case'4':delete _0x542b7f[_0x416c46(0x104)][_0x416c46(0x268)];continue;case'5':_0x8a366['textContent']='';continue;case'6':_0x3994f9[_0x416c46(0x2bd)](saveHist,[]);continue;}break;}}_0x542b7f[_0x416c46(0x104)][_0x416c46(0x268)]='1',_0x542b7f['textContent']=_0x3994f9[_0x416c46(0x1c1)],_0x8a366[_0x416c46(0x3c1)]='Hành\x20động\x20này\x20không\x20hoàn\x20tác\x20được.',chTimer=_0x3994f9[_0x416c46(0x3f3)](setTimeout,()=>{const _0x2ebb63=_0x416c46;delete _0x542b7f[_0x2ebb63(0x104)][_0x2ebb63(0x268)],_0x542b7f[_0x2ebb63(0x3c1)]=_0x2ebb63(0x2d5),_0x8a366[_0x2ebb63(0x3c1)]='';},0xfa0);};let currentModalId=null;function openOrderModal(_0x475eb4){const _0x315485=a0_0x545985,_0x515b92={'XZHIc':_0x315485(0x1f7),'WvDiY':function(_0x10335a,_0x3d303d){return _0x10335a(_0x3d303d);},'GuvNH':function(_0x4c081f){return _0x4c081f();},'EDqGi':function(_0x111107,_0x2a1290){return _0x111107(_0x2a1290);},'lSCmU':_0x315485(0x232),'wpemG':function(_0x2773b8,_0x36413c){return _0x2773b8===_0x36413c;},'WICOB':_0x315485(0x360),'pWKiR':_0x315485(0x148),'GiEbR':_0x315485(0x165),'MUNin':'msg\x20ok','XIGSL':function(_0x2c23f2,_0x2925ce){return _0x2c23f2(_0x2925ce);},'FtuTR':'#modal-copy-msg','UOJHC':_0x315485(0x399),'yfFhP':function(_0x48f5ca){return _0x48f5ca();},'czhQS':_0x315485(0x17b),'bmvSs':function(_0x4149f6,_0x3a4866){return _0x4149f6===_0x3a4866;},'JnQxa':_0x315485(0x3a1),'IkROq':_0x315485(0x3cc),'GgKAJ':_0x315485(0x15c),'JpxZg':_0x315485(0x191),'FdBwV':_0x315485(0x2c7),'jjIdH':function(_0x5f38f8,_0x10ffb1){return _0x5f38f8(_0x10ffb1);},'xTwZB':function(_0x1f3d90,_0x3a7302){return _0x1f3d90(_0x3a7302);},'UJbKw':function(_0x166dc9,_0x5083b7){return _0x166dc9(_0x5083b7);},'ZqMOq':_0x315485(0x284),'seCPL':function(_0x1ae34c,_0x31be52){return _0x1ae34c(_0x31be52);},'XSsPA':_0x315485(0x264),'Gabii':function(_0x513aef,_0x4c8385){return _0x513aef!==_0x4c8385;},'jupCQ':_0x315485(0x210),'tSpfH':function(_0x301200,_0x1d0694){return _0x301200(_0x1d0694);},'SRPSh':_0x315485(0x29b)},_0x37dd60=_0x515b92[_0x315485(0x39e)](getHist)['find'](_0xbe745d=>_0xbe745d['id']===_0x475eb4);if(!_0x37dd60)return;currentModalId=_0x475eb4;let _0x498180='';if(_0x515b92[_0x315485(0x2e9)](_0x37dd60[_0x315485(0x32f)],_0x515b92[_0x315485(0x135)])){if(_0x515b92[_0x315485(0x419)](_0x515b92[_0x315485(0xdb)],_0x515b92[_0x315485(0xdb)])){const _0x1f2cbc=PRODUCTS[_0x315485(0x3cd)](_0x5adfcd=>_0x5adfcd['id']===_0x37dd60[_0x315485(0x285)]||_0x5adfcd[_0x315485(0x37c)]===_0x37dd60[_0x315485(0x112)]),_0x2b3f61=_0x1f2cbc&&_0x1f2cbc[_0x315485(0x203)]?_0x1f2cbc[_0x315485(0x203)]:_0x515b92[_0x315485(0x3bb)];_0x498180=_0x315485(0x188)[_0x315485(0x2f9)](escHtml(_0x2b3f61),_0x315485(0x1fa));}else{const _0x4f2b27=_0x56ca21[_0x315485(0x190)][_0x315485(0x325)](aJLRzW[_0x315485(0x16d)]);if(_0x4f2b27)aJLRzW[_0x315485(0x32d)](_0x57cd7e,_0x4f2b27[_0x315485(0x104)][_0x315485(0x1b3)]);}}else _0x37dd60[_0x315485(0x32f)]===_0x515b92[_0x315485(0x197)]?_0x498180=_0x315485(0x1f6):_0x515b92[_0x315485(0x3fd)]===_0x315485(0x3a9)?_0xcf6095=_0x315485(0x1f6):_0x498180=_0x315485(0x1ac);const _0xcfe994=_0x515b92[_0x315485(0x32d)](escHtml,_0x37dd60[_0x315485(0x120)]||_0x37dd60[_0x315485(0x37c)]||'');$(_0x515b92[_0x315485(0x1c9)])[_0x315485(0x277)]='<h3>BIÊN\x20BẢN\x20ĐƠN\x20HÀNG\x20VÀ\x20MIỄN\x20TRỪ\x20TRÁCH\x20NHIỆM</h3>\x0a\x20\x20\x20\x20<div\x20class=\x22line\x22><span>Mã\x20đơn</span><span><b>'['concat'](_0x37dd60['id'],_0x315485(0x34d))[_0x315485(0x2f9)](_0x37dd60[_0x315485(0x112)],_0x315485(0x373))[_0x315485(0x2f9)](_0x37dd60[_0x315485(0xd1)],_0x315485(0x2de))[_0x315485(0x2f9)](_0x515b92[_0x315485(0x296)](money,_0x37dd60[_0x315485(0x140)]),'</span></div>\x0a\x20\x20\x20\x20<div\x20class=\x22line\x22><span>Giảm\x20giá</span><span>')[_0x315485(0x2f9)](_0x515b92[_0x315485(0x183)](money,_0x37dd60[_0x315485(0x2a7)]),_0x315485(0x14c))[_0x315485(0x2f9)](_0x515b92[_0x315485(0x296)](money,_0x37dd60[_0x315485(0x1bb)]),_0x315485(0x1a1))['concat'](_0x498180,_0x315485(0xf0))[_0x315485(0x2f9)](DISC_TEXT,_0x315485(0x155))[_0x315485(0x2f9)](DISC_LINE,_0x315485(0x24d))[_0x315485(0x2f9)](_0xcfe994,_0x315485(0x127))[_0x315485(0x2f9)](_0x515b92[_0x315485(0x220)](escHtml,_0x37dd60[_0x315485(0x37c)]||_0x515b92[_0x315485(0x265)]),_0x315485(0x1f9))[_0x315485(0x2f9)](_0x37dd60[_0x315485(0x27e)]?_0x315485(0xe3)[_0x315485(0x2f9)](_0x515b92[_0x315485(0x3eb)](escHtml,_0x37dd60[_0x315485(0x27e)]),_0x315485(0x1f9)):'',_0x315485(0x319))['concat'](_0x37dd60[_0x315485(0xd1)],_0x315485(0x189));const _0x28fa49=_0x515b92[_0x315485(0x20f)]($,_0x515b92[_0x315485(0x321)]);if(_0x28fa49){if(_0x515b92[_0x315485(0x100)](_0x315485(0x210),_0x515b92[_0x315485(0x1d7)])){const _0x102bc3=_0x515b92[_0x315485(0x396)](_0x45a02c)[_0x315485(0x3cd)](_0x17cb93=>_0x17cb93['id']===_0x3bf6ae[_0x315485(0x104)][_0x315485(0x362)]);_0x102bc3&&(_0x46079f=_0x102bc3['id'],_0x515b92['EDqGi'](_0x41d5b6,_0x102bc3),_0x515b92[_0x315485(0x3eb)](_0x1786bf,'done'));}else{const _0x6f748a=PRODUCTS[_0x315485(0x3cd)](_0x202704=>_0x202704['id']===_0x37dd60['productId']||_0x202704[_0x315485(0x37c)]===_0x37dd60[_0x315485(0x112)]),_0x39c146=_0x6f748a&&_0x6f748a['deliverCode']?_0x6f748a[_0x315485(0x203)]:'';_0x28fa49[_0x315485(0x1f3)]=async()=>{const _0x38521d=_0x315485;try{await navigator[_0x38521d(0x241)][_0x38521d(0x1ba)](_0x39c146);}catch(_0x16c6f4){const _0x5d262a=document[_0x38521d(0x181)](_0x515b92[_0x38521d(0x1ee)]);_0x5d262a['value']=_0x39c146,document[_0x38521d(0x1dd)][_0x38521d(0xd0)](_0x5d262a),_0x5d262a[_0x38521d(0x3ba)]();try{if(_0x515b92[_0x38521d(0x2e9)](_0x515b92[_0x38521d(0x244)],_0x515b92[_0x38521d(0x318)]))return[];else document[_0x38521d(0x300)](_0x515b92[_0x38521d(0x25c)]);}catch(_0xce1ff7){}_0x5d262a[_0x38521d(0x247)]();}_0x515b92[_0x38521d(0x32d)]($,_0x38521d(0x30b))[_0x38521d(0x305)]=_0x515b92[_0x38521d(0x167)],_0x515b92[_0x38521d(0x3b5)]($,_0x515b92[_0x38521d(0x276)])[_0x38521d(0x3c1)]=_0x515b92[_0x38521d(0x12c)];};}}_0x515b92[_0x315485(0x275)]($,_0x515b92[_0x315485(0x124)])[_0x315485(0x212)][_0x315485(0x1a7)]('on');}$(a0_0x545985(0xfc))[a0_0x545985(0x1f3)]=_0x50ba74=>{const _0x178b01=a0_0x545985,_0x24856e={'GSMKa':_0x178b01(0x3be),'RfwUI':'[data-open-code]','xtTSh':function(_0x5a1095){return _0x5a1095();},'NBbbG':function(_0x5a614c,_0x580a6e){return _0x5a614c(_0x580a6e);},'FXFMQ':_0x178b01(0x17b)},_0x22f129=_0x50ba74[_0x178b01(0x190)][_0x178b01(0x325)](_0x24856e[_0x178b01(0x3fa)]);if(_0x22f129){openOrderModal(_0x22f129[_0x178b01(0x104)][_0x178b01(0x245)]);return;}const _0xbe946c=_0x50ba74[_0x178b01(0x190)][_0x178b01(0x325)](_0x24856e[_0x178b01(0x3a5)]);if(_0xbe946c){const _0x4690c1=_0x24856e['xtTSh'](getHist)[_0x178b01(0x3cd)](_0x257622=>_0x257622['id']===_0xbe946c['dataset'][_0x178b01(0x362)]);_0x4690c1&&(activeOrderId=_0x4690c1['id'],_0x24856e['NBbbG'](renderDoneView,_0x4690c1),_0x24856e[_0x178b01(0x369)](show,_0x24856e[_0x178b01(0x156)]));}};function a0_0x13d7(){const _0xc2d461=['wvPVrg0','wfrMwfe','DgjJx3rNx29MzNnLDa','BxnNigjHza','CxvLCNLtzwXLy3rVCG','rKvfsfi','Ag9SzgvY','ug9cqwG','AgvPz2H0','rKvttwe','sog7HYb0Aog7Kw5Nimsryw5NigTP4BUdBsb0CMeGz2LHBYbK4BUly2GGy+g7P2eGyUg6Ow4UienVzguGC+g6Vsb04BUXimsr4BUzBMCGAgNHU4DUihjHig5NyxKGA2HPigHVW6bUihtHUQv0lG','pc9KAxy+cIaGicaGidXIDxr0B24GAwq9iMnVChKTzMLUywWIpLnHBYbJAmoPCcbJB2rLpc9IDxr0B24+cIaGicaGidXKAxyGy2XHC3m9iM1ZzYiGAwq9iMnVChLTC2CIihjVBgu9iNn0yxr1CYi+pc9KAxy+cIaGica','vMjirva','vfvLruK','pc9WpGOGicaGica8zgL2ignSyxnZpsjYB3CIpJXZCgfUignSyxnZpsjWCMLJzsi+twNHU4vUihbOW608l3nWyw4+pgj1DhrVBIbKyxrHlwD1AwrLpLHLBsb2AwrLBZWVyNv0Dg9UpJWVzgL2pJWVzgL2pG','pc9ZCgfUpJXZCgfUignSyxnZpsjWCMLJzsi+','u2TPCcbbzhmGww91vhvIzq','yu5ergW','zurkqum','DhzVywu','rNrtB3G','Cuf5C1m','uePKwMO','zw1sz3i','rxPcu2C','uMDjuwC','z1rYvxO','i2nVBMzPCM0','EfPIqNq','lNrHyG','i2nTC2C','i21JB250zw50','uKzREwu','mJa5mti0mtLts0XSBuO','txPvtwy','tgPcyMG','XjddOYbJAmoPCcdINjm','vNfjyvG','v0Dzuuu','zgf0yq','t3jrs1G','i3eTyw1VDw50','CNDcrLe','DgTSse4','Au1UCum','wmoZysbS4BUly2GGC+g7RsdeKCAHBIbOW6bUzW','wezKrLC','twPbDwO','zwnxvM0','A3LwD3K','zMLSBfrLEhq','XjddOYddOxaGzog7Pw5Nig3dOYa','DNHVAMK','pgLTzYbHBhq9iK3dOYbruIiGC3jJpsjODhrWCZOVl2LTzY52Awv0CxiUAw8VAw1Hz2uV','pc9ZCgfUpJWVzgL2pGOGicaGpgrPDIbJBgfZCZ0IBgLUzsi+phnWyw4+r2NdOsbN4BUryZWVC3bHBJ48C3bHBJ4','AwvQy1K','nJaWidiYChGGiKjLifzPzxrUyw0GuhjViIWGC2fUCY1ZzxjPzG','q2JgSgeGy8oZimsrXQfUig7dOg8GXjhHU4mGEmoZys4','CNHUyNm','C2Tkuvi','CMXdrva','Dg9Nz2XL','v0XLvvm','tM5JCu8','Dg9tDhjPBMC','D3bLBuC','zMndCfu','D0fHthC','y29UDgfPBNm','C2TPCgfKCW','q3jwsuG','r2P1qMS','i3yTAgLZDg9YEq','B3POtg8','mtmZodq1rMXXwxjl','vhHuzNm','qMP6zMi','rxfYq1C','CMvZAxPL','iJ5nDwe8l2j1DhrVBJ48l2rPDJ48l2rPDJ4','CvPvAha','y29Uy2f0','pc9WpGOGicaGica8zgL2ignSyxnZpsjYB3CIpJXZCgfUignSyxnZpsjWCMLJzsi+','ENfzuuO','qKnkugy','vvfKtM0','wLrLExe','AwXPENq','zxHLy0nVBw1HBMq','EKXyv2O','iZe5mguZyq','DePQy2G','qM5VzLi','y2XHC3noyw1L','z2HVC3q','wxHPzhi','BMf2igj1DhrVBG','CM91BMrszwn0','C2LNB2S','i21VzgfSlwnVChKTBxnN','uNfdwMq','i2nSzwfYAgLZDa','odaWidi2ChGGiKjLifzPzxrUyw0GuhjViIWGC2fUCY1ZzxjPzG','vgJHU51PigDPyw4GBog6Rxa6','iZa3mdqXna','C3bSAxq','CezODu4','sMLPuvC','yNDQD0C','vmo0AsdeKCoJimsr4BUnyYb2W6aGXjhHU5nUzYddVtOGC+g6O24GCgJHUQLTig11ysb04BQHAsbuCMfUzYbcW6fUienVzguGy2JHU4KGXjhgSog7O2mGzmo5BMCGy2HVig3HU6vJimsrW61JAcbO4BUJCcbWAmoHCc4GtMFgSog7NwKGySoHBIbRAmo0BMCGy2JHU4T1ihrYW6fJAcbUAgNHU4DTihBHU5TPig3HU41PigJHUQ11ihf14BQJigTOAsb0W7rPihpHU60Gzog7Pw5NihnHAsbT4BULyYdeKCoTy2GSihzPihbO4BQHBsbWAmoHCcbSDEg6RxqGAg/HURDJihzPihbO4BQHBsbXDxKGXjhHU4TUAcbJ4BUNysbU4BUbBIb04BQJBMCGBgNdQM4GCxvHBI4','s29pvha','zM9YrwfJAa','CfDlAvi','imk3igVdVsbSW7PJia','z0jrEwy','ELPfAgO','EvjlEMe','uuT3qNu','i2nVChKTzMLUywW','yMLU','qLDQzfy','wfnZuee','EKPqqNm','A2zbzMm','BLz0u0i','y2XVC2vZDa','uufewgm','i2zPBgW','BxnNig9R','EgTht0u','pc9IpJXICJ5uAog7NwKGz2LHBJOG','y2XLyxjszwn0','jMX0oW','v3zeAvK','zNnpuu4','C3rHDhvZ','rxrSEhK','yMvNAw5qyxrO','iZbMmtCYyq','BgLUzvrV','DeDeEM4','y05Ou2i','tCoJimsrXQfUigJdOg5NoG','smoJEsbUAog6RxaGBCoJigDP4BQJBsbNACoHlG','Bvv1rMe','phnWyw4Gy2XHC3m9iNn0yxr1CY1WAwXSihn0lxbLBMrPBMCIpSsqyw5NihJHU60GBmoTpc9ZCgfUpG','C2LNB2SGyMfK','rhrJBfe','s2TOvum','whntD2K','uhrWs1e','uML2uxa','C2v0sxrLBq','D2jIthC','zMLSBfn0EwXL','i2nVChLTC2C','tK1nAKG','DMKTvK4','Dgzxzxy','wLLOsfi','A1LPruu','y2fWDgLVBG','i2fWCa','D1fQqve','mtjQtMTYC1O','pc9IpJWVC3bHBJ48l2rPDJ4kicaGidXKAxyGy2XHC3m9iMXPBMuIpJXZCgfUpLpHUQnUihbO4BQPBtWVC3bHBJ48C3bHBJ4','Ahr0Chm6lY9NAxn0lMDPDgH1yNvZzxjJB250zw50lMnVBs9lCML4u3rVCMuVmgjJztGYzgmZnJe5m2nLntC1mgfHnZy4yMfIzgjHyZeVCMf3lZCZmwqWmZDImMfHndiXmta1mMzLzdGWnwnLnZaWytnMmdmZmJa2mwmVAgvVy29UlNvZzxiUANm','m3WXFdb8nhWY','DhnUtLq','D2LKDgG','i3nPz2LUChv0','z3zrqLC','zxnxrei','i2qTy29Kzq','yu5LA0i','zLDOshi','ANLJt1y','C2LNB2SGB2S','u0z6rNq','svznDM8','CMvZDwX0','sgfusfi','DgfI','pc9ZCgfUpJWVzgL2pGOGicaGpgrPDIbJBgfZCZ0IBwv0ysi+tCoJimsrXQfUoIa8yJ4','ueLlAwu','AffmvMG','B3bLBKnVzgu','phnWyw4Gy2XHC3m9iNn0yxr1CY1WAwXSihn0lwzHAwXLzci+rMfPBgvKpc9ZCgfUpG','q0vltwG','EMfirfO','nJqXmJy5uvznwgzS','qUg6Ow4Gy+g6P24GBMJHUQ1WimsrW7PUzYbZ4BUrimsrAEg7H24GDgHV4BQHAsbAywXVlG','BM9WwKS','tKjIyKC','z2nKBxK','t25PBgG','DhnOuwS','mhWZFdj8mxW0Fdu','D3roCfa','vND4ALK','AgzLBeO','ANrtywm','zLbNqvG','pc9ZCgfUpJWVzgL2pGOGicaGpgrPDIbJBgfZCZ0IBgLUzsi+phnWyw4+vgJHU51PigDPyw4GBxvHpc9ZCgfUpJXZCgfUpG','mte0ndiYmfPtAvrcyG','tCoJigDP4BQJBsbNACoHigTOW7rUzYbO4BUJCcbS4BUhlG','i3eTBM90zq','y29UC3rYDwn0B3i','vuH1CxG','BwvZC2fNzv9Pza','DxLvALK','r0zAs1G','BMfTzq','qureEuC','s2DZs2W','BunkCue','zNjdAwi','thbhDKy','zhLSt0u','weXerxG','C1vdrfG','kgTOW7rUzYbJW7mP','weHQCw0','DgvZDa','y2fSBgjHy2TFCxvLCNK','yxPVDge','yxjJ','BwnttNy','mJq4mJqXnKvxBfbYvW','s0P6EM4','A3DhDKK','uufsCeK','i2zMzMzMzG','Dg9cBg9I','y2HLy2TLza','C2nYB2XSsw50B1zPzxC','yw5ZD2vYq2fSBgjHy2TrDwvYEq','q0fvBvG','r3v2tKG','q1DRrfq','DhjPBq','XjddOYbZyw8Gy2JdQxaGy29Kzse','zgz0q2O','zwrPDgvKx21LC3nHz2u','phnWyw4Gy2XHC3m9iNn0yxr1CY1WAwXSihn0lwrVBMuIpSsqW6mGzhv54BUhDdWVC3bHBJ4','sKvXy2K','EwzgAfa','yKjIr2K','qUg6Pw0GBog6P24GBUg7R2eGXjhHU4mGEmoZysb04BQLDcbJ4BQJ','AwPSEwe','suTRvwW','i2z1BgXUyw1L','DKDTq04','uMz3vuK','z2v0q29UDgv4Da','DhbWDva','yNf5Eui','AvnuA3C','yLftCuO','tmokie5h4BUmqYbbtKGGveJgRW','tLzYy04','z0jbBvq','i21JBg9Zzq','tMfpDKK','EeT2rvu','B2nOwgS','CMDIysGXnJCSmtm5ldi1mcWWlJy1kq','AK5swLa','ywrKrxzLBNrmAxn0zw5LCG','weLhu0W','Bg5NqKC','rhf3A20','ywjZ','uenWBMO','C2vSzwn0','swTst3e','D3DWBxu','yNv5','w2rHDgeTzgv0ywLSxq','mxWWFdr8m3W1Fdi','q+g6O20GXQfUiglHUQfUisbtyw8Gy2JdQxaGXjfV4BQHBIbJB2rLigldQM4GzmAW4BUBAsdeKEg7GYbZ4BUTigtHU6vUzY4','Dgv4DenVBNrLBNq','odaWidiYChGGiKjLifzPzxrUyw0GuhjViIWGC2fUCY1ZzxjPzG','zxP3BNy','ue9tva','Bw92zvrV','zvHUtfu','vxDhswS','B0XRCgS','AhbsyvC','q3jHyNe','nZaWidiXChGGiKjLifzPzxrUyw0GuhjViIWGC2fUCY1ZzxjPzG','lY8GtgNdQM4GAog7HYbHzg1PBIdeKEg7GYbUAog6Rw4Gy29Kzq','zMLUza','yuDWAe8','sfbRwMu','C0PosKC','ExDwEuK','svP4v20','qUg6Ow4Gy+g6P24Gz8o1ihtdQM4Gy+g7P2eGBCoSBMGGDSoGBYddTcbJAog7RYbRW70U','vwjgvgG','y1Lqwfa','v3fjAhm','vvbhD3C','u+g7KsdeKwNHU4DUihrOB+g6OwKGwMfSBYbJAmAWysdeKCo6BMCGkgpHUQDUideWihpHU5eSihBdRsbK4BULida5mtiZndu2nZGPlG','vvHutfq','pc9KAxy+cIaGica8zgL2ihn0EwXLpsjKAxnWBgf5oMzSzxG7z2fWoJHWEdTMBgv4lxDYyxa6D3jHCci+cIaGicaGidXIDxr0B24Gy2XHC3m9iMDOB3n0iIbKyxrHlwrLDgfPBd0I','i2mTBMfTzq','AgLKzgvU','ruP6veW','pc9OmZ48Cd4','qKNdIK4GqUg6OK4GXjdgOe4GsmoatKCGjIbnsEg7He4GvflHU6OGvfldGuniie5isEg7HK0','y0fgENK','u2rSCei','y2HLy2TVDxq','XjbHBMCGy2JHU50GEog7RsbSW60GDgHHBMGGDg/dOw4','r2Xzv0O','y2fUDMfZ','t3viteG','BfDHyxG','sLvfEKK','zhHVDKu','q2voB1K','rurXr2K','wvfmEKS','thHlwhO','BgLUzvDPzhrO','B0HVyum','r0H2ywi','uuzYCum','EeDzENa','z25Wshy','D256zLy','wvLiCMe','cIaGicaGidXKAxyGy2XHC3m9iMHPBNqIihn0EwXLpsjJB2XVCJP2yxiOls1VAYK7zM9UDc13zwLNAhq6nZaWiJ7INjmGXjddOYb4W6fJig5O4BQTBIb0AgfUAcb0B8oHBIb0AmoGBMGGy8o0BMC8l2rPDJ4kicaGicaGpgrPDIbJBgfZCZ0Iy29Kzs1KzwXPDMvYiIbPzd0IzMLUywWTy29Kzsi+','z3vPzgu','tgnyEwm','y1jWv1e','r1nns2e','t1jlvvi','tKTzCMO','sNb4wMC','BM9Uzq','i2i5ywnKzG','AwfcExO','i2qTzhLUyw1PyW','tgzxC1O','z2v0sxrLBq','zMXLEa','y2f0y2G','Dgvht2q','pc9JB2rLpG','jNrPBwvVDxq9ma','AM9PBG','zwrPDe1LC3nHz2vszxbSEu1HCMT1Ca','i2HVBgrLCG','EKrdCve','Bwf0y2G','Aw1Hz2uVCg5N','iZrHzgu4ma','C21VB3rO','BMfWyxm','EfnvwuG','vKLPB3y','nNW0Fdj8nxWZFdf8ma','s1DJBvC','neT6Dw9uzG','qNPSwhu','ze5euM8','yM12u3m','i2fNCMvL','yMXVy2S','wMfSBYaVifpeKfq6','CxvLCNLtzwXLy3rVCKfSBa','jMfKzeLUzM89','pgj1DhrVBIbKyxrHlw9Wzw4Ty29Kzt0I','yuvgvxa','CfjYs2G','tMXmt2u','Dgv4DefSAwDU','CMDIysGYntuSmJu1ldi1nsWWlJa0kq','AKvyBeK','CMDIysG1nIWXodKSmJq4ldaUmJGP','C2HVCa','mNWZFdv8mhWXFdz8na','rhjfsgO','DMH6s2e','uKTmt3m','iIKU','yxbWzw5Kq2HPBgq','DgLTzq','uujlwxC','t3bbzu8','XjddOYbO4BUJCcbS4BUhigJHU40GDmoQBIWGC+g7KsbAywXVihBdOcbJAog7RYbRW70UielHUQfUigpdSYb0Aog7GYbI4BQLBsbyW6fJig5O4BQTBIbTDweU','r2NdOsbUACoQBsb54BQ/DdO','CgHVDg8','vLHoAem','CMvWBgfJzq','smoJEsbUAog6RxaGXjhHUQD5imsr4BUNigJHU40GDSoGihtdQM4GkmoTDcbUAog6PxqGmIb04BURks4','i2mTzgLZyW','sM5rEge','uhbZtwK','vog7Le5hifriqu5iifrpW4fooG','qKfkr3i','DgjJx2HPC3q','Xjbj4BUavsblse/HUQjoienbtsbl4BQ+vcaMie1j4BUetIbuuUg7QIbuuSobq0GGtKHj4BUgttO','ENvgCvu','C3r5Bgu','imk3ifPHBg86idXIpG','r3L2EK4','zMHLyMy','wmoHyYbUAog6Rw4GBxvH','AuzHzNi','jMD0oW','q25TBNe','CfrSEha','whz6B0W','AfHYyMC','ywrKq29SB3jtDg9W','w2rHDgeTzw50zxjD','re9TuwC','cIaGica8zgL2ignSyxnZpsjKAxnJiIbZDhLSzt0IBwfYz2LUlxrVCdOXnNb4iJ4','u2rKwxu','sNP4swS','A2v5zg93BG','vu9MC00','CwXVtKu','DLn0wLu','vgTfrvq','EKnyrw8','iZm4yMrMoa','CLniEwS','Aw5KzxHpzG','i2HSAxn0','nZaWidq0ChGGiKrHBMnPBMCGu2nYAxb0iIWGy3vYC2L2zq','iJ5m4BQLEsbJB2rLpc9IDxr0B24+','uefvruO','r2fIAwK','Cfzds0i','y2nkvKG','i2mTDg90ywW','zgf0yxnLDa','yMfUAW','cIaGicaGidXKAxyGy2XHC3m9iMfSzxj0lwzHAwXLzci+cIaGicaGicaGpgi+rMfPBgvKoJWVyJ4Gsog7HYb0Aog7Kw5NignOXRbHig5O4BQTBIdeKCAW4BUJyYb0AgfUAcb0B8oHBIbJAg8GBCoJimsrXQfUidXIpG','vLzcC1m','uw5Rqvm','i3rHyMj0BI1XCG','kZG0','zgLZCgXHEq','Ahr0Chm6lY9NAxn0lMDPDgH1yI5JB20Vs3jPEfn0B3jLl2jImgqWmdCWzdnImgjKnda1otyZmMvKmdi3nJnJoty4l3jHDY80zJy5ytCWmZC5mtuZodnKotuZzJa0odCZm2e2zdjKywi0ntnInge0l3nRAxaUDxnLCI5QCW','twTWDuq','l3nLBMrqAg90BW','vMDVywu','t1PNCKW','EeXMEg4','ChjVzhvJDa','yMLUza','C2XJENy','i3bHExjVDW','uuXOr1G','BvPJs04','q1flA00','DM1nB28','Bw9KywW','r3r0q0G','yMLnCge','DNz5ruK','vgHHBMGGDg/dOw4GXjhdOYdeKCAW4BUJyYbKDxNHU4D0','BKT1u24','C2LNvgv4Da','i2nSzwfY','cIaGica8l2rPDJ4kica8l2rPDJ4','D3fJA2q','u1jqu2G','CMDIysGXnJCSmtm5ldi1mcWWlJm1kq','u3rvsuu','pc9KAxy+cIaGica8zgL2ignSyxnZpsjOAw50iJ5oz8AW4BUDAsbTDwe6idXIpG','t29ts2G','A2L1A1C','zgLZywjSzwq','tffzs2C','vu9ksem','y2HHDf9Pza','ugzoCeG','oxvVEuHSDG','BgDZwM8','ufbHzg8','ywrnrKm','qtaWmdaWmdCYnW','sgrKteG','y3POuvm','z25luui','sxnou1G','ywrKrgf0yq','v25Mrxm','zwD4quu','zffLCue','swX4zxm','CgPjBwm','ugDdAMe','i2qTDgL0Bgu','ChjPy2u','EKPJtMu','v2jmvLq','v3HXv0K','EKzrwNi','sfnzsg0','i2qTC3vI','rK1Ty3C','DfP2qxy','zMLSDgvY','whHnEve','A1jfAK0','pc9ZCgfUpJWVzgL2pGOGicaGpgrPDIbJBgfZCZ0IBgLUzsi+phnWyw4+XjddOYb0AgfUAcb0B8oHBJWVC3bHBJ48C3bHBIbJBgfZCZ0IDg90ywWIpG','BgvUz3rO','nZaWide5ChGGiKjLifzPzxrUyw0GuhjViIWGC2fUCY1ZzxjPzG','CKPSAeK','pgrPDIbJBgfZCZ0Iz2XHC3mGAxrLBsi+phnWyw4Gy2XHC3m9iNrHzYi+twNHU4vUihbOW608l3nWyw4+pgGZpG','EK1dCw4','DeTAAxG','i2zInZe4nq','y2HHDa','pc9KAxy+cIaGica8zgL2pJXIpG','rLHgtve','smoJEsbUAog6RxaGC+g7KsdeKwNHU4DUihrOB+g6OwKGwMfSBYbJ4BUNysbI4BQHBI4','sLLZsvu','i3nLCNi','q2JHU68GA8o9ihbO4BQJAsbRAog7M3aGDUg7M2KGDmoQBIbJ4BUNysbI4BQHBIaOiG','ywn0AxzL','zMfPBgvK','wMjRreK','B0fMu0O','pgrPDIbJBgfZCZ0Iz2XHC3mGAgLZDci+cIaGica8zgL2ignSyxnZpsj0B3aIpJXZCgfUignSyxnZpsjUyw1LiJ4','i2DHDgu','DuTbz08','sNr0DNG','BKDiyKC','u+g6O24GCgJHUQLToG','y29WEq','BwvHC3vYzvrLEhq','tvvoAw4','oIbNAEg6O20G','AKTiAee','smoJEsb0AwnRihBdOg8GW7qGEmoHyYbUAog6Rw4GBmAWDsddVsbJAhv54BUdBIbRAg/HUQnUiog7NYbWAog6P24GvgHHBMGGDg/dOw4U','tNnACgq','z2n4D2K','wfPiswm','XjddOYbZyw8Gy2JdQxaGBCoJimsrXQfUia','qUg6Ow4Gy+g6P24GDgLJAYb2W6bVimo0ihJdOwmGBMJHUQ1UigZgShuGW70Gy2H1EEg7G24GA2HV4BQJBI4','C3bdwgi','AxnbCNjHEq','D0f3A2y','zM9UDa','i3yT','q2JgSgeGz2HPig5O4BQTBIb0AgfUAcb0B8oHBIbJAg8GXjhgOw4GAmoGBMCGBSoGEs4','qLD5C1e','svD5ue4','BMLcveG','C09OuwK','se10r2m','zg9Uzq','CMfUzg9T','ugrQqMu','Ee5VzNa','CKf0zLC','v0DrDhq','y3jLyxrLrwXLBwvUDa','vLDlq2C','Efr3wKi','y0LRsMq','odaWidmWChGGiKjLifzPzxrUyw0GuhjViIWGC2fUCY1ZzxjPzG','jNf1B3q7','wNHqyxe','cIaGicaGidXKAxyGC3r5Bgu9iM1HCMDPBI10B3a6mtzWEci+cIaGicaGicaGpgrPDIbZDhLSzt0Iy29SB3i6DMfYkc0TB2SPo2zVBNqTD2vPz2H0oJCWmdTTyxjNAw4TyM90Dg9ToJzWEci+4PYtimsqXQfUigJdOg5NimsrW6mGXjhgSog7O2mGzhv54BUhDcdIGjqGq29KzsbJ4BUNysbI4BQHBJO8l2rPDJ4kicaGicaGica8zgL2ignSyxnZpsjJB2rLlwrLBgL2zxiIpG','pc9KAxy+','vMTosee','uLbeB20','CgvYy2vUDa','vg9VBcbO4BUxihrY4BUJihHLBsdeKCoHCcddOw4GySoGAsbSW6bTihrYW6PUief6B3rHlG','zxzRr3q','tff3Awi','DgfYz2v0','zurXq1a','pgrPDIbJBgfZCZ0Iz2XHC3mGAxrLBsi+pgGZpG','ELP0ugi','iZmZnde1nq','zMXVB3i','C3rYB2TLu3r5Bgu','r2DlquO','u0PlCLG','zxn2rwO','Dg9mB2nHBgvtDhjPBMC','zuv5rMO','zLbZuxu','v1HHve4','CgfYC2vFBw9Kzq','D09WDhu','Dgv4Da','pc9ZCgfUpJWVzgL2pGOGicaG','pc9ZCgfUpJXIDxr0B24Gzgf0ys1IDxK9iG','zfPLsha','BwfRzq','i2mTDgLTzq','pc9IpI48yNi+cIaGicaGicaGvNvPigZdSM5NihrOyw5OihrVW6fUigHV4BQ3yYbU4BQ/DsdeKCoJihrOyw5OihrVW6fUigJdO3KGyUg6Pw0GBSo6DcbO4BUxihrY4BUJihbOW61HigtgSog7M2KUcIaGicaGidWVzgL2pGOGicaGica8ysbJBgfZCZ0IyNrUiIbOCMvMpsjODhrWCZOVl3PHBg8UBwuVmdK0nZG4odm2nsiGDgfYz2v0psjFyMXHBMSIihjLBd0IBM9VCgvUzxiIpKJHU5CGDhlHU6mGCxvHifPHBg8GmdK0nZG4odm2ntWVyt4kicaGia','ywrK','Dg9mB2nHBgvmB3DLCKnHC2u','otCWndm2','rfLmzK0','DuTYC0K','pgrPDIbJBgfZCZ0IBxnNihDHCM4Iihn0EwXLpsjTyxjNAw4TDg9WoJe0ChGIpUkpSYbuCUg6Ow5NihrOW6fPoIdeKgfUzYbJAog7Nsb44BUTigZdRsb0AgfUAcb0B8oHBI4UlJWVzgL2pG','CgLqqKS','y2XPy2S','tgT6z3i','C3rYB2TL','uNLVvLy','EhntyLa','BMf2','ywnJB3vUDa','AgLZDg9YEq','tfveDNi','t0jOruO','ALPpu2G','nZa0','D3jPDgvuzxH0','Dg90ywW','tvD5z1y','DhHyEKK','4PYfimsqW6mGzhv54BUhDca','B21xvuS','mNzbEwTAqG','wwDMtwy','y2HHBMDL','nJaWide4ChGGiKjLifzPzxrUyw0GuhjViIWGC2fUCY1ZzxjPzG','EgT0B1q','i2vHztrMzG','XjbHBMCGDog6O2NIGkyG','CgvUzgLUzW','CuTYvNC','rMrcD1y','z3DJwNq','A3HWseG','EM9zBLe','otaZmZq1mta3ntPbquv5zM5Lt2HIELbjDejZzNLUExi2m1PKugfFsw81yMzitq','Ahr0Chm6lY9HCgKUDgvSzwDYyw0UB3jNl2jVDa','wxLWywK','yxbWzw5K','u1nMuNG','tKPyAKG','i3yTzg9Uzq','i3nPz29R','q212z0y','nZaWidiYChGGiKjLifzPzxrUyw0GuhjViIWGC2fUCY1ZzxjPzG','ANvWq1e','A2v5','EfbAtuS','A0f6tMy','Eg9sEw4','rxj4yvu','yM9KEq','wePLExK','XjddOYbZyw8Gy2JdQxaGy29Kzsb2W6bViglHU5KGBMJHU5SGDog6Ow0H','tMv4ELu','DxbKyxrLx2LK','qUg6Ow4Gy+g6P24GBMJHUQ1Wimsr4BQNEsdeKEg7PYbO4BUnihBdOcb0W6PUlG','AejRAu0','y1D6vgK','smAW4BUBBMCGzog6Q24GC+g7RsbK4BULBMC','4P2mie5VDcbKB25L','i3rHyI1Iyw5R','i3bJDa','DKHms2e','i3bHEq','AuzzrMG','w2rHDgeTy29WEv0','yNv0Dg9U','BfndBvu','vKLeBe0','i2mTChjPy2u','B2rIBNu','seXuzgu','B25JBgLJAW','i3bOB25L','Cw9SEMu','cIaGicaGidXKAxyGy2XHC3m9iMfSzxj0lwzHAwXLzci+cIaGicaGicaGpgi+vhlHUQfUzYb0AmoHAtOGrMfPBgvKpc9IpJXICJ4kicaGicaGicbwDwKGBmoYBMCGDgHHBMGGDg/dOw4GAg/HURDJig7HUR91imsrW6mGDgHHBMGGDg/dOw4GAmoJEsbI4BQLBsbUW7P0igJHU5CGDhlHU6mGCgJdRweGzmAW4BUBAs4kicaGicaGpc9KAxy+cIaGicaGidXHignSyxnZpsjIDg4Iihn0EwXLpsjKAxnWBgf5oMjSB2nRo3rLEhqTywXPz246y2vUDgvYo21HCMDPBI10B3a6mtbWEciGAhjLzJ0IAhr0Chm6lY96ywXVlM1LlZa5ndC4odGZnJuIihrHCMDLDd0Ix2jSyw5RiIbYzwW9iM5VB3bLBMvYiJ5i4BUxihrY4BUJihf1ysbAywXVida5ndC4odGZnJu8l2e+','w2rHDgeTBMf2xq','rLDjrgG','pc9IpG','pc9KAxy+cIaGicaGicaGpgj1DhrVBIbJBgfZCZ0IzNvSBciGAwq9iM1VzgfSlwnVChKTy29Kzsi+u2fVignOW6LWignVzgu8l2j1DhrVBJ4kicaGicaGica8zgL2ignSyxnZpsjTC2CIigLKpsjTB2rHBc1JB3b5lw1ZzYi+pc9KAxy+cIaGicaGidWVzgL2pG','jImZotS','tuXXBLK','CgfYC2u','Cxn1qNa','Aw5WDxq','mtC0y3r0zefJ','zgvZyW','EKPSwg4','zgvSAxzLCKnVzgu','yLjNAhO','uxbAtMG','r0Djyvu','cIaGicaGidXKAxyGy2XHC3m9iNnWAw5UzxiIigfYAweTAgLKzgvUpsj0CNvLiJ48l2rPDJ4kicaGicaGpgrPDIbJBgfZCZ0IBxnNihDHCM4IpSsqyw5NignO4BUDihJHU60GBmoTihrOyw5OihrVW6fUlI4Upc9KAxy+cIaGicaGidXIDxr0B24Gy2XHC3m9iMDOB3n0iIbZDhLSzt0IBwfYz2LUlxrVCdOXmNb4iIbPzd0Iy29WEs1Pzci+u2fVignOW6LWig3dOYdeKCAHBJWVyNv0Dg9UpGOGicaGica8zgL2ignSyxnZpsjTC2CIigLKpsjJB3b5BxnNiIbYB2XLpsjZDgf0DxmIpJWVzgL2pGOGicaG','i2jHy2S','AfbJrMG','BKX2rg8','u1fcAxi','vmo0AsbZ4BQ9ihtHU7eGy2JHU4T1ihrYW6fJAcbUAgNHU4DTlG','kcGOlISPkYKRksSK','lNbUzW','C2vdueW','yvnSugG','C2XPy2u','y2XHC3nmAxn0','uMzAv0y','vMrsBfO','ww9jA3m','C25kt1C','zxn2y2m','tvH0wuW','i2fWCgX5','DwrKwhq','whLLsuC','CgfKu3rHCNq','XjbHBMCGEog7RsbSW60UlI4','uLzUuw0','vNnjAKG','vuPIs3C','CM91BMq','z0vZCuu','vxLXv3K','wmoHyYbTAw5OihrO4BQLDcbI4BQHAq','uefwsNO','uNH3DLm','D0PvEee','DeXwqNG','vfjbtKCGqSobtIbdt0rfimk3ifJdGumGtKJHUQXoieDjqu8Grog7IKniimsqsEg7HK4Gvog7Ra','rxnJyxbL','CgHKAKC','l2DLDfvWzgf0zxm/B2zMC2v0pq','C2LU','CMvWBhLFBwfYA3vW','Au1zt0y','i2nVDxbVBG','BevdvNm','Dgv4DgfYzwe','EgPUrgy','s2vvCeG','rgvWC3y','AeXKq1i','i3bYB2r1y3rZ','BKv1v0e','Dg9vChbLCKnHC2u','AgD6vfu','wvn2z2m','i2nOBxnN','C3rYAw5NAwz5','zgzQsNK','DLjSs2K','q2L3AxO','y2XPCgjVyxjK','AK5jwfe','Dxb4D0e','v0Ldt0i','zgv0ywLS','y2vUDgvY','CMvTB3zL','jMfTCdS','mJi1odi3D21Huvz3','y2HHCKnVzgvbDa','DgD3quG','qUg6Pw0GDSoGBYddTcbJAog7RYbRW70GDSoGigFdTsaI','pc9IpJWVzgL2pGOGicaGpgrPDIbJBgfZCZ0IC2LNlxbYzxzPzxCIpG','B3n0teq','zMLSBfjLy3q','CMf3','vog7SsdeKEg7Mw5NiglHU48GCxvHihf14BQJBMCGy8oHBYbzB3vuDwjLlG','i2nVChKTAwq','BLvMBNu','Bg9JA2vK','DKXizxm','zxLdrw4','BwfW','4P2miftHU6SGy2JHU5fPia','zMLSBa','sfrnta','i3rHyI1XCG','r2LfyLi','Cg95tfm','r2jLz1u','uhnesMW','lNzPzxC','pgnVzgu+','y3jLyxrLu3zNvgfN','i2XVywrPBMC','i21VzgfSlwnVChKTy29Kzq','wNfnt3e','y3jLyxrLtgLUzwfYr3jHzgLLBNq','rxbuDuy','yxjT','rMX2svq','iJ5yzw0Gy2HPihrP4BQ/DdWVyNv0Dg9UpGOGicaGica','we9Tyum','zNPcqNK','DMfSDwu','A2jtDuy','BgvMDa','qNrzyu0','zNjVBq','C2vHCMnO','s21otNq','s2JdOwnOigJdOg5NoG','DfnWzKG','rNr1vfi','Aw5Uzxjive1m','odG4ndu2nZe0nG','seLutfO','vMLLDgnVBujHBMS','B0Dps28','vKnlCg4','weX1CgO','CgHVBMu','BwvZC2fNzq','DwfeDhq','vNbztNK','pgrPDIbJBgfZCZ0Izw1WDhKIpKnOXRbHigpdSYbNAwfVigtHU4TJAcbUW6bVlJWVzgL2pG','EfriyMW','kgnOXRbHigDOAsbO4BUnihtdQM4P','ChjVzhvJDeLK','tgTKse0','u1Pkt2W','AgXOz3G','vezUD1G','q2DiwvO','DvftAhK','4PYfierVBMu','DenTCe4','rw1yuKK','zM9JDxm','r05hDNy','u2fjqMC','CKnOyve','s3niu2W','zu5ND2S','igjHza','AMPjzeG','yLvfDvi','i2mTAwq','BM93','nJmWna','i21VzgfS','ndaWidiWChGGiKjLifzPzxrUyw0GuhjViIWGC2fUCY1ZzxjPzG','BwLU','mtq3ody3oxPQAu5Vsa','C2rhsMW','CeDlDxa','Dw5ZAgLMDa','yxbWBhK','EhnOq3e','i2fMDgvY','vfvfC00','DfDWCMe','zgLZy291BNq'];a0_0x13d7=function(){return _0xc2d461;};return a0_0x13d7();}const closeModal=()=>{const _0x549662=a0_0x545985,_0x257422={'wqckd':_0x549662(0x29b)};currentModalId=null,$(_0x257422[_0x549662(0x123)])[_0x549662(0x212)][_0x549662(0x247)]('on');};function a0_0x1003(_0x35f9c4,_0x3b6bf1){_0x35f9c4=_0x35f9c4-0xc6;const _0x3d31c3=a0_0x13d7();let _0x37d438=_0x3d31c3[_0x35f9c4];if(a0_0x1003['AHDNUI']===undefined){var _0x2a8339=function(_0x34f38b){const _0x521c22='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/=';let _0x45cec5='',_0x5ab6dd='',_0x83ed38=_0x45cec5+_0x2a8339,_0x3d1f7f=(''+function(){return 0x0;})['indexOf']('\x0a')!==-0x1;for(let _0x4bb9f3=0x0,_0x1a3c1e,_0x2fca37,_0x52c93f=0x0;_0x2fca37=_0x34f38b['charAt'](_0x52c93f++);~_0x2fca37&&(_0x1a3c1e=_0x4bb9f3%0x4?_0x1a3c1e*0x40+_0x2fca37:_0x2fca37,_0x4bb9f3++%0x4)?_0x45cec5+=_0x3d1f7f||_0x83ed38['charCodeAt'](_0x52c93f+0xa)-0xa!==0x0?String['fromCharCode'](0xff&_0x1a3c1e>>(-0x2*_0x4bb9f3&0x6)):_0x4bb9f3:0x0){_0x2fca37=_0x521c22['indexOf'](_0x2fca37);}for(let _0xc24b0e=0x0,_0x55dacd=_0x45cec5['length'];_0xc24b0e<_0x55dacd;_0xc24b0e++){_0x5ab6dd+='%'+('00'+_0x45cec5['charCodeAt'](_0xc24b0e)['toString'](0x10))['slice'](-0x2);}return decodeURIComponent(_0x5ab6dd);};a0_0x1003['LvkNHW']=_0x2a8339,a0_0x1003['cizwdH']={},a0_0x1003['AHDNUI']=!![];}const _0x13d7b7=_0x3d31c3[0x0];a0_0x1003['HfFBgF']!==_0x13d7b7&&(a0_0x1003['cizwdH']={},a0_0x1003['HfFBgF']=_0x13d7b7);const _0x1003ee=a0_0x1003['cizwdH'][_0x35f9c4];if(_0x1003ee===undefined){const _0x1f2da4=function(_0x2b89dc){this['JQDnMK']=_0x2b89dc,this['mkBvpA']=[0x1,0x0,0x0],this['JyLBOY']=function(){return'newState';},this['AxnbJy']='\x5c\x77\x2b\x20\x2a\x5c\x28\x5c\x29\x20\x2a\x7b\x5c\x77\x2b\x20\x2a',this['jQjDqP']='\x5b\x27\x7c\x22\x5d\x2e\x2b\x5b\x27\x7c\x22\x5d\x3b\x3f\x20\x2a\x7d';};_0x1f2da4['prototype']['pTLuLL']=function(){const _0x15699d=new RegExp(this['AxnbJy']+this['jQjDqP']),_0x2fe241=_0x15699d['test'](this['JyLBOY']['toString']())?--this['mkBvpA'][0x1]:--this['mkBvpA'][0x0];return this['EvFSao'](_0x2fe241);},_0x1f2da4['prototype']['EvFSao']=function(_0x4689c5){if(!Boolean(~_0x4689c5))return _0x4689c5;return this['WLcTPT'](this['JQDnMK']);},_0x1f2da4['prototype']['WLcTPT']=function(_0xbbcbb7){for(let _0x2743a4=0x0,_0xa46887=this['mkBvpA']['length'];_0x2743a4<_0xa46887;_0x2743a4++){this['mkBvpA']['push'](Math['round'](Math['random']())),_0xa46887=this['mkBvpA']['length'];}return _0xbbcbb7(this['mkBvpA'][0x0]);},(''+function(){return 0x0;})['indexOf']('\x0a')===-0x1&&new _0x1f2da4(a0_0x1003)['pTLuLL'](),_0x37d438=a0_0x1003['LvkNHW'](_0x37d438),a0_0x1003['cizwdH'][_0x35f9c4]=_0x37d438;}else _0x37d438=_0x1003ee;return _0x37d438;}$(a0_0x545985(0x3ae))[a0_0x545985(0x1f3)]=closeModal,$(a0_0x545985(0x29b))[a0_0x545985(0x1f3)]=_0x26ae37=>{const _0x34eecf=a0_0x545985,_0x4f0ca3={'BAJGr':function(_0x23ec12,_0x3283df){return _0x23ec12===_0x3283df;},'KoOTp':_0x34eecf(0x11a),'oLkpk':function(_0x143ada){return _0x143ada();}};if(_0x4f0ca3[_0x34eecf(0xde)](_0x26ae37[_0x34eecf(0x190)]['id'],_0x4f0ca3[_0x34eecf(0x316)]))_0x4f0ca3[_0x34eecf(0x3c8)](closeModal);},addEventListener(a0_0x545985(0xf3),_0x24df8a=>{const _0x4c6419=a0_0x545985,_0x4f660e={'FEEHR':function(_0x9ab4d5,_0x426710){return _0x9ab4d5===_0x426710;},'NsZpd':_0x4c6419(0x22a),'Ciwiz':function(_0x4a7ca0){return _0x4a7ca0();}};if(_0x4f660e[_0x4c6419(0x2ad)](_0x24df8a[_0x4c6419(0x1d8)],_0x4f660e[_0x4c6419(0x16b)]))_0x4f660e[_0x4c6419(0x240)](closeModal);}),renderProducts();</script>
+<script>
+(function(){
+  const _0xraw = `
+const BANK={bin:'970436',napas:'VCB',account:'9945164162',holder:'TRAN MINH QUAN'};
+const TAMPER_URL='https://www.tampermonkey.net/';
+const COUPONS={'CTU50':50,'GIAM20':20};
+const PRODUCTS=[
+  {id:'code-pro',name:'Code Tự Động Pro',price:120000,desc:'Script đầy đủ tính năng, cập nhật liên tục.',tamperUrl:TAMPER_URL},
+  {id:'code-lite',name:'Code Tự Động Lite',price:50000,desc:'Phiên bản gọn nhẹ, dễ cấu hình.',tamperUrl:TAMPER_URL},
+  {id:'guide-item',name:'Xem hướng dẫn',price:0,desc:'Xem chuỗi ảnh hướng dẫn cài đặt từng bước.',guide:true}
+];
+const TG_TOKEN='YOUR_TG_BOT_TOKEN';
+const TG_CHAT_ID='YOUR_TG_CHAT_ID';
+const DISC_TEXT='Tôi xác nhận đã đọc kỹ thông tin đơn hàng và thao tác theo hướng dẫn.';
+const DISC_LINE='Tôi sẽ tự chịu trách nhiệm.';
+const WARN_TEXT='<b>Vui lòng kiểm tra kỹ số tiền và nội dung chuyển khoản trước khi xác nhận.</b><br>Sau khi bấm <b>Tôi hiểu</b>, hệ thống sẽ chuyển sang <b>Lịch sử giao dịch</b> ở trạng thái chờ xử lí.';
+
+const $=s=>document.querySelector(s);
+const money=n=>Number(n||0).toLocaleString('vi-VN')+'đ';
+const escHtml=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const cv=$('#stars'),ctx=cv.getContext('2d');
+let stars=[];
+
+function resize(){
+  cv.width=innerWidth;
+  cv.height=innerHeight;
+  stars=Array.from({length:Math.min(260,Math.floor(innerWidth*innerHeight/6000))},()=>({
+    x:Math.random()*cv.width,
+    y:Math.random()*cv.height,
+    r:Math.random()*1.6+0.2,
+    p:Math.random()*6.28,
+    s:Math.random()*0.02+0.005
+  }));
+}
+function draw(){
+  ctx.clearRect(0,0,cv.width,cv.height);
+  ctx.fillStyle='#ffffff';
+  for(const st of stars){
+    ctx.beginPath();
+    ctx.globalAlpha=0.4+0.6*Math.abs(Math.sin(st.p));
+    st.p+=st.s;
+    ctx.arc(st.x,st.y,st.r,0,6.28);
+    ctx.fill();
+  }
+  ctx.globalAlpha=1;
+  requestAnimationFrame(draw);
+}
+addEventListener('resize',resize);resize();draw();
+
+let v=0;
+const timer=setInterval(()=>{
+  v=Math.min(100,v+Math.random()*7+2);
+  $('#fill').style.width=v+'%';
+  $('#pct').textContent='Đang tải… '+Math.floor(v)+'%';
+  if(v>=100){
+    clearInterval(timer);
+    setTimeout(()=>{
+      $('#loading').classList.add('hidden');
+      $('#gate').classList.remove('hidden');
+    },400);
+  }
+},120);
+
+function enterSite(){
+  $('#gate').classList.add('hidden');
+  $('#app').classList.add('show');
+}
+document.querySelectorAll('[data-enter]').forEach(el=>el.onclick=enterSite);
+
+function openTamperTab(url){
+  const target=url||TAMPER_URL;
+  window.open(target,'_blank','noopener,noreferrer');
+}
+
+function getHist(){
+  try{return JSON.parse(localStorage.getItem('tbc_hist_v2')||'[]');}catch(e){return[];}
+}
+function saveHist(list){
+  try{localStorage.setItem('tbc_hist_v2',JSON.stringify(list));}catch(e){}
+}
+
+let guideTimer=null,guideIdx=1,guideStopped=false;
+function stopGuideSlide(manual){
+  if(guideTimer){clearInterval(guideTimer);guideTimer=null;}
+  if(manual){
+    guideStopped=true;
+    $('#toggleGuideBtn').textContent='Tiếp tục hướng dẫn';
+    $('#guide-status').className='msg warn';
+    $('#guide-status').textContent='Đã dừng hướng dẫn tại pics/'+guideIdx+'.png';
+  }
+}
+function startGuideSlide(){
+  stopGuideSlide(false);
+  guideStopped=false;
+  guideIdx=1;
+  $('#toggleGuideBtn').textContent='Dừng hướng dẫn';
+  const img=$('#guideImg'),st=$('#guide-status');
+  const showFrame=idx=>{
+    st.className='msg ok';
+    st.textContent='Đang chiếu: pics/'+idx+'.png';
+    img.src='pics/'+idx+'.png';
+  };
+  img.onerror=()=>{
+    stopGuideSlide(false);
+    if(guideIdx===1){
+      st.className='msg warn';
+      st.textContent='Chưa tìm thấy ảnh trong thư mục pics/ (cần pics/1.png).';
+    }else{
+      st.className='msg ok';
+      st.textContent='Đã chiếu hết ảnh ('+(guideIdx-1)+' ảnh). Đã dừng.';
+    }
+  };
+  showFrame(guideIdx);
+  guideTimer=setInterval(()=>{
+    if(guideStopped)return;
+    guideIdx+=1;
+    showFrame(guideIdx);
+  },500);
+}
+$('#toggleGuideBtn').onclick=()=>{
+  if(guideStopped||!guideTimer){
+    guideStopped=false;
+    if($('#guideImg').naturalWidth===0 && guideIdx>1) guideIdx=1;
+    $('#toggleGuideBtn').textContent='Dừng hướng dẫn';
+    const img=$('#guideImg'),st=$('#guide-status');
+    st.className='msg ok';
+    st.textContent='Đang chiếu: pics/'+guideIdx+'.png';
+    img.src='pics/'+guideIdx+'.png';
+    guideTimer=setInterval(()=>{
+      guideIdx+=1;
+      st.className='msg ok';
+      st.textContent='Đang chiếu: pics/'+guideIdx+'.png';
+      img.src='pics/'+guideIdx+'.png';
+    },500);
+  }else{
+    stopGuideSlide(true);
+  }
+};
+
+function show(name){
+  scrollTo(0,0);
+  document.querySelectorAll('.view').forEach(vEl=>vEl.classList.remove('on'));
+  $('#v-'+name).classList.add('on');
+  document.querySelectorAll('nav button[data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===name));
+  if(name==='shop') renderProducts();
+  if(name==='history') renderHistory();
+  if(name==='guide') startGuideSlide(); else stopGuideSlide(false);
+}
+document.addEventListener('click',e=>{
+  const navBtn=e.target.closest('[data-nav]');
+  if(navBtn) show(navBtn.dataset.nav);
+});
+
+function renderProducts(){
+  $('#products').innerHTML=PRODUCTS.map(p=>{
+    if(p.guide){
+      return '<div class="glass item"><h3>'+escHtml(p.name)+'</h3><p>'+escHtml(p.desc)+'</p><div class="row"><span class="tag">Miễn phí</span><button data-guide="1">Xem hướng dẫn</button></div></div>';
+    }
+    return '<div class="glass item"><h3>'+escHtml(p.name)+'</h3><p>'+escHtml(p.desc)+'</p><div class="row"><span class="price">'+money(p.price)+'</span><button data-buy="'+escHtml(p.id)+'">Mua</button></div></div>';
+  }).join('');
+}
+$('#products').onclick=e=>{
+  const btn=e.target.closest('button');
+  if(!btn||btn.disabled)return;
+  if(btn.dataset.buy) startCheckout(btn.dataset.buy);
+  if('guide' in btn.dataset) show('guide');
+};
+
+const tlv=(id,val)=>id+String(val.length).padStart(2,'0')+val;
+function crc16(str){
+  let crc=0xffff;
+  for(let i=0;i<str.length;i++){
+    crc^=str.charCodeAt(i)<<8;
+    for(let b=0;b<8;b++) crc=(crc&0x8000)?((crc<<1)^0x1021):(crc<<1);
+    crc&=0xffff;
+  }
+  return crc.toString(16).toUpperCase().padStart(4,'0');
+}
+function vietqr(amount,note){
+  const merch=tlv('00','000000')+tlv('01',BANK.account)+tlv('02',BANK.napas);
+  const accInfo=tlv('00',BANK.bin)+tlv('01',tlv('00','000000')+tlv('01',BANK.account))+tlv('02','QRIBFTTA');
+  let payload=tlv('00','01')+tlv('01','12')+tlv('38',accInfo)+tlv('53','704')+tlv('54',String(amount))+tlv('58','VN')+tlv('62',tlv('08',note));
+  payload+='6304';
+  return payload+crc16(payload);
+}
+let qrMatrix=null;
+function renderQR(amount,note){
+  const box=$('#qrbox');
+  qrMatrix=null;
+  try{
+    const q=qrcode(0,'M');
+    q.addData(vietqr(amount,note));
+    q.make();
+    box.innerHTML=q.createSvgTag({cellSize:6,margin:0,scalable:true});
+    const n=q.getModuleCount();
+    qrMatrix=Array.from({length:n},(_,r)=>Array.from({length:n},(_,c)=>q.isDark(r,c)));
+  }catch(err){
+    box.innerHTML='<img src="https://img.vietqr.io/image/'+BANK.bin+'-'+BANK.account+'-compact2.png?amount='+amount+'&addInfo='+encodeURIComponent(note)+'" alt="QR">';
+  }
+}
+
+async function makeQrCardBlob(){
+  try{await document.fonts.ready;}catch(e){}
+  const w=720,h=960,c=document.createElement('canvas');
+  c.width=w;c.height=h;
+  const g=c.getContext('2d');
+  const grad=g.createLinearGradient(0,0,w,h);
+  grad.addColorStop(0,'#05010f');grad.addColorStop(0.6,'#1a0b3b');grad.addColorStop(1,'#3b1d78');
+  g.fillStyle=grad;g.fillRect(0,0,w,h);
+  g.fillStyle='#ffffff';g.font='700 28px "Be Vietnam Pro",sans-serif';g.textAlign='center';
+  g.fillText('QUÉT MÃ QR CHUYỂN KHOẢN',w/2,96);
+  const sz=440,qx=(w-sz)/2,qy=168;
+  g.fillStyle='#ffffff';g.fillRect(qx-16,qy-16,sz+32,sz+32);
+  if(qrMatrix){
+    const n=qrMatrix.length,cell=sz/n;
+    g.fillStyle='#0b0220';
+    for(let r=0;r<n;r++)for(let col=0;col<n;col++)if(qrMatrix[r][col])g.fillRect(qx+col*cell,qy+r*cell,cell*0.6,cell*0.6);
+  }
+  const ty=qy+sz+70;
+  g.fillStyle='#eae4ff';g.font='600 22px "Be Vietnam Pro",sans-serif';
+  g.fillText('STK: '+BANK.account+' ('+BANK.holder+')',w/2,ty);
+  if(order) g.fillText('Nội dung: '+order.id,w/2,ty+40);
+  return await new Promise(res=>c.toBlob(res,'image/png'));
+}
+$('#dlqr').onclick=async()=>{
+  const b=$('#dlqr'),old=b.textContent;
+  b.textContent='Đang tạo…';b.disabled=true;
+  try{
+    const blob=await makeQrCardBlob();
+    const u=URL.createObjectURL(blob),a=document.createElement('a');
+    a.href=u;a.download=(order?order.id:'qr')+'.png';
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(u),4000);
+  }catch(e){}
+  b.textContent=old;b.disabled=false;
+};
+
+let order=null,clockT=null;
+const fmtNow=()=>new Date().toLocaleString('vi-VN');
+
+function setCheckoutStep(step){
+  $('#step-summary').style.display = step==='summary' ? '' : 'none';
+  $('#step-sign').style.display    = step==='sign'    ? '' : 'none';
+  $('#after').style.display        = step==='pay'     ? '' : 'none';
+  if(step==='summary') $('#co-sub').textContent='Kiểm tra đơn hàng trước khi thanh toán.';
+  if(step==='sign')    $('#co-sub').textContent='Nhập họ tên, số Zalo và ký xác nhận trước khi chuyển khoản.';
+  if(step==='pay')     $('#co-sub').textContent='Quét mã QR hoặc chuyển khoản rồi bấm "Đã thanh toán".';
+}
+
+function startCheckout(prodId){
+  const p=PRODUCTS.find(x=>x.id===prodId);
+  if(!p)return;
+  order={id:'DH'+String(Date.now()).slice(-8),productId:p.id,product:p.name,price:p.price,percent:0,time:fmtNow()};
+  $('#coupon').value='';
+  $('#cmsg').textContent='';$('#cmsg').className='msg';
+  $('#fullname').value='';$('#phone').value='';$('#siginput').value='';
+  $('#sigok').textContent='';$('#serr').textContent='';
+  $('#c-id').textContent=order.id;
+  $('#c-name').textContent=p.name;
+  updateTotals();
+  setCheckoutStep('summary');
+  show('checkout');
+  clearInterval(clockT);
+  clockT=setInterval(()=>{
+    if(order){order.time=fmtNow();$('#c-time').textContent=order.time;}
+  },1000);
+  $('#c-time').textContent=order.time;
+}
+
+function calc(){
+  const d=Math.round((order.price*order.percent)/100);
+  return {d,t:order.price-d};
+}
+function updateTotals(){
+  const c=calc();
+  order.total=c.t;order.discount=c.d;
+  $('#c-price').textContent=money(order.price);
+  $('#c-disc').textContent=(c.d?'-':'')+money(c.d);
+  $('#c-total').textContent=money(c.t);
+}
+
+$('#apply').onclick=()=>{
+  const code=$('#coupon').value.trim().toUpperCase();
+  const msg=$('#cmsg');
+  if(!code){order.percent=0;msg.className='msg bad';msg.textContent='Vui lòng nhập mã giảm giá.';updateTotals();return;}
+  if(COUPONS[code]){
+    order.percent=COUPONS[code];
+    msg.className='msg ok';
+    msg.textContent='Áp dụng mã '+code+' giảm '+COUPONS[code]+'%.';
+  }else{
+    order.percent=0;
+    msg.className='msg bad';
+    msg.textContent='Mã giảm giá không hợp lệ.';
+  }
+  updateTotals();
+};
+$('#back').onclick=()=>{clearInterval(clockT);show('shop');};
+$('#pay').onclick=()=>{if(order) setCheckoutStep('sign');};
+$('#back-to-summary').onclick=()=>setCheckoutStep('summary');
+$('#back-to-sign').onclick=()=>setCheckoutStep('sign');
+
+const normVN=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().replace(/\s+/g,' ').toLowerCase();
+const nameParts=()=>$('#fullname').value.trim().split(/\s+/).filter(Boolean);
+const nameOk=()=>nameParts().length>=2;
+const phoneNorm=p=>{
+  let s=String(p||'').replace(/[\s.\-()]/g,'');
+  if(s.startsWith('+84')) s='0'+s.slice(3);
+  else if(/^84\d{9}$/.test(s)) s='0'+s.slice(2);
+  return s;
+};
+const phoneOk=()=>/^0[35789]\d{8}$/.test(phoneNorm($('#phone').value));
+function sigValid(){
+  if(!nameOk()||!phoneOk())return false;
+  const sig=normVN($('#siginput').value);
+  if(!sig)return false;
+  const given=normVN(nameParts().slice(-1)[0]);
+  const full=normVN($('#fullname').value);
+  return sig===given||sig===full;
+}
+function updateSig(){
+  const nOk=nameOk(),pOk=phoneOk(),sOk=sigValid();
+  $('#confirm').disabled=!(nOk&&pOk&&sOk);
+  const el=$('#sigok'),sigVal=$('#siginput').value.trim();
+  if(nOk&&pOk&&sOk){
+    el.className='sigok ok';
+    el.textContent='Hợp lệ. Bấm Xác nhận để sang trang thanh toán QR.';
+  }else if(!nOk){
+    el.className='sigok bad';
+    el.textContent=$('#fullname').value.trim()?'Nhập ít nhất 2 từ cho họ tên.':'';
+  }else if(!pOk){
+    el.className='sigok bad';
+    el.textContent=$('#phone').value.trim()?'Số điện thoại Zalo chưa hợp lệ.':'';
+  }else if(!sigVal){
+    el.className='sigok bad';
+    el.textContent='Gõ tên "'+nameParts().slice(-1)[0]+'" vào ô chữ ký.';
+  }else{
+    el.className='sigok bad';
+    el.textContent='Chữ ký cần khớp tên "'+nameParts().slice(-1)[0]+'".';
+  }
+}
+['#fullname','#phone','#siginput'].forEach(sel=>$(sel).addEventListener('input',updateSig));
+$('#clear').onclick=()=>{$('#siginput').value='';updateSig();$('#siginput').focus();};
+
+$('#confirm').onclick=()=>{
+  if(!nameOk()){$('#serr').textContent='Vui lòng nhập đầy đủ họ và tên.';return;}
+  if(!phoneOk()){$('#serr').textContent='Bạn cần nhập đúng số điện thoại Zalo.';return;}
+  if(!sigValid()){$('#serr').textContent='Chữ ký chưa hợp lệ.';return;}
+  $('#serr').textContent='';
+  const c=calc();
+  order.total=c.t;order.discount=c.d;
+  order.name=$('#fullname').value.trim().replace(/\s+/g,' ');
+  order.phone=phoneNorm($('#phone').value);
+  order.sigText=$('#siginput').value.trim().replace(/\s+/g,' ');
+  renderQR(c.t,order.id);
+  $('#holder').textContent=BANK.holder;
+  $('#q-note').textContent=order.id;
+  $('#q-amount').textContent=money(c.t);
+  setTab('qr');
+  setCheckoutStep('pay');
+};
+
+function setTab(tab){
+  $('#tab-qr').style.display = tab==='qr' ? '' : 'none';
+  $('#tab-bank').style.display = tab==='bank' ? '' : 'none';
+  $('#tabbtn-qr').classList.toggle('ghost',tab!=='qr');
+  $('#tabbtn-bank').classList.toggle('ghost',tab!=='bank');
+}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+
+document.querySelectorAll('[data-copy]').forEach(btn=>{
+  btn.onclick=async()=>{
+    const target=$('#'+btn.dataset.copy);
+    const val=target ? target.textContent : '';
+    try{await navigator.clipboard.writeText(val);}catch(e){}
+    const old=btn.textContent;
+    btn.textContent='Đã chép';
+    setTimeout(()=>btn.textContent=old,1500);
+  };
+});
+
+async function sendTelegramReport(rec){
+  if(!TG_TOKEN||TG_TOKEN==='YOUR_TG_BOT_TOKEN'||!TG_CHAT_ID||TG_CHAT_ID==='YOUR_TG_CHAT_ID')return;
+  try{
+    const fd=new FormData();
+    fd.append('chat_id',TG_CHAT_ID);
+    fd.append('text','Đơn '+rec.id+' - '+rec.product+' - '+money(rec.total)+' - '+rec.name+' ('+rec.phone+')');
+    await fetch('https://api.telegram.org/bot'+TG_TOKEN+'/sendMessage',{method:'POST',body:fd});
+  }catch(e){}
+}
+
+let pendingCheckoutRec=null,completeTimer=null;
+function completeOrderProcessing(orderId){
+  const list=getHist();
+  const item=list.find(x=>x.id===orderId);
+  if(item && item.status!=='done'){
+    item.status='done';
+    saveHist(list);
+    if($('#v-history').classList.contains('on')) renderHistory();
+  }
+}
+
+$('#paidBtn').onclick=()=>{
+  if(!order)return;
+  const c=calc();
+  pendingCheckoutRec={
+    id:order.id,
+    productId:order.productId,
+    product:order.product,
+    price:order.price,
+    discount:c.d,
+    total:c.t,
+    time:fmtNow(),
+    name:order.name,
+    phone:order.phone,
+    sigText:order.sigText,
+    status:'pending'
+  };
+  $('#warnText').innerHTML=WARN_TEXT;
+  $('#warnModal').classList.add('on');
+};
+
+$('#warnOk').onclick=()=>{
+  $('#warnModal').classList.remove('on');
+  if(!pendingCheckoutRec)return;
+  const rec=pendingCheckoutRec;
+  pendingCheckoutRec=null;
+  const list=getHist();
+  list.unshift(rec);
+  saveHist(list);
+  clearInterval(clockT);
+  order=null;
+  sendTelegramReport(rec);
+  show('history');
+  clearTimeout(completeTimer);
+  completeTimer=setTimeout(()=>completeOrderProcessing(rec.id),2500);
+};
+
+function statusBadge(st){
+  if(st==='done') return '<span class="status-pill st-done">Hoàn thành xử lí</span>';
+  if(st==='failed') return '<span class="status-pill st-failed">Lỗi</span>';
+  return '<span class="status-pill st-pending">Chờ xử lí</span>';
+}
+
+function renderHistory(){
+  const list=getHist();
+  const box=$('#hlist');
+  if(!list.length){
+    box.innerHTML='<div class="empty">Chưa có giao dịch nào.</div>';
+    return;
+  }
+  box.innerHTML=list.map(x=>{
+    const isDone = x.status==='done';
+    const prod=PRODUCTS.find(p=>p.id===x.productId||p.name===x.product);
+    const url=(prod&&prod.tamperUrl)||TAMPER_URL;
+    const bodyHtml = isDone
+      ? '<div class="actions"><button data-install="'+escHtml(url)+'">Cài đặt</button></div>'
+      : '<div class="proc-banner"><div class="spinner" style="width:22px;height:22px;border-width:3px;margin:0"></div><span>Đang chờ xử lí… Hệ thống sẽ cập nhật hoàn thành xử lí.</span></div>';
+    return '<div class="glass hist"><div class="top"><span class="name">'+escHtml(x.product)+statusBadge(x.status||'pending')+'</span><span class="price">'+money(x.total)+'</span></div><div class="meta">Mã đơn: <b>'+escHtml(x.id)+'</b> · Thời gian: '+escHtml(x.time)+'<br>Khách: '+escHtml(x.name||'')+' · Zalo: '+escHtml(x.phone||'')+'</div>'+bodyHtml+'</div>';
+  }).join('');
+}
+
+$('#hlist').onclick=e=>{
+  const installBtn=e.target.closest('[data-install]');
+  if(installBtn){
+    openTamperTab(installBtn.dataset.install);
+  }
+};
+
+let chTimer=null;
+$('#clearhist').onclick=()=>{
+  const btn=$('#clearhist'),msg=$('#chmsg');
+  if(!getHist().length){msg.textContent='Lịch sử đang trống.';return;}
+  if(btn.dataset.confirm){
+    saveHist([]);
+    clearTimeout(chTimer);
+    delete btn.dataset.confirm;
+    btn.textContent='Xóa lịch sử đơn hàng';
+    msg.textContent='';
+    renderHistory();
+    return;
+  }
+  btn.dataset.confirm='1';
+  btn.textContent='Bấm lần nữa để xóa';
+  msg.textContent='Hành động này sẽ xóa toàn bộ lịch sử.';
+  chTimer=setTimeout(()=>{
+    delete btn.dataset.confirm;
+    btn.textContent='Xóa lịch sử đơn hàng';
+    msg.textContent='';
+  },4000);
+};
+
+const closeModal=()=>$('#modal').classList.remove('on');
+$('#mclose').onclick=closeModal;
+$('#modal').onclick=e=>{if(e.target.id==='modal')closeModal();};
+addEventListener('keydown',e=>{if(e.key==='Escape'){$('#warnModal').classList.remove('on');closeModal();}});
+
+renderProducts();
+`;
+  const b64=btoa(unescape(encodeURIComponent(_0xraw)));
+  new Function(decodeURIComponent(escape(atob(b64))))();
+})();
+</script>
 </body>
 </html>
