@@ -372,9 +372,9 @@ const PRODUCTS = [
   }
 ];
 
-// Token bot Telegram KHÔNG còn nằm ở đây nữa — đã chuyển vào Cloudflare Worker
-// (Settings > Variables > TG_TOKEN, TG_CHAT_ID). Chỉ cần điền đúng URL Worker bên dưới.
-const WORKER_URL = 'https://bancode.nh12092024.workers.dev'; // không để dấu / ở cuối
+// ===== TELEGRAM: ĐIỀN 2 DÒNG NÀY (bản không cần server) =====
+const TG_TOKEN = 'DAN_TOKEN_MOI_VAO_DAY'; // lấy ở @BotFather
+const TG_CHAT_ID = '8884567146';          // chat ID của admin
 const DISC_TEXT = 'Tôi đã đọc và đồng ý: sản phẩm mua tại Trang Bán Code chỉ được dùng cho mục đích hợp pháp. Người bán không chịu trách nhiệm với mọi hậu quả khi tôi sử dụng sai mục đích, vi phạm pháp luật hoặc vi phạm quy định của nền tảng liên quan.';
 const DISC_LINE = 'Tôi sẽ tự chịu trách nhiệm.';
 const WARN_TEXT = 'Vui lòng chuyển khoản đúng số tiền và đúng nội dung chuyển khoản (mã đơn) được cung cấp. Nếu chuyển sai nội dung chuyển khoản, shop chỉ hoàn lại 50% số tiền đã chuyển.';
@@ -950,20 +950,42 @@ async function makeReportBlob(o) {
   return await new Promise(res => c.toBlob(res, 'image/png'));
 }
 
+async function tg(method, body) {
+  const isForm = body instanceof FormData;
+  const res = await fetch('https://api.telegram.org/bot' + TG_TOKEN + '/' + method, {
+    method: 'POST',
+    headers: isForm ? undefined : { 'Content-Type': 'application/json' },
+    body: isForm ? body : JSON.stringify(body || {})
+  });
+  return res.json();
+}
+
+function patchOrder(id, data) {
+  const h = getHist(), x = h.find(o => o.id === id);
+  if (!x) return;
+  Object.assign(x, data); saveHist(h);
+  if ($('#v-history').classList.contains('on')) renderHistory();
+}
+
+// Gửi 2 tin: ảnh biên bản, rồi tin có nút duyệt (tin này chỉ chứa mã đơn và số tiền)
 async function reportOrder(o) {
   try {
-    const blob = await makeReportBlob(o);
-    const imageBase64 = await blobToBase64(blob);
-    await fetch(WORKER_URL + '/api/report', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        id: o.id, product: o.product, price: o.price, discount: o.discount,
-        total: o.total, time: o.time, name: o.name, phone: o.phone,
-        sigText: o.sigText, imageBase64
-      })
+    const fd = new FormData();
+    fd.append('chat_id', TG_CHAT_ID);
+    fd.append('photo', await makeReportBlob(o), o.id + '.png');
+    fd.append('caption', o.id);
+    const photo = await tg('sendPhoto', fd);
+    if (!photo.ok) throw new Error(photo.description);
+    const msg = await tg('sendMessage', {
+      chat_id: TG_CHAT_ID, parse_mode: 'HTML',
+      text: 'Đơn <code>' + o.id + '</code> · ' + money(o.total) + '\n\nGửi key: <code>/done ' + o.id + ' KEY</code>',
+      reply_markup: { inline_keyboard: [[{ text: '✅ Done', callback_data: 'd:' + o.id }, { text: '❌ Not done', callback_data: 'n:' + o.id }]] }
     });
-  } catch (e) { }
+    if (!msg.ok) throw new Error(msg.description);
+    patchOrder(o.id, { sent: true, sendError: '' });
+  } catch (e) {
+    patchOrder(o.id, { sent: false, sendError: String(e.message || e) });
+  }
 }
 
 function triggerPaidWarning() {
@@ -989,26 +1011,57 @@ $('#warnOk').onclick = async () => {
   await reportOrder(rec);
 };
 
+// Không xác nhận (offset âm) để máy của khách nào cũng đọc được lệnh duyệt của mình.
+// Telegram chỉ giữ 24 giờ, tối đa 100 lệnh gần nhất.
+function applyStatus(hist, id, status, key) {
+  const x = hist.find(o => o.id.toUpperCase() === id.toUpperCase());
+  if (!x) return false;
+  let changed = false;
+  if (x.status !== status) { x.status = status; changed = true; }
+  if (key && x.key !== key) { x.key = key; changed = true; }
+  return changed;
+}
+function lastSeen() { try { return Number(localStorage.getItem('tbc_tg_seen') || 0); } catch (e) { return 0; } }
+
 async function pollOrderStatus() {
   try {
-    const hist = getHist();
-    const ids = hist.map(x => x.id);
-    if (ids.length && WORKER_URL && !WORKER_URL.includes('TEN-WORKER-CUA-BAN')) {
-      const res = await fetch(WORKER_URL + '/api/status-batch?ids=' + encodeURIComponent(ids.join(',')));
-      const data = await res.json();
-      if (data && data.ok && data.items) {
-        let changed = false;
-        for (const x of hist) {
-          const it = data.items[x.id.toUpperCase()];
-          if (!it) continue;
-          if (it.status && x.status !== it.status) { x.status = it.status; changed = true; }
-          if (it.key && x.key !== it.key) { x.key = it.key; changed = true; }
+    const data = await tg('getUpdates', { offset: -100, timeout: 0, allowed_updates: ['message', 'callback_query'] });
+    if (!data.ok) {
+      // Bot còn gắn webhook (Worker cũ) thì gỡ ra
+      if (/webhook/i.test(data.description || '')) await tg('deleteWebhook', {});
+    } else {
+      const hist = getHist(), seen = lastSeen();
+      let changed = false, max = seen;
+      for (const u of data.result) {
+        const fresh = u.update_id > seen;
+        max = Math.max(max, u.update_id);
+        const cq = u.callback_query;
+        if (cq) {
+          if (String(cq.from.id) !== String(TG_CHAT_ID)) continue;
+          const m = (cq.data || '').match(/^([dn]):([A-Za-z0-9_-]+)$/);
+          if (!m) continue;
+          const done = m[1] === 'd';
+          if (applyStatus(hist, m[2], done ? 'done' : 'failed')) changed = true;
+          if (fresh) {
+            const text = (done ? '✅ Đã duyệt ' : '❌ Từ chối ') + m[2];
+            tg('answerCallbackQuery', { callback_query_id: cq.id, text }).catch(() => { });
+            if (cq.message) tg('editMessageReplyMarkup', { chat_id: cq.message.chat.id, message_id: cq.message.message_id, reply_markup: { inline_keyboard: [[{ text, callback_data: 'x' }]] } }).catch(() => { });
+          }
+          continue;
         }
-        if (changed) {
-          saveHist(hist);
-          if ($('#v-history').classList.contains('on')) renderHistory();
-          if ($('#modal').classList.contains('on') && currentModalId) openOrderModal(currentModalId);
-        }
+        const msg = u.message;
+        if (!msg || !msg.text || String(msg.chat.id) !== String(TG_CHAT_ID)) continue;
+        const c = msg.text.trim().match(/^\/(done|notdone)\s+([A-Za-z0-9_-]+)(?:\s+(\S+))?$/i);
+        if (!c) continue;
+        const done = c[1].toLowerCase() === 'done';
+        if (applyStatus(hist, c[2], done ? 'done' : 'failed', done ? c[3] : '')) changed = true;
+        if (fresh) tg('setMessageReaction', { chat_id: msg.chat.id, message_id: msg.message_id, reaction: [{ type: 'emoji', emoji: '👍' }] }).catch(() => { });
+      }
+      if (max > seen) { try { localStorage.setItem('tbc_tg_seen', String(max)); } catch (e) { } }
+      if (changed) {
+        saveHist(hist);
+        if ($('#v-history').classList.contains('on')) renderHistory();
+        if ($('#modal').classList.contains('on') && currentModalId) openOrderModal(currentModalId);
       }
     }
   } catch (e) { }
@@ -1040,7 +1093,9 @@ function renderHistory() {
       ? '<div class="done-row"><span>✓ Hoàn thành xử lí' + (x.key ? ' · Key đã xác thực' : '') + '</span><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button data-install="' + escHtml(tUrl) + '">Cài đặt</button>' + keyBtnHtml + '</div></div>' + keyBoxHtml
       : (isFail
         ? '<div class="fail-row"><b>Failed:</b> Chưa xác nhận thanh toán cho mã đơn <b>' + escHtml(x.id) + '</b>.</div>'
-        : '<div class="wait-row"><div class="spinner" aria-hidden="true"></div><span>Đang chờ xử lí…</span></div>');
+        : (x.sent === false
+          ? '<div class="fail-row">Chưa gửi được đơn cho shop: ' + escHtml(x.sendError || '') + '<br><button data-resend="' + escHtml(x.id) + '" style="margin-top:8px">Gửi lại đơn</button></div>'
+          : '<div class="wait-row"><div class="spinner" aria-hidden="true"></div><span>Đang chờ xử lí…</span></div>'));
     return '<div class="glass hist"><div class="top"><span class="name">' + escHtml(x.product) + statusBadge(x.status || 'pending') + '</span><span class="price">' + money(x.total) + '</span></div><div class="meta">Mã đơn: <b>' + escHtml(x.id) + '</b> · Thời gian: ' + escHtml(x.time) + '<br>Người mua: ' + escHtml(x.name || '') + ' · Zalo: ' + escHtml(x.phone || '') + '</div>' + statusArea + '<div class="actions"><button class="ghost" data-detail="' + escHtml(x.id) + '">Xem chi tiết</button></div></div>';
   }).join('') : '<div class="empty">Chưa có giao dịch nào.</div>';
 }
@@ -1089,6 +1144,8 @@ async function copyKeyBtn(btn, orderId) {
   setTimeout(() => btn.textContent = old, 1500);
 }
 $('#hlist').onclick = e => {
+  const rs = e.target.closest('[data-resend]');
+  if (rs) { const o = getHist().find(x => x.id === rs.dataset.resend); if (o) { rs.disabled = true; rs.textContent = 'Đang gửi…'; reportOrder(o); } return; }
   const inst = e.target.closest('[data-install]'); if (inst) { openTamperNewTab(inst.dataset.install); return; }
   const gk = e.target.closest('[data-getkey]'); if (gk) { toggleKeyBox(gk.dataset.getkey); return; }
   const ck = e.target.closest('[data-copykey]'); if (ck) { copyKeyBtn(ck, ck.dataset.copykey); return; }
