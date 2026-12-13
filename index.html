@@ -118,6 +118,12 @@ nav button.active{background:#fff;color:#14000a;border-color:#fff;box-shadow:0 0
 .item:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 18px 50px rgba(0,0,0,.6),0 0 30px rgba(255,45,141,.3)}
 .price,.total{color:var(--accent2);text-shadow:0 0 14px rgba(255,45,141,.55)}
 .tag{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3)}
+.stat-chip{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;align-self:flex-start;letter-spacing:.2px}
+.stat-chip i{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
+.stat-chip.on{color:#39ff7a}
+.stat-chip.on i{background:#39ff7a;box-shadow:0 0 6px #39ff7a,0 0 14px rgba(57,255,122,.65)}
+.stat-chip.off{color:#ff9d2e}
+.stat-chip.off i{background:#ff9d2e;box-shadow:0 0 6px #ff9d2e,0 0 14px rgba(255,157,46,.65)}
 
 /* ===== Box preview ===== */
 #previewModal .mbox{width:min(520px,100%)}
@@ -558,8 +564,8 @@ function renderProducts() {
       return '<div class="glass item"><span class="tag">Miễn phí</span><h3>' + escHtml(p.name) + '</h3><p>' + escHtml(p.desc) + '</p><div class="row"><span class="price">Miễn phí</span><button data-guide>Xem hướng dẫn</button></div></div>';
     }
     const statusTag = p.ready === false
-      ? '<span class="tag" style="background:rgba(251,191,36,.18);color:var(--warn);border-color:rgba(251,191,36,.4)">🛠️ Đang cập nhật</span>'
-      : '<span class="tag" style="background:rgba(74,222,128,.18);color:var(--ok);border-color:rgba(74,222,128,.4)">✅ Đang hoạt động</span>';
+      ? '<span class="stat-chip off"><i></i>Đang cập nhật</span>'
+      : '<span class="stat-chip on"><i></i>Đang hoạt động</span>';
     return '<div class="glass item">' + statusTag + '<h3>' + escHtml(p.name) + '</h3><p>' + escHtml(p.desc) + '</p><div class="row"><span class="price">' + (p.ready === false ? '—' : money(p.price)) + '</span><button data-buy="' + escHtml(p.id) + '">Mua</button></div></div>';
   }).join('');
 }
