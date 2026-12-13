@@ -330,7 +330,8 @@ const PRODUCTS = [
     previewDesc: 'Hỗ trợ xem đáp án bài làm trên Azota nhanh chóng, rõ ràng và dễ sử dụng.Cài trực tiếp ko app ngoài',
     previewNote: 'Bấm Vào mua để tiến hành tạo đơn và thanh toán',
     video: 'videos/azota.mp4',
-    tamperUrl: 'https://gist.github.com/KrixStore/0bce82dc36193ce5750aa768babdbac1/raw/90154465ae72c98b0c8846b09ebecce264ece53b/heocon.user.js'
+    tamperUrl: 'https://gist.github.com/KrixStore/0bce82dc36193ce5750aa768babdbac1/raw/90154465ae72c98b0c8846b09ebecce264ece53b/heocon.user.js',
+    ready: true
   },
   {
     id: 'skipads',
@@ -340,14 +341,28 @@ const PRODUCTS = [
     previewDesc: 'Tự động bỏ qua quảng cáo YouTube giúp trải nghiệm xem liền mạch, không gián đoạn.',
     previewNote: 'Bấm Vào mua để tiến hành tạo đơn và thanh toán',
     video: 'videos/yt-skip.mp4',
-    tamperUrl: 'https://gist.github.com/KrixStore/bb0d0070d3b0bd4059632ed02763c968/raw/4f69a7037915383d953f048733a6d2dab453b4a4/skip.user.js'
+    tamperUrl: 'https://gist.github.com/KrixStore/bb0d0070d3b0bd4059632ed02763c968/raw/4f69a7037915383d953f048733a6d2dab453b4a4/skip.user.js',
+    ready: true
+  },
+  {
+    // ===== SẢN PHẨM MỚI: tự điền giá / mô tả / video / link tamper khi làm xong, rồi đổi ready thành true =====
+    id: 'dynamicisland',
+    name: 'Dynamic Island trên Chrome',
+    price: 0,               // TODO: điền giá
+    desc: 'Đang cập nhật...',   // TODO: điền mô tả hiển thị ở trang chủ
+    previewDesc: 'Đang cập nhật...', // TODO: điền mô tả khi xem trước
+    previewNote: 'Bấm Vào mua để tiến hành tạo đơn và thanh toán',
+    video: 'videos/dynamic-island.mp4', // TODO: đổi đúng tên file video
+    tamperUrl: '',          // TODO: dán link tamper khi có
+    ready: false            // false = khách bấm vào sẽ thấy "Đang cập nhật / bảo trì"; xong việc thì đổi thành true
   },
   {
     id: 'guide',
     name: 'Xem hướng dẫn',
     price: 0,
     desc: 'Hướng dẫn cài đặt chi tiết, xem miễn phí.',
-    guide: true
+    guide: true,
+    ready: true
   }
 ];
 
@@ -358,6 +373,16 @@ const DISC_LINE = 'Tôi sẽ tự chịu trách nhiệm.';
 const WARN_TEXT = 'Vui lòng chuyển khoản đúng số tiền và đúng nội dung chuyển khoản (mã đơn) được cung cấp. Nếu chuyển sai nội dung chuyển khoản, shop chỉ hoàn lại 50% số tiền đã chuyển.';
 
 const $ = s => document.querySelector(s);
+function maskKey(k) { k = String(k || ''); return k ? k.slice(0, 2) + '********' : ''; }
+async function copyPlain(txt) {
+  try { await navigator.clipboard.writeText(txt); }
+  catch (e) {
+    const a = document.createElement('textarea');
+    a.value = txt; document.body.appendChild(a); a.select();
+    try { document.execCommand('copy'); } catch (_) { }
+    a.remove();
+  }
+}
 const money = n => Number(n || 0).toLocaleString('vi-VN') + 'đ';
 const escHtml = s => String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
 function openTamperNewTab(url) { window.open(url || TAMPER_DEFAULT, '_blank', 'noopener,noreferrer'); }
@@ -494,6 +519,12 @@ function openProductPreview(id) {
   }
   $('#previewModal').classList.add('on');
 }
+function showMaintenanceNotice(name) {
+  currentModalId = null;
+  $('#mcontent').innerHTML = '<h3>🛠️ Đang cập nhật / bảo trì</h3><p style="text-align:center;color:var(--muted);line-height:1.7">Sản phẩm <b style="color:var(--text)">' + escHtml(name) + '</b> hiện đang được cập nhật hoặc bảo trì.<br>Vui lòng quay lại sau nhé!</p>';
+  $('#modal').classList.add('on');
+}
+
 function closeProductPreview() {
   const vid = $('#pv-video');
   vid.pause();
@@ -526,14 +557,24 @@ function renderProducts() {
     if (p.guide) {
       return '<div class="glass item"><span class="tag">Miễn phí</span><h3>' + escHtml(p.name) + '</h3><p>' + escHtml(p.desc) + '</p><div class="row"><span class="price">Miễn phí</span><button data-guide>Xem hướng dẫn</button></div></div>';
     }
-    return '<div class="glass item"><h3>' + escHtml(p.name) + '</h3><p>' + escHtml(p.desc) + '</p><div class="row"><span class="price">' + money(p.price) + '</span><button data-buy="' + escHtml(p.id) + '">Mua</button></div></div>';
+    const maintTag = p.ready === false ? '<span class="tag" style="background:rgba(251,191,36,.18);color:var(--warn);border-color:rgba(251,191,36,.4)">🛠️ Đang cập nhật</span>' : '';
+    return '<div class="glass item">' + maintTag + '<h3>' + escHtml(p.name) + '</h3><p>' + escHtml(p.desc) + '</p><div class="row"><span class="price">' + (p.ready === false ? '—' : money(p.price)) + '</span><button data-buy="' + escHtml(p.id) + '">Mua</button></div></div>';
   }).join('');
 }
 $('#products').onclick = e => {
   const b = e.target.closest('button');
   if (!b || b.disabled) return;
-  if (b.dataset.buy) openProductPreview(b.dataset.buy);
-  if ('guide' in b.dataset) show('guide');
+  if (b.dataset.buy) {
+    const p = PRODUCTS.find(x => x.id === b.dataset.buy);
+    if (!p) return;
+    if (p.ready === false) { showMaintenanceNotice(p.name); return; }
+    openProductPreview(p.id);
+  }
+  if ('guide' in b.dataset) {
+    const gp = PRODUCTS.find(x => x.guide);
+    if (gp && gp.ready === false) { showMaintenanceNotice(gp.name); return; }
+    show('guide');
+  }
 };
 
 const tlv = (id, val) => id + String(val.length).padStart(2, '0') + val;
@@ -978,6 +1019,11 @@ async function pollTelegram() {
           const targetId = mNot[1].toUpperCase();
           const target = hist.find(x => x.id.toUpperCase() === targetId);
           if (target && target.status !== 'failed') { target.status = 'failed'; changed = true; }
+        } else if (msg.reply_to_message && typeof msg.reply_to_message.caption === 'string' && msg.reply_to_message.caption.trim()) {
+          // Admin trả lời (reply) ngay dưới ảnh biên bản để nhập key cho đơn đó
+          const oid = msg.reply_to_message.caption.trim().toUpperCase();
+          const target = hist.find(x => x.id.toUpperCase() === oid);
+          if (target && txt && target.key !== txt) { target.key = txt; changed = true; }
         }
       }
       if (changed) {
@@ -1005,8 +1051,14 @@ function renderHistory() {
   $('#hlist').innerHTML = h.length ? h.map(x => {
     const isDone = x.status === 'done', isFail = x.status === 'failed';
     const tUrl = getTamperUrlForItem(x);
+    const keyBtnHtml = x.key
+      ? '<button class="ghost" data-getkey="' + escHtml(x.id) + '">Lấy key</button>'
+      : '<span class="msg" style="margin:0;color:var(--warn)">Key đang cập nhật…</span>';
+    const keyBoxHtml = x.key
+      ? '<div class="key-box" id="keybox-' + escHtml(x.id) + '" style="display:none;margin-top:10px;padding:12px 14px;border-radius:12px;background:rgba(6,2,5,.55);border:1px solid rgba(255,79,163,.3)"><div style="font-family:ui-monospace,monospace;font-size:16px;letter-spacing:1px;color:var(--accent2);margin-bottom:8px">' + escHtml(maskKey(x.key)) + '</div><button data-copykey="' + escHtml(x.id) + '">Sao chép key</button></div>'
+      : '';
     const statusArea = isDone
-      ? '<div class="done-row"><span>✓ Hoàn thành xử lí</span><button data-install="' + escHtml(tUrl) + '">Cài đặt</button></div>'
+      ? '<div class="done-row"><span>✓ Hoàn thành xử lí</span><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button data-install="' + escHtml(tUrl) + '">Cài đặt</button>' + keyBtnHtml + '</div></div>' + keyBoxHtml
       : (isFail
         ? '<div class="fail-row"><b>Failed:</b> Chưa xác nhận thanh toán cho mã đơn <b>' + escHtml(x.id) + '</b>.</div>'
         : '<div class="wait-row"><div class="spinner" aria-hidden="true"></div><span>Đang chờ xử lí…</span></div>');
@@ -1032,20 +1084,41 @@ function openOrderModal(id) {
   if (!x) return;
   currentModalId = id;
   const tUrl = getTamperUrlForItem(x);
+  const modalKeyBtn = x.key
+    ? '<button class="ghost" data-getkey="' + escHtml(x.id) + '">Lấy key</button>'
+    : '<span class="msg" style="margin:0;color:var(--warn)">Key đang cập nhật…</span>';
+  const modalKeyBox = x.key
+    ? '<div class="key-box" id="keybox-' + escHtml(x.id) + '" style="display:none;margin-top:10px;padding:12px 14px;border-radius:12px;background:rgba(6,2,5,.55);border:1px solid rgba(255,79,163,.3)"><div style="font-family:ui-monospace,monospace;font-size:16px;letter-spacing:1px;color:var(--accent2);margin-bottom:8px">' + escHtml(maskKey(x.key)) + '</div><button data-copykey="' + escHtml(x.id) + '">Sao chép key</button></div>'
+    : '';
   const actionHtml = x.status === 'done'
-    ? '<div style="margin-top:14px"><button class="full" data-install="' + escHtml(tUrl) + '">Cài đặt</button></div>'
+    ? '<div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button data-install="' + escHtml(tUrl) + '">Cài đặt</button>' + modalKeyBtn + '</div>' + modalKeyBox
     : (x.status === 'failed'
       ? '<div class="fail-row"><b>Failed:</b> Đơn hàng chưa được duyệt.</div>'
       : '<div class="msg warn" style="margin-top:14px">⏳ Đang chờ xử lí…</div>');
   $('#mcontent').innerHTML = '<h3>BIÊN BẢN ĐƠN HÀNG VÀ MIỄN TRỪ TRÁCH NHIỆM</h3><div class="line"><span>Mã đơn</span><span><b>' + escHtml(x.id) + '</b></span></div><div class="line"><span>Sản phẩm</span><span>' + escHtml(x.product) + '</span></div><div class="line"><span>Thời gian mua</span><span>' + escHtml(x.time) + '</span></div><div class="line"><span>Giá gốc</span><span>' + money(x.price) + '</span></div><div class="line"><span>Giảm giá</span><span>' + money(x.discount) + '</span></div><div class="line"><span>Tổng thanh toán</span><span class="total">' + money(x.total) + '</span></div>' + actionHtml + '<div class="disc" style="margin-top:16px">' + DISC_TEXT + '</div><div><b>' + DISC_LINE + '</b></div><div class="sig-preview">' + escHtml(x.sigText || x.name || '') + '</div><div class="hint">Người mua: <b>' + escHtml(x.name || '') + '</b> · Zalo: <b>' + escHtml(x.phone || '') + '</b> · ký lúc ' + escHtml(x.time) + '</div>';
   $('#modal').classList.add('on');
 }
+function toggleKeyBox(orderId) {
+  const box = document.getElementById('keybox-' + orderId);
+  if (box) box.style.display = (box.style.display === 'none' ? '' : 'none');
+}
+async function copyKeyBtn(btn, orderId) {
+  const x = getHist().find(o => o.id === orderId);
+  if (!x || !x.key) return;
+  await copyPlain(x.key);
+  const old = btn.textContent; btn.textContent = 'Đã chép ✓';
+  setTimeout(() => btn.textContent = old, 1500);
+}
 $('#hlist').onclick = e => {
   const inst = e.target.closest('[data-install]'); if (inst) { openTamperNewTab(inst.dataset.install); return; }
+  const gk = e.target.closest('[data-getkey]'); if (gk) { toggleKeyBox(gk.dataset.getkey); return; }
+  const ck = e.target.closest('[data-copykey]'); if (ck) { copyKeyBtn(ck, ck.dataset.copykey); return; }
   const det = e.target.closest('[data-detail]'); if (det) { openOrderModal(det.dataset.detail); }
 };
 $('#modal').onclick = e => {
   const inst = e.target.closest('[data-install]'); if (inst) { openTamperNewTab(inst.dataset.install); return; }
+  const gk = e.target.closest('[data-getkey]'); if (gk) { toggleKeyBox(gk.dataset.getkey); return; }
+  const ck = e.target.closest('[data-copykey]'); if (ck) { copyKeyBtn(ck, ck.dataset.copykey); return; }
   if (e.target.id === 'modal') closeModal();
 };
 const closeModal = () => { currentModalId = null; $('#modal').classList.remove('on'); };
