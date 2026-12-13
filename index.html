@@ -372,8 +372,9 @@ const PRODUCTS = [
   }
 ];
 
-const TG_TOKEN = '9033451075:AAEyfneOhbzPItBsfynyr63ZdPa_Io5bfHM';
-const TG_CHAT_ID = '8884567146';
+// Token bot Telegram KHÔNG còn nằm ở đây nữa — đã chuyển vào Cloudflare Worker
+// (Settings > Variables > TG_TOKEN, TG_CHAT_ID). Chỉ cần điền đúng URL Worker bên dưới.
+const WORKER_URL = 'https://TEN-WORKER-CUA-BAN.workers.dev'; // TODO: dán URL Worker thật vào đây
 const DISC_TEXT = 'Tôi đã đọc và đồng ý: sản phẩm mua tại Trang Bán Code chỉ được dùng cho mục đích hợp pháp. Người bán không chịu trách nhiệm với mọi hậu quả khi tôi sử dụng sai mục đích, vi phạm pháp luật hoặc vi phạm quy định của nền tảng liên quan.';
 const DISC_LINE = 'Tôi sẽ tự chịu trách nhiệm.';
 const WARN_TEXT = 'Vui lòng chuyển khoản đúng số tiền và đúng nội dung chuyển khoản (mã đơn) được cung cấp. Nếu chuyển sai nội dung chuyển khoản, shop chỉ hoàn lại 50% số tiền đã chuyển.';
@@ -855,6 +856,15 @@ document.querySelectorAll('[data-copy]').forEach(b => b.onclick = async () => {
   setTimeout(() => b.textContent = old, 1500);
 });
 
+function blobToBase64(blob) {
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onloadend = () => resolve(String(r.result).split(',')[1]);
+    r.onerror = reject;
+    r.readAsDataURL(blob);
+  });
+}
+
 function wrapText(c, text, x, y, maxW, lineH) {
   const words = text.split(' ');
   let line = '';
@@ -940,21 +950,19 @@ async function makeReportBlob(o) {
   return await new Promise(res => c.toBlob(res, 'image/png'));
 }
 
-async function sendTelegramReport(o) {
+async function reportOrder(o) {
   try {
     const blob = await makeReportBlob(o);
-    const fd = new FormData();
-    fd.append('chat_id', TG_CHAT_ID);
-    fd.append('photo', blob, o.id + '.png');
-    fd.append('caption', '<code>' + o.id + '</code>');
-    fd.append('parse_mode', 'HTML');
-    fd.append('reply_markup', JSON.stringify({
-      inline_keyboard: [
-        [{ text: '✅ Done', callback_data: 'd:' + o.id }, { text: '❌ Not done', callback_data: 'n:' + o.id }],
-        [{ text: '✏️ Nhập key', callback_data: 'k:' + o.id }]
-      ]
-    }));
-    await fetch('https://api.telegram.org/bot' + TG_TOKEN + '/sendPhoto', { method: 'POST', body: fd });
+    const imageBase64 = await blobToBase64(blob);
+    await fetch(WORKER_URL + '/api/report', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        id: o.id, product: o.product, price: o.price, discount: o.discount,
+        total: o.total, time: o.time, name: o.name, phone: o.phone,
+        sigText: o.sigText, imageBase64
+      })
+    });
   } catch (e) { }
 }
 
@@ -978,101 +986,35 @@ $('#warnOk').onclick = async () => {
   const list = getHist(); list.unshift(rec); saveHist(list);
   clearInterval(clockT); order = null;
   show('history');
-  await sendTelegramReport(rec);
+  await reportOrder(rec);
 };
 
-function tgPost(method, body) {
-  return fetch('https://api.telegram.org/bot' + TG_TOKEN + '/' + method, {
-    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
-  }).catch(() => { });
-}
-function tgAnswer(cq, text) { tgPost('answerCallbackQuery', { callback_query_id: cq.id, text }); }
-function tgCollapseKeyboard(cq, text) {
-  tgAnswer(cq, text);
-  if (cq.message) {
-    tgPost('editMessageReplyMarkup', {
-      chat_id: cq.message.chat.id, message_id: cq.message.message_id,
-      reply_markup: { inline_keyboard: [[{ text, callback_data: 'x' }]] }
-    });
-  }
-}
-function askKeyInChat(oid) {
-  tgPost('sendMessage', {
-    chat_id: TG_CHAT_ID,
-    text: '🔑 Nhập key cho đơn ' + oid + ':',
-    reply_markup: { force_reply: true, selective: true }
-  });
-}
-
-let tgOffset = Number(localStorage.getItem('tbc_tg_offset') || 0);
-async function pollTelegram() {
+async function pollOrderStatus() {
   try {
-    const res = await fetch('https://api.telegram.org/bot' + TG_TOKEN + '/getUpdates?offset=' + tgOffset + '&timeout=0');
-    const data = await res.json();
-    if (data.ok && Array.isArray(data.result) && data.result.length) {
-      const hist = getHist();
-      let changed = false;
-      for (const u of data.result) {
-        tgOffset = u.update_id + 1;
-        localStorage.setItem('tbc_tg_offset', String(tgOffset));
-        if (u.callback_query) {
-          const cq = u.callback_query;
-          if (String(cq.from && cq.from.id) !== String(TG_CHAT_ID)) continue;
-          const mm = (cq.data || '').match(/^([dnk]):([A-Za-z0-9_-]+)$/);
-          if (!mm) continue;
-          const action = mm[1], oid = mm[2].toUpperCase();
-          if (action === 'k') {
-            askKeyInChat(oid);
-            tgAnswer(cq, '✏️ Gõ key ngay bên dưới (trả lời tin nhắn vừa gửi)');
-            continue;
-          }
-          const isDone = action === 'd';
-          const tg = hist.find(x => x.id.toUpperCase() === oid);
-          if (tg) { const ns = isDone ? 'done' : 'failed'; if (tg.status !== ns) { tg.status = ns; changed = true; } }
-          tgCollapseKeyboard(cq, (isDone ? '✅ Đã duyệt ' : '❌ Từ chối ') + oid);
-          continue;
+    const hist = getHist();
+    const ids = hist.map(x => x.id);
+    if (ids.length && WORKER_URL && !WORKER_URL.includes('TEN-WORKER-CUA-BAN')) {
+      const res = await fetch(WORKER_URL + '/api/status-batch?ids=' + encodeURIComponent(ids.join(',')));
+      const data = await res.json();
+      if (data && data.ok && data.items) {
+        let changed = false;
+        for (const x of hist) {
+          const it = data.items[x.id.toUpperCase()];
+          if (!it) continue;
+          if (it.status && x.status !== it.status) { x.status = it.status; changed = true; }
+          if (it.key && x.key !== it.key) { x.key = it.key; changed = true; }
         }
-        const msg = u.message || u.edited_message;
-        if (!msg || !msg.text) continue;
-        if (String(msg.chat.id) !== String(TG_CHAT_ID)) continue;
-        const txt = msg.text.trim();
-        const mDone = txt.match(/^\/done(?:@\w+)?(?:\s+([A-Za-z0-9_-]+))?$/i);
-        const mNot = txt.match(/^\/notdone(?:@\w+)?\s+([A-Za-z0-9_-]+)$/i);
-        if (mDone) {
-          const targetId = mDone[1] ? mDone[1].toUpperCase() : null;
-          const target = targetId ? hist.find(x => x.id.toUpperCase() === targetId) : hist.find(x => x.status === 'pending');
-          if (target && target.status !== 'done') { target.status = 'done'; changed = true; }
-        } else if (mNot) {
-          const targetId = mNot[1].toUpperCase();
-          const target = hist.find(x => x.id.toUpperCase() === targetId);
-          if (target && target.status !== 'failed') { target.status = 'failed'; changed = true; }
-        } else if (msg.reply_to_message) {
-          // Admin nhập key bằng cách trả lời (reply) dưới ảnh biên bản,
-          // hoặc trả lời dưới tin nhắn "🔑 Nhập key cho đơn ..." (sau khi bấm nút ✏️ Nhập key)
-          const rt = msg.reply_to_message;
-          let oid = null;
-          if (typeof rt.caption === 'string' && rt.caption.trim()) {
-            oid = rt.caption.trim().toUpperCase();
-          } else if (typeof rt.text === 'string') {
-            const mk = rt.text.match(/Nhập key cho đơn\s+([A-Za-z0-9_-]+)/i);
-            if (mk) oid = mk[1].toUpperCase();
-          }
-          if (oid) {
-            const target = hist.find(x => x.id.toUpperCase() === oid);
-            if (target && txt && target.key !== txt) { target.key = txt; changed = true; }
-          }
+        if (changed) {
+          saveHist(hist);
+          if ($('#v-history').classList.contains('on')) renderHistory();
+          if ($('#modal').classList.contains('on') && currentModalId) openOrderModal(currentModalId);
         }
-      }
-      if (changed) {
-        saveHist(hist);
-        if ($('#v-history').classList.contains('on')) renderHistory();
-        if ($('#modal').classList.contains('on') && currentModalId) openOrderModal(currentModalId);
       }
     }
   } catch (e) { }
-  setTimeout(pollTelegram, 2500);
+  setTimeout(pollOrderStatus, 3000);
 }
-pollTelegram();
+pollOrderStatus();
 
 function statusBadge(st) {
   if (st === 'done') return '<span class="status-pill st-done">Hoàn thành xử lí</span>';
