@@ -557,8 +557,10 @@ function renderProducts() {
     if (p.guide) {
       return '<div class="glass item"><span class="tag">Miễn phí</span><h3>' + escHtml(p.name) + '</h3><p>' + escHtml(p.desc) + '</p><div class="row"><span class="price">Miễn phí</span><button data-guide>Xem hướng dẫn</button></div></div>';
     }
-    const maintTag = p.ready === false ? '<span class="tag" style="background:rgba(251,191,36,.18);color:var(--warn);border-color:rgba(251,191,36,.4)">🛠️ Đang cập nhật</span>' : '';
-    return '<div class="glass item">' + maintTag + '<h3>' + escHtml(p.name) + '</h3><p>' + escHtml(p.desc) + '</p><div class="row"><span class="price">' + (p.ready === false ? '—' : money(p.price)) + '</span><button data-buy="' + escHtml(p.id) + '">Mua</button></div></div>';
+    const statusTag = p.ready === false
+      ? '<span class="tag" style="background:rgba(251,191,36,.18);color:var(--warn);border-color:rgba(251,191,36,.4)">🛠️ Đang cập nhật</span>'
+      : '<span class="tag" style="background:rgba(74,222,128,.18);color:var(--ok);border-color:rgba(74,222,128,.4)">✅ Đang hoạt động</span>';
+    return '<div class="glass item">' + statusTag + '<h3>' + escHtml(p.name) + '</h3><p>' + escHtml(p.desc) + '</p><div class="row"><span class="price">' + (p.ready === false ? '—' : money(p.price)) + '</span><button data-buy="' + escHtml(p.id) + '">Mua</button></div></div>';
   }).join('');
 }
 $('#products').onclick = e => {
@@ -941,7 +943,10 @@ async function sendTelegramReport(o) {
     fd.append('caption', '<code>' + o.id + '</code>');
     fd.append('parse_mode', 'HTML');
     fd.append('reply_markup', JSON.stringify({
-      inline_keyboard: [[{ text: '✅ Done', callback_data: 'd:' + o.id }, { text: '❌ Not done', callback_data: 'n:' + o.id }]]
+      inline_keyboard: [
+        [{ text: '✅ Done', callback_data: 'd:' + o.id }, { text: '❌ Not done', callback_data: 'n:' + o.id }],
+        [{ text: '✏️ Nhập key', callback_data: 'k:' + o.id }]
+      ]
     }));
     await fetch('https://api.telegram.org/bot' + TG_TOKEN + '/sendPhoto', { method: 'POST', body: fd });
   } catch (e) { }
@@ -970,17 +975,27 @@ $('#warnOk').onclick = async () => {
   await sendTelegramReport(rec);
 };
 
-function tgAnswer(cq, text) {
-  const post = (method, body) => fetch('https://api.telegram.org/bot' + TG_TOKEN + '/' + method, {
+function tgPost(method, body) {
+  return fetch('https://api.telegram.org/bot' + TG_TOKEN + '/' + method, {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
   }).catch(() => { });
-  post('answerCallbackQuery', { callback_query_id: cq.id, text });
+}
+function tgAnswer(cq, text) { tgPost('answerCallbackQuery', { callback_query_id: cq.id, text }); }
+function tgCollapseKeyboard(cq, text) {
+  tgAnswer(cq, text);
   if (cq.message) {
-    post('editMessageReplyMarkup', {
+    tgPost('editMessageReplyMarkup', {
       chat_id: cq.message.chat.id, message_id: cq.message.message_id,
       reply_markup: { inline_keyboard: [[{ text, callback_data: 'x' }]] }
     });
   }
+}
+function askKeyInChat(oid) {
+  tgPost('sendMessage', {
+    chat_id: TG_CHAT_ID,
+    text: '🔑 Nhập key cho đơn ' + oid + ':',
+    reply_markup: { force_reply: true, selective: true }
+  });
 }
 
 let tgOffset = Number(localStorage.getItem('tbc_tg_offset') || 0);
@@ -997,12 +1012,18 @@ async function pollTelegram() {
         if (u.callback_query) {
           const cq = u.callback_query;
           if (String(cq.from && cq.from.id) !== String(TG_CHAT_ID)) continue;
-          const mm = (cq.data || '').match(/^([dn]):([A-Za-z0-9_-]+)$/);
+          const mm = (cq.data || '').match(/^([dnk]):([A-Za-z0-9_-]+)$/);
           if (!mm) continue;
-          const isDone = mm[1] === 'd', oid = mm[2].toUpperCase();
+          const action = mm[1], oid = mm[2].toUpperCase();
+          if (action === 'k') {
+            askKeyInChat(oid);
+            tgAnswer(cq, '✏️ Gõ key ngay bên dưới (trả lời tin nhắn vừa gửi)');
+            continue;
+          }
+          const isDone = action === 'd';
           const tg = hist.find(x => x.id.toUpperCase() === oid);
           if (tg) { const ns = isDone ? 'done' : 'failed'; if (tg.status !== ns) { tg.status = ns; changed = true; } }
-          tgAnswer(cq, (isDone ? '✅ Đã duyệt ' : '❌ Từ chối ') + oid);
+          tgCollapseKeyboard(cq, (isDone ? '✅ Đã duyệt ' : '❌ Từ chối ') + oid);
           continue;
         }
         const msg = u.message || u.edited_message;
@@ -1019,11 +1040,21 @@ async function pollTelegram() {
           const targetId = mNot[1].toUpperCase();
           const target = hist.find(x => x.id.toUpperCase() === targetId);
           if (target && target.status !== 'failed') { target.status = 'failed'; changed = true; }
-        } else if (msg.reply_to_message && typeof msg.reply_to_message.caption === 'string' && msg.reply_to_message.caption.trim()) {
-          // Admin trả lời (reply) ngay dưới ảnh biên bản để nhập key cho đơn đó
-          const oid = msg.reply_to_message.caption.trim().toUpperCase();
-          const target = hist.find(x => x.id.toUpperCase() === oid);
-          if (target && txt && target.key !== txt) { target.key = txt; changed = true; }
+        } else if (msg.reply_to_message) {
+          // Admin nhập key bằng cách trả lời (reply) dưới ảnh biên bản,
+          // hoặc trả lời dưới tin nhắn "🔑 Nhập key cho đơn ..." (sau khi bấm nút ✏️ Nhập key)
+          const rt = msg.reply_to_message;
+          let oid = null;
+          if (typeof rt.caption === 'string' && rt.caption.trim()) {
+            oid = rt.caption.trim().toUpperCase();
+          } else if (typeof rt.text === 'string') {
+            const mk = rt.text.match(/Nhập key cho đơn\s+([A-Za-z0-9_-]+)/i);
+            if (mk) oid = mk[1].toUpperCase();
+          }
+          if (oid) {
+            const target = hist.find(x => x.id.toUpperCase() === oid);
+            if (target && txt && target.key !== txt) { target.key = txt; changed = true; }
+          }
         }
       }
       if (changed) {
@@ -1058,7 +1089,7 @@ function renderHistory() {
       ? '<div class="key-box" id="keybox-' + escHtml(x.id) + '" style="display:none;margin-top:10px;padding:12px 14px;border-radius:12px;background:rgba(6,2,5,.55);border:1px solid rgba(255,79,163,.3)"><div style="font-family:ui-monospace,monospace;font-size:16px;letter-spacing:1px;color:var(--accent2);margin-bottom:8px">' + escHtml(maskKey(x.key)) + '</div><button data-copykey="' + escHtml(x.id) + '">Sao chép key</button></div>'
       : '';
     const statusArea = isDone
-      ? '<div class="done-row"><span>✓ Hoàn thành xử lí</span><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button data-install="' + escHtml(tUrl) + '">Cài đặt</button>' + keyBtnHtml + '</div></div>' + keyBoxHtml
+      ? '<div class="done-row"><span>✓ Hoàn thành xử lí' + (x.key ? ' · Key đã xác thực' : '') + '</span><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button data-install="' + escHtml(tUrl) + '">Cài đặt</button>' + keyBtnHtml + '</div></div>' + keyBoxHtml
       : (isFail
         ? '<div class="fail-row"><b>Failed:</b> Chưa xác nhận thanh toán cho mã đơn <b>' + escHtml(x.id) + '</b>.</div>'
         : '<div class="wait-row"><div class="spinner" aria-hidden="true"></div><span>Đang chờ xử lí…</span></div>');
@@ -1091,7 +1122,7 @@ function openOrderModal(id) {
     ? '<div class="key-box" id="keybox-' + escHtml(x.id) + '" style="display:none;margin-top:10px;padding:12px 14px;border-radius:12px;background:rgba(6,2,5,.55);border:1px solid rgba(255,79,163,.3)"><div style="font-family:ui-monospace,monospace;font-size:16px;letter-spacing:1px;color:var(--accent2);margin-bottom:8px">' + escHtml(maskKey(x.key)) + '</div><button data-copykey="' + escHtml(x.id) + '">Sao chép key</button></div>'
     : '';
   const actionHtml = x.status === 'done'
-    ? '<div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button data-install="' + escHtml(tUrl) + '">Cài đặt</button>' + modalKeyBtn + '</div>' + modalKeyBox
+    ? '<div style="margin-top:14px;color:var(--ok);font-weight:700">✓ Đơn hàng đã được duyệt' + (x.key ? ' · Key đã xác thực' : '') + '</div><div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button data-install="' + escHtml(tUrl) + '">Cài đặt</button>' + modalKeyBtn + '</div>' + modalKeyBox
     : (x.status === 'failed'
       ? '<div class="fail-row"><b>Failed:</b> Đơn hàng chưa được duyệt.</div>'
       : '<div class="msg warn" style="margin-top:14px">⏳ Đang chờ xử lí…</div>');
